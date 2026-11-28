@@ -1,7 +1,7 @@
 {
   "name": "WeekSlot",
   "tagline": "Ferieuka, ordnet.",
-  "url": "https://weekslot.com",
+  "url": "https://www.weekslot.com",
   "kontaktEpost": "kontakt@weekslot.com",
   "defaultLocale": "nb",
   "locales": ["nb", "sv", "en"],
