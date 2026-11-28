@@ -3,20 +3,21 @@ import test from "node:test";
 import { existsSync } from "node:fs";
 import { klynge } from "../lib/hreflang.mjs";
 import { landvelger } from "../lib/landvelger.mjs";
+import site from "../config/site.json" with { type: "json" };
 
 const hjem = [
-  { locale: "nb", kode: "nb-NO", url: "https://weekslot.com/", indeks: true },
-  { locale: "sv", kode: "sv-NO", url: "https://weekslot.com/sv/", indeks: true },
-  { locale: "en", kode: "en-NO", url: "https://weekslot.com/en/", indeks: true },
+  { locale: "nb", kode: "nb-NO", url: `${site.url}/`, indeks: true },
+  { locale: "sv", kode: "sv-NO", url: `${site.url}/sv/`, indeks: true },
+  { locale: "en", kode: "en-NO", url: `${site.url}/en/`, indeks: true },
 ];
 
 test("forsiden har gjensidig hreflang og x-default på /", () => {
   const ut = klynge(hjem);
   for (const sett of ut.values()) {
-    assert.equal(sett["x-default"], "https://weekslot.com/");
-    assert.equal(sett["nb-NO"], "https://weekslot.com/");
-    assert.equal(sett["sv-NO"], "https://weekslot.com/sv/");
-    assert.equal(sett["en-NO"], "https://weekslot.com/en/");
+    assert.equal(sett["x-default"], `${site.url}/`);
+    assert.equal(sett["nb-NO"], `${site.url}/`);
+    assert.equal(sett["sv-NO"], `${site.url}/sv/`);
+    assert.equal(sett["en-NO"], `${site.url}/en/`);
     assert.equal(sett["sv-SE"], undefined);
     assert.equal(sett["en-GB"], undefined);
   }
@@ -27,9 +28,9 @@ test("en noindex-variant forsvinner fra hele klyngen", () => {
   assert.deepEqual(ut.get("sv"), {});
   assert.equal(ut.get("nb")["sv-NO"], undefined);
   assert.equal(ut.get("en")["sv-NO"], undefined);
-  assert.equal(ut.get("nb")["x-default"], "https://weekslot.com/");
-  assert.equal(ut.get("nb")["en-NO"], "https://weekslot.com/en/");
-  assert.equal(ut.get("en")["nb-NO"], "https://weekslot.com/");
+  assert.equal(ut.get("nb")["x-default"], `${site.url}/`);
+  assert.equal(ut.get("nb")["en-NO"], `${site.url}/en/`);
+  assert.equal(ut.get("en")["nb-NO"], `${site.url}/`);
 });
 
 test("landvelgeren lenker til de seks landene uten å bytte sti", () => {
