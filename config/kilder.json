@@ -1,5 +1,5 @@
 {
-  "userAgent": "WeekSlotBot/0.1 (+https://weekslot.com; katalog over ukekurs for barn; respekterer robots.txt)",
+  "userAgent": "WeekSlotBot/0.1 (+https://www.weekslot.com; katalog over ukekurs for barn; respekterer robots.txt)",
   "rateLimitMs": 1500,
   "maksSiderPerKjor": 20,
   "plattformer": [

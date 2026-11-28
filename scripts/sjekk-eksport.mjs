@@ -13,6 +13,7 @@ import { readFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
 import { adsenseAktiv, MAKS_PLASSER } from "../lib/annonser.mjs";
 import { CONSENT_DEFAULT_SCRIPT } from "../lib/samtykke.mjs";
+import site from "../config/site.json" with { type: "json" };
 
 const ROT = path.resolve(import.meta.dirname, "..");
 const args = process.argv.slice(2);
@@ -117,7 +118,7 @@ for (const f of html) {
     medFlereTilbud++;
     krev(erLeir, `${sti}: «Flere tilbud» på en side som ikke er leirdetalj`);
     krev(flereSeksjoner.length <= 2, `${sti}: flere enn to «Flere tilbud»-seksjoner`);
-    const selv = "https://weekslot.com" + sti.replace(/index\.html$/, "");
+    const selv = site.url + sti.replace(/index.html$/, "");
     const lang = kilde.match(/<div lang="([a-z]{2})/)?.[1] || "nb";
     for (const seksjon of flereSeksjoner) {
       const href = [...seksjon.matchAll(/<a [^>]*href="([^"]+)"/g)].map((m) => m[1]);
@@ -125,7 +126,7 @@ for (const f of html) {
       krev(href.length <= 6, `${sti}: mer enn seks lenker i «Flere tilbud»`);
       krev(!/<button|signup|Meld på|Se hos arrangøren/.test(seksjon), `${sti}: påmeldingslenke i «Flere tilbud»`);
       for (const h of href) {
-        const abs = "https://weekslot.com" + h;
+        const abs = site.url + h;
         krev(h.startsWith(lang === "nb" ? "/leir/" : `/${lang}/leir/`), `${sti}: «Flere tilbud» lenker utenfor leirsidene på samme språk: ${h}`);
         krev(sitemapUrler.has(abs), `${sti}: «Flere tilbud» lenker til side som ikke er indekserbar: ${h}`);
         krev(abs !== selv, `${sti}: «Flere tilbud» lenker til siden selv`);
@@ -194,17 +195,35 @@ if (!pa) {
   }
 }
 
-// Sitemap mot baseline
+// Sitemap mot baseline: sammenlign stier, så et bytte av vertsnavn ikke teller som tapt URL.
+const stiAv = (url) => new URL(url).pathname;
 let sitemapInfo = "";
 if (baseline) {
-  const lesUrler = (xml) => new Set([...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]));
-  const na = lesUrler(readFileSync(path.join(mappe, "sitemap.xml"), "utf8"));
-  const gammel = new Set(readFileSync(path.resolve(ROT, baseline), "utf8").split("\n").filter(Boolean));
+  const lesStier = (tekst) => {
+    const loc = [...tekst.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+    const rader = loc.length ? loc : tekst.split("\n").filter(Boolean);
+    return new Set(rader.map(stiAv));
+  };
+  const na = lesStier(readFileSync(path.join(mappe, "sitemap.xml"), "utf8"));
+  const gammel = lesStier(readFileSync(path.resolve(ROT, baseline), "utf8"));
   const borte = [...gammel].filter((u) => !na.has(u));
   const nye = [...na].filter((u) => !gammel.has(u));
   sitemapInfo = `sitemap: baseline ${gammel.size}, nå ${na.size}, borte ${borte.length}, nye ${nye.length}`;
   krev(borte.length === 0, `${borte.length} indekserbare URL-er mangler i sitemap: ${borte.slice(0, 5).join(", ")}`);
 }
+
+// Ingen apex-URL (https://weekslot.com uten www) i eksporten. E-post som kontakt@weekslot.com er greit.
+const APEX = /https:\/\/(?!www\.)weekslot\.com/;
+for (const f of alle) {
+  if (f.includes(`${path.sep}node_modules${path.sep}`)) continue;
+  const t = readFileSync(f, "utf8");
+  const treff = t.match(APEX);
+  krev(!treff, `${rel(f)}: apex-URL uten www (${treff?.[0]})`);
+}
+const robotsTxt = readFileSync(path.join(mappe, "robots.txt"), "utf8");
+krev(!/^Host:/m.test(robotsTxt), "robots.txt: Host-linja skal være borte");
+krev(robotsTxt.includes(`Sitemap: ${site.url}/sitemap.xml`), `robots.txt: Sitemap skal peke på ${site.url}/sitemap.xml`);
+
 
 console.log(
   `sjekk-eksport: ${html.length} HTML-filer, bryter ${pa ? "PÅ" : "AV"}, ${antallPlasser} annonseplasser på ${medPlasser} sider, «Flere tilbud» på ${medFlereTilbud} av ${leirSider} leirsider (${leirMedPlass} med annonseplass)${sitemapInfo ? ", " + sitemapInfo : ""}`,
