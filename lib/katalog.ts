@@ -24,6 +24,8 @@ import {
   flereTilbud as velgFlereTilbud,
   sommerKommuneTekst,
   kommunerISesong,
+  uavklartFor,
+  verifiserteISesong,
   kommunerMedFri,
   leggTilDager,
   fjoraarsTekst,
@@ -252,7 +254,7 @@ type UkeRad = {
 
 export type FerieLinje = {
   kommune: string;
-  href: string;
+  href: string | null;
   label: string;
   dato: string;
   uke: number | null;
@@ -866,14 +868,19 @@ function sorter(a: CampView, b: CampView): number {
 function ferieLinjer(locale: Locale, rader: ReturnType<typeof kommunerMedFri> | ReturnType<typeof kommunerISesong>): FerieLinje[] {
   const tekst = copy(locale);
   return rader
-    .map((rad) => ({
-      kommune: rad.kommune,
-      href: sti(locale, [SESONG_STI[sesongNavn(String(rad.nokkel))], rad.slug]),
-      label: tekst.seasonName[sesongNavn(String(rad.nokkel))],
-      dato: formatPeriode(rad.datoFra, rad.datoTil, locale) || "",
-      uke: heleFerieuker(rad.datoFra, rad.datoTil)[0]?.uke ?? null,
-      uker: ukeVisning(rad.datoFra, rad.datoTil, locale),
-    }))
+    .filter((rad) => !uavklartFor(rad, sesongNavn(String(rad.nokkel))))
+    .map((rad) => {
+      const href = sti(locale, [SESONG_STI[sesongNavn(String(rad.nokkel))], rad.slug]);
+      const finnes = finnRute(href.split("/").filter(Boolean));
+      return {
+        kommune: rad.kommune,
+        href: finnes ? href : null,
+        label: tekst.seasonName[sesongNavn(String(rad.nokkel))],
+        dato: formatPeriode(rad.datoFra, rad.datoTil, locale) || "",
+        uke: rad.uke ?? heleFerieuker(rad.datoFra, rad.datoTil)[0]?.uke ?? null,
+        uker: ukeVisning(rad.datoFra, rad.datoTil, locale),
+      };
+    })
     .sort((a, b) => (a.uke ?? 99) - (b.uke ?? 99) || a.kommune.localeCompare(b.kommune, "nb"));
 }
 
@@ -957,7 +964,7 @@ export function modell(rute: Rute): SideModell {
   const guide = guideFor(rute);
   if (guide) h1 = guide.meta.h1;
   if (rute.kind === "sesong") {
-    const rader = kommunerISesong(skolerute, rute.navn, rute.aar);
+    const rader = verifiserteISesong(skolerute, rute.navn, rute.aar);
     if (rader.length) {
       ferieOverskrift = tekst.offThisSeason;
       ferieListe = ferieLinjer(rute.locale, rader);
@@ -1312,8 +1319,9 @@ export function jsonLd(rute: Rute, side: SideModell): unknown[] {
     });
   }
   if (rute.kind !== "leir" && rute.kind !== "fremhevet") {
+    const bareBekreftet = rute.kind === "sesong" && rute.navn === "vinter";
     const elementer = side.leirer
-      .filter((e) => !e.demo)
+      .filter((e) => !e.demo && (!bareBekreftet || e.status !== "forventet"))
       .map((e, i) => ({
         "@type": "ListItem",
         position: i + 1,

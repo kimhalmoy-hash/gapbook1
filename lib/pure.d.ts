@@ -50,6 +50,7 @@ export type KommuneFri = {
   kildeUrl: string;
   merknad: string | null;
   skolear: string;
+  fylke: string | null;
 };
 
 export type LeirUke = {
@@ -109,6 +110,10 @@ export function rensPerson(verdi: unknown): string | null;
 export function avvikKommuner(linjer: readonly string[]): string[];
 export function fjoraarsTekst(notat: string | null | undefined): string | null;
 export function utenPamelding(leir: { type?: string | null; notat?: string | null; prisNotat?: string | null }): boolean;
+export function ferieIsoUker(fra: string | null | undefined, til: string | null | undefined, oppgittUke?: number | null): { aar: number | null; uke: number }[];
+export function ferieUkeNummer(fra: string | null | undefined, til: string | null | undefined, oppgittUke?: number | null): number | null;
+export function uavklartFor(rad: { merknad?: string | null }, sesong: SesongNavn): boolean;
+export function verifiserteISesong(rader: SkoleruteRad[], navn: SesongNavn, skolearSlutt: number): KommuneFri[];
 export function ferieFelter(rad: SkoleruteRad): FerieTreff[];
 export function kommunerMedFri(rader: SkoleruteRad[], aar: number, uke: number): KommuneFri[];
 export function erHelUke(fra: string | null | undefined, til: string | null | undefined): boolean;

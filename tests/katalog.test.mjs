@@ -26,6 +26,10 @@ import {
   hreflangLokaler,
   heleFerieuker,
   ferieUkeTekst,
+  ferieIsoUker,
+  ferieUkeNummer,
+  uavklartFor,
+  verifiserteISesong,
   ukerISetning,
   sommerKommuneTekst,
   sommerPeriode,
@@ -58,6 +62,17 @@ test("ferieuke krever tre hverdager, og helligdager teller som fri", () => {
   assert.equal(ferieUkeTekst("2027-02-24", "2027-02-26", "nb")?.kort, "8 (ons–fre)");
   assert.equal(ferieUkeTekst("2027-02-24", "2027-02-26", "en")?.kort, "8 (Wed–Fri)");
   assert.equal(ferieUkeTekst("2027-02-24", "2027-02-26", "sv")?.kort, "8 (ons–fre)");
+  assert.deepEqual(heleFerieuker("2027-02-25", "2027-02-26"), [], "to dager er under tre-dagersregelen");
+  assert.equal(ferieUkeTekst("2027-02-25", "2027-02-26", "nb")?.kort, "8 (tor–fre)");
+  assert.equal(ferieUkeNummer("2027-02-25", "2027-02-26", 8), 8);
+  assert.deepEqual(ferieIsoUker("2027-02-25", "2027-02-26").map((u) => u.uke), [8]);
+});
+
+test("uavklart avvik gjelder bare den ferien merknaden handler om", () => {
+  assert.equal(uavklartFor({ merknad: "Uavklart avvik (26.11.2026): forskriften sier vinterferie uke 10, tabellen uke 8." }, "vinter"), true);
+  assert.equal(uavklartFor({ merknad: "Uavklart avvik (26.11.2026): påskeferie t.o.m. 29.03. Dagens verdi (29.03) er beholdt. Vinterferie uke 9 i begge." }, "vinter"), false);
+  assert.equal(uavklartFor({ merknad: "Uavklart avvik (26.11.2026): påskeferie t.o.m. 29.03. Dagens verdi (29.03) er beholdt. Vinterferie uke 9 i begge." }, "paske"), true);
+  assert.equal(uavklartFor({ merknad: "Avvik avklart 26.11.2026. Brukt: nyeste vedtak, vinterferie uke 8." }, "vinter"), false);
 });
 
 test("sommerintro bruker publiserte uker og reservetekst når en dato mangler", () => {
