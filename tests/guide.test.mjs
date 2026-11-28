@@ -2,14 +2,22 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { erIntern, guideLenker, inlineTekst, parseGuide, tilpassLenker } from "../lib/guide.mjs";
+import { fyllVinterferieGuide } from "../lib/vinterferie-guide.mjs";
 import { guideData, i18n, katalog } from "./lib/last-katalog.mjs";
+import skoleruteJson from "../data/skolerute.json" with { type: "json" };
+import leirerJson from "../data/leirer.json" with { type: "json" };
 
 const { alleRuter, finnRute, indekserbar, jsonLd, metadataFor, modell, sammeSti } = katalog;
 const FILER = {
   vinter: new URL("../data/guide-2027/vinterferie-nb.md", import.meta.url),
   sommer: new URL("../data/guide-2027/sommerleir-nb.md", import.meta.url),
 };
-const guider = Object.fromEntries(Object.entries(FILER).map(([navn, url]) => [navn, parseGuide(readFileSync(url, "utf8"))]));
+function lesGuide(navn, url) {
+  const raw = readFileSync(url, "utf8");
+  const md = navn === "vinter" ? fyllVinterferieGuide(raw, skoleruteJson, leirerJson) : raw;
+  return parseGuide(md);
+}
+const guider = Object.fromEntries(Object.entries(FILER).map(([navn, url]) => [navn, lesGuide(navn, url)]));
 
 const stiTilSlug = (href) => href.split("/").filter(Boolean);
 const finnes = (href) => finnRute(stiTilSlug(href)) !== null;
@@ -109,4 +117,72 @@ test("andre sider får ikke FAQPage fra guiden", () => {
     assert.ok(rute, slug.join("/"));
     assert.equal(jsonLd(rute, modell(rute)).some((b) => b["@type"] === "FAQPage"), false, slug.join("/"));
   }
+});
+
+test("oppsummeringstabellen og kommunelisten bruker samme verifiserte tall, og Nordkapp har ukenummer uten bylenke", () => {
+  const side = modell(finnRute(["vinterferie"]));
+  const tabell = guider.vinter.blokker.find((b) => b.type === "tabell" && inlineTekst(b.hode[0]).trim() === "Uke");
+  assert.ok(tabell, "uketabell");
+  const ukeKolonne = tabell.hode.findIndex((c) => /Verifiserte kommuner/i.test(inlineTekst(c)));
+  const fraTabell = new Map();
+  let tabellSum = 0;
+  for (const rad of tabell.rader) {
+    const uke = Number(inlineTekst(rad[0]).replace(/\D/g, ""));
+    const antall = Number(inlineTekst(rad[ukeKolonne]));
+    fraTabell.set(uke, antall);
+    tabellSum += antall;
+  }
+  const fraListe = new Map();
+  for (const f of side.ferieListe) {
+    assert.ok(f.uke != null && f.uker, `${f.kommune} mangler ukenummer`);
+    fraListe.set(f.uke, (fraListe.get(f.uke) || 0) + 1);
+  }
+  assert.equal(side.ferieListe.length, tabellSum, "tabellsum ≠ listen");
+  assert.deepEqual([...fraListe.entries()].sort(), [...fraTabell.entries()].sort(), "uke-fordeling tabell ≠ liste");
+  const nordkapp = side.ferieListe.find((f) => f.kommune === "Nordkapp");
+  assert.ok(nordkapp, "Nordkapp skal stå i listen");
+  assert.equal(nordkapp.uke, 8);
+  assert.match(nordkapp.uker, /8/);
+  assert.equal(nordkapp.href, null, "Nordkapp skal vises som tekst, uten byside");
+  assert.equal(finnRute(["vinterferie", "nordkapp"]), null);
+  for (const navn of ["Iveland", "Drangedal", "Målselv"]) {
+    assert.equal(side.ferieListe.some((f) => f.kommune === navn), false, navn);
+  }
+});
+
+test("kommunelisten og guiden lenker bare til sider som finnes", () => {
+  const side = modell(finnRute(["vinterferie"]));
+  const morte = side.ferieListe.filter((f) => f.href && !finnes(f.href));
+  assert.deepEqual(morte.map((f) => f.href), [], "liste-lenke uten side");
+  const mangler = guideLenker(guider.vinter.blokker).filter((href) => erIntern(href) && !finnes(href));
+  assert.deepEqual(mangler, [], "guide-lenke uten side");
+  for (const href of side.ferieListe.map((f) => f.href).filter(Boolean)) {
+    assert.ok(finnes(href), href);
+  }
+});
+
+test("JSON-LD ItemList på /vinterferie/ har bare bekreftede 2027-tilbud", () => {
+  const rute = finnRute(["vinterferie"]);
+  const side = modell(rute);
+  const bekreftet = side.leirer.filter((e) => !e.demo && e.status !== "forventet");
+  const forventet = side.leirer.filter((e) => !e.demo && e.status === "forventet");
+  assert.ok(bekreftet.length > 0, "bekreftede tilbud");
+  assert.ok(forventet.length > 0, "forventede vises fortsatt på siden");
+  const liste = jsonLd(rute, side).find((b) => b["@type"] === "ItemList");
+  assert.ok(liste);
+  assert.equal(liste.itemListElement.length, bekreftet.length);
+  assert.deepEqual(
+    liste.itemListElement.map((e) => e.name).sort(),
+    bekreftet.map((e) => e.tittel).sort(),
+  );
+});
+
+test("title og meta på /vinterferie/ er uendret fra den live teksten", () => {
+  const meta = metadataFor(finnRute(["vinterferie"]));
+  assert.equal(meta.title.absolute, "Vinterferie 2027 med barn: uke 7, 8 eller 9? | WeekSlot");
+  assert.equal(
+    meta.description,
+    "Vinterferien i 2027 er uke 7, 8 eller 9, avhengig av kommunen. Se bekreftede datoer og finn ukekurs og leirer for barn. Påmelding hos arrangøren.",
+  );
+  assert.equal(modell(finnRute(["vinterferie"])).h1, "Vinterferie 2027: ukekurs og leirer for barn");
 });

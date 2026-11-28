@@ -314,8 +314,12 @@ function Innhold({ side, plasser }: { side: ReturnType<typeof modell>; plasser: 
           <h2 className="font-serif text-2xl">{side.ferieOverskrift}</h2>
           <ul className="mt-4 grid gap-2 sm:grid-cols-2">
             {side.ferieListe.map((f) => (
-              <li key={`${f.href}-${f.label}`} className="rounded-xl border border-line bg-card px-4 py-3 text-sm">
-                <a className="font-medium text-pine hover:underline" href={f.href}>{f.kommune}</a>
+              <li key={`${f.href || f.kommune}-${f.label}`} className="rounded-xl border border-line bg-card px-4 py-3 text-sm">
+                {f.href ? (
+                  <a className="font-medium text-pine hover:underline" href={f.href}>{f.kommune}</a>
+                ) : (
+                  <span className="font-medium">{f.kommune}</span>
+                )}
                 <span className="text-muted">
                   {" "}· {f.label}:                   {f.dato}
                   {f.uker ? ` (${fyll(tekst.week, { nr: f.uker })})` : ""}
