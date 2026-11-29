@@ -11,10 +11,28 @@ const leirer = JSON.parse(readFileSync(new URL("../data/leirer-global.json", imp
 const puljer = JSON.parse(readFileSync(new URL("../data/gb-puljer.json", import.meta.url), "utf8"));
 const skolerute = JSON.parse(readFileSync(new URL("../data/skolerute.json", import.meta.url), "utf8"));
 
+function gyldigIsoDato(verdi) {
+  if (typeof verdi !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(verdi)) return false;
+  const dato = new Date(`${verdi}T00:00:00Z`);
+  return !Number.isNaN(dato.getTime()) && dato.toISOString().slice(0, 10) === verdi;
+}
+
 test("halvterm2027 er en gyldig sesong", () => {
   assert.deepEqual(sesongDeler("halvterm2027"), { navn: "halvterm", aar: 2027 });
   assert.equal(sesongDeler("vinter2027").navn, "vinter");
-  assert.equal(leirer.filter((rad) => rad.sesong === "halvterm2027").length, 3);
+  const rader = leirer.filter((rad) => rad.sesong === "halvterm2027");
+  assert.ok(rader.length >= 3, `forventet minst 3 halvterm2027-rader, fikk ${rader.length}`);
+  for (const rad of rader) {
+    assert.equal(gyldigIsoDato(rad.datoFra), true, `${rad.id}: ugyldig datoFra`);
+    assert.equal(gyldigIsoDato(rad.datoTil), true, `${rad.id}: ugyldig datoTil`);
+    assert.ok(rad.datoFra <= rad.datoTil, `${rad.id}: datoFra er etter datoTil`);
+    assert.equal(rad.datoFra.startsWith("2027-"), true, `${rad.id}: datoFra er ikke i 2027`);
+    assert.equal(rad.datoTil.startsWith("2027-"), true, `${rad.id}: datoTil er ikke i 2027`);
+    const kilde = rad.url;
+    assert.equal(typeof kilde, "string", `${rad.id}: mangler kilde-URL`);
+    assert.ok(kilde.trim() !== "", `${rad.id}: tom kilde-URL`);
+    assert.ok(kilde.startsWith("https://") || kilde.startsWith("http://"), `${rad.id}: kilde-URL må starte med http:// eller https://`);
+  }
 });
 
 test("bølge 1-ruter har data, og Irland er over gruppeterskelen", () => {
