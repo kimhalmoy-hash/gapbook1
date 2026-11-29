@@ -29,7 +29,7 @@ test("sider bruker status, ikke merknad", () => {
   assert.ok(medMerknad.length > 0);
   const vist = raderForSide(rader);
   assert.equal(vist.some((rad) => rad.status !== "verifisert"), false);
-  assert.equal(vist.some((rad) => rad.region === "Bergen" && rad.ferie_type === "sommer"), false);
+  assert.equal(vist.some((rad) => rad.region === "Vardø" && rad.ferie_type === "sommer"), false);
   const oslo = vist.find((rad) => rad.region === "Oslo" && rad.ferie_type === "sommer");
   assert.equal(oslo.status, "verifisert");
   const stavanger = vist.find((rad) => rad.region === "Stavanger" && rad.ferie_type === "sommer");
@@ -69,7 +69,8 @@ test("regionkalender genereres bare der det finnes verifiserte data", () => {
   const vestland = regionInnhold(rader, "vestland");
   const bergen = vestland.kommuner.find((kommune) => kommune.navn === "Bergen");
   assert.ok(bergen.rader.some((rad) => rad.type === "vinter" && rad.uke === "2027-W09"));
-  assert.equal(bergen.rader.some((rad) => rad.type === "sommer"), false);
+  const vardo = regionInnhold(rader, "finnmark").kommuner.find((kommune) => kommune.navn === "Vardø");
+  assert.equal(vardo.rader.some((rad) => rad.type === "sommer"), false);
   const oslo = regionInnhold(rader, "oslo").kommuner.find((kommune) => kommune.navn === "Oslo");
   assert.ok(oslo.rader.some((rad) => rad.type === "sommer" && rad.uke === "2027-W24–2027-W32"));
   const spraak = hreflangMellom(sider);
