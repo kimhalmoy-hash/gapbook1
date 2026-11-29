@@ -17,17 +17,22 @@ test("halvterm2027 er en gyldig sesong", () => {
   assert.equal(leirer.filter((rad) => rad.sesong === "halvterm2027").length, 3);
 });
 
-test("bølge 1-ruter har data, og Irland er under terskelen", () => {
+test("bølge 1-ruter har data, og Irland er over gruppeterskelen", () => {
   const sider = tilbudSider(leirer);
   assert.equal(slugKollisjoner(sider).length, 0);
   assert.ok(sider.some((side) => side.path === "/ie/dublin/"));
   assert.ok(sider.some((side) => side.path === "/ie/dublin/dublin-city/"));
   assert.ok(sider.some((side) => side.path === "/ie/dublin/blackrock/"));
+  assert.ok(sider.some((side) => side.path === "/ie/cork/cork/"));
+  assert.ok(sider.some((side) => side.path === "/ie/louth/louth/"));
+  assert.ok(sider.some((side) => side.path === "/ie/limerick/limerick/"));
   assert.ok(sider.some((side) => side.path === "/de/berlin/berlin/sport/"));
   assert.ok(sider.some((side) => side.path === "/gb/england/sutton/may-half-term/"));
   assert.equal(sider.some((side) => side.path.includes("/school-holidays/")), false);
+  // tilbudSider setter ikke indeks på IE-hubben (kalendere=0 der). /ie/ får indeks via hubberSomSlippes i katalog.
+  // Uten GSC forblir by-, ferie- og kategorisider noindex.
   assert.equal(sider.some((side) => side.land === "IE" && side.indeks), false);
-  assert.ok(tellGrupper(leirer.filter((rad) => rad.land === "IE")) < 10);
+  assert.ok(tellGrupper(leirer.filter((rad) => rad.land === "IE")) >= 10);
   const berlin = sider.find((side) => side.path === "/de/berlin/berlin/sport/");
   assert.ok(berlin.antall >= 3);
   assert.equal(berlin.indeks, false);
