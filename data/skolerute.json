@@ -24,10 +24,10 @@
     "sommer": {
       "sisteSkole": "2027-06-18",
       "forsteSkole": "2027-08-16",
-      "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2026-08-13-1631",
-      "forsteKildeUrl": "https://lovdata.no/dokument/LF/forskrift/2026-08-13-1631"
+      "kildeUrl": "https://lovdata.no/dokument/LTII/forskrift/2026-08-13-1631",
+      "forsteKildeUrl": "https://lovdata.no/dokument/LTII/forskrift/2026-08-13-1631"
     },
-    "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2026-08-13-1631",
+    "kildeUrl": "https://lovdata.no/dokument/LTII/forskrift/2026-08-13-1631",
     "kildeType": "lovdata",
     "merknad": "Avvik avklart 26.11.2026. Brukt: endringsforskrift FOR-2026-08-13-1631 (utdanningsdirektøren 13.08.2026), som gjengir hele tabellen; feriedatoene er de samme som i FOR-2025-06-25-3097. Påskeferie t.o.m. tirsdag 30.03. | sommer: Første skoledag mandag 16.08 fra endringsforskrift FOR-2026-08-13-1631. Den opprinnelige FOR-2025-06-25-3097 sa mandag 23.08.",
     "slug": "oslo"
@@ -57,10 +57,10 @@
     "sommer": {
       "sisteSkole": "2027-06-18",
       "forsteSkole": "2027-08-16",
-      "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2025-06-23-1333",
+      "kildeUrl": "https://lovdata.no/dokument/LTII/forskrift/2025-06-23-1333",
       "forsteKildeUrl": "https://lovdata.no/dokument/LF/forskrift/2026-06-02-992"
     },
-    "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2025-06-23-1333",
+    "kildeUrl": "https://lovdata.no/dokument/LTII/forskrift/2025-06-23-1333",
     "kildeType": "lovdata",
     "merknad": "Avvik avklart 26.11.2026. Brukt: endringsforskrift FOR-2025-06-23-1333 (fastsatt 23.06.2025), som flytter vinterferien til 1.–5. mars (uke 9). Den opprinnelige forskriften FOR-2025-06-03-980 (03.06.2025) sa 22.–26. februar. Kommunens side sier også 1.–5. mars. Veiledende rute; planleggingsdager varierer per skole. | sommer: AVVIK: Lovdata FOR-2025-06-23-1333 sier «onsdag 18. juni 2027», men 18.06.2027 er en fredag. Datoen 18.06 er brukt; ukedagen er feil i kilden (uavklart).",
     "slug": "bergen"
@@ -849,7 +849,7 @@
     "sommer": {
       "sisteSkole": "2027-06-24",
       "forsteSkole": "2027-08-19",
-      "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2025-09-25-2018",
+      "kildeUrl": "https://lovdata.no/dokument/LTII/forskrift/2025-09-25-2018",
       "forsteKildeUrl": "https://www.karmoy.kommune.no/innbygger/barn-og-familie/skole/skolerute/"
     },
     "kildeUrl": "https://www.karmoy.kommune.no/innbygger/barn-og-familie/skole/skolerute/",
@@ -1118,7 +1118,7 @@
     },
     "kildeUrl": "https://www.halden.kommune.no/haldenskolen/tjenester/skoleruta/",
     "kildeType": "kommune-side",
-    "merknad": "Samsvarer med forskrift https://lovdata.no/dokument/LF/forskrift/2026-09-10-1951 | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026). | sommer: Siste skoledag torsdag 17.06 fra FOR-2026-06-16-1476 (FOR-2026-06-16-1579 er opphevet ved FOR-2026-09-10-1951).",
+    "merknad": "Samsvarer med forskrift https://lovdata.no/dokument/LTII/forskrift/2026-09-10-1951 | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026). | sommer: Siste skoledag torsdag 17.06 fra FOR-2026-06-16-1476 (FOR-2026-06-16-1579 er opphevet ved FOR-2026-09-10-1951).",
     "slug": "halden"
   },
   {
@@ -1215,7 +1215,7 @@
       "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2026-01-20-184",
       "forsteKildeUrl": null
     },
-    "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2026-01-20-57",
+    "kildeUrl": "https://lovdata.no/dokument/LTII/forskrift/2026-01-20-57",
     "kildeType": "lovdata",
     "merknad": "Avvik avklart 26.11.2026. Brukt: FOR-2026-01-20-57 (kommunedirektøren 20.01.2026): vinterferie veke 9 (1.–5. mars). Kommunens høyringsside for 2026–2027 er eit utkast, ikkje eit vedtak, og er eldre enn forskrifta. | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026). | sommer: Siste skuledag torsdag 17.06 frå FOR-2026-01-20-184 (kunngjort 11.02.2026). FOR-2026-01-20-57 (same vedtaksdato) seier fredag 18.06. Den nyast kunngjorde er brukt (uavklart).",
     "slug": "alver"
@@ -3089,10 +3089,10 @@
     "sommer": {
       "sisteSkole": "2027-06-18",
       "forsteSkole": null,
-      "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2025-11-10-2239",
+      "kildeUrl": "https://lovdata.no/dokument/LTII/forskrift/2025-11-10-2239",
       "forsteKildeUrl": null
     },
-    "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2025-11-10-2239",
+    "kildeUrl": "https://lovdata.no/dokument/LTII/forskrift/2025-11-10-2239",
     "kildeType": "lovdata",
     "merknad": "Avvik avklart 26.11.2026. Brukt: endringsforskrift FOR-2025-11-10-2239 (kommunedirektøren 10.11.2025), som gjengir hele tabellen; feriedatoene er de samme som i FOR-2025-08-28-1777. | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
     "slug": "sogndal"
@@ -4665,10 +4665,10 @@
     "sommer": {
       "sisteSkole": "2027-06-18",
       "forsteSkole": "2027-08-19",
-      "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2026-02-11-872",
+      "kildeUrl": "https://lovdata.no/dokument/LTII/forskrift/2026-02-11-872",
       "forsteKildeUrl": "https://lovdata.no/dokument/LF/forskrift/2026-06-17-1757"
     },
-    "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2026-02-11-872",
+    "kildeUrl": "https://lovdata.no/dokument/LTII/forskrift/2026-02-11-872",
     "kildeType": "lovdata",
     "merknad": "Avvik avklart 26.11.2026. Brukt: endringsforskrift FOR-2026-02-11-872 (kommunestyret 11.02.2026): påskeferie t.o.m. tirsdag 30.03. Opprinnelig forskrift FOR-2025-11-19-2969 (19.11.2025) sa t.o.m. 29.03. Kommunens side sier 30.03 (samsvarer med endringen).",
     "slug": "tvedestrand"
@@ -5189,10 +5189,10 @@
     "sommer": {
       "sisteSkole": "2027-06-18",
       "forsteSkole": "2027-08-19",
-      "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2025-10-22-3101",
+      "kildeUrl": "https://lovdata.no/dokument/LTII/forskrift/2025-10-22-3101",
       "forsteKildeUrl": "https://lovdata.no/dokument/LF/forskrift/2026-10-21-2264"
     },
-    "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2025-10-22-3101",
+    "kildeUrl": "https://lovdata.no/dokument/LTII/forskrift/2025-10-22-3101",
     "kildeType": "lovdata",
     "merknad": "Avvik avklart 26.11.2026. Brukt: endringsforskrift FOR-2025-10-22-3101 (tenesteutvalet 22.10.2025), som gjengir hele tabellen; feriedatoene er de samme som i FOR-2025-10-22-3089.",
     "slug": "austevoll"
@@ -5641,10 +5641,10 @@
     "sommer": {
       "sisteSkole": "2027-06-18",
       "forsteSkole": null,
-      "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2026-09-03-1874",
+      "kildeUrl": "https://lovdata.no/dokument/LTII/forskrift/2026-09-03-1874",
       "forsteKildeUrl": null
     },
-    "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2026-09-03-1874",
+    "kildeUrl": "https://lovdata.no/dokument/LTII/forskrift/2026-09-03-1874",
     "kildeType": "lovdata",
     "merknad": "Avvik avklart 26.11.2026. Brukt: endringsforskrift FOR-2026-09-03-1874 (kommunestyret 03.09.2026), som gjengir hele tabellen; feriedatoene er de samme som i FOR-2026-01-22-447 (FOR-2026-01-22-135 utgikk ved en inkurie). | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
     "slug": "hol"
