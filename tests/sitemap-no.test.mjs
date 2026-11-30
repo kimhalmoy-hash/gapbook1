@@ -10,8 +10,10 @@ test("norske URL-er fra main finnes fortsatt", () => {
   const main = lesListe(new URL("./fixtures/sitemap-main.txt", import.meta.url));
   assert.ok(main.includes("/sommerleir/oslo/"));
   assert.ok(main.includes("/vinterferie/oslo/"));
-  assert.ok(main.includes("/sv/sommerleir/oslo/"));
-  assert.ok(main.includes("/en/sommerleir/oslo/"));
+  assert.ok(main.includes("/sv/sommerleir/"));
+  assert.ok(main.includes("/en/sommerleir/"));
+  assert.equal(main.includes("/sv/sommerleir/oslo/"), false);
+  assert.equal(main.includes("/en/sommerleir/oslo/"), false);
   assert.equal(main.some((sti) => sti.startsWith("/no/")), false);
   const ut = new URL("../out/sitemap.xml", import.meta.url);
   if (!existsSync(ut)) return;
@@ -22,11 +24,15 @@ test("norske URL-er fra main finnes fortsatt", () => {
   assert.equal(naa.has("/sommerleir/uke-24/"), false);
   assert.equal(naa.has("/sv/sommerleir/uke-24/"), false);
   assert.equal(naa.has("/en/sommerleir/uke-24/"), false);
-  for (const sti of ["/sommerleir/uke-24/", "/sv/sommerleir/uke-24/", "/en/sommerleir/uke-24/"]) {
+  for (const sti of ["/sommerleir/uke-24/", "/sv/sommerleir/uke-24/", "/en/sommerleir/uke-24/", "/sv/sommerleir/oslo/", "/en/sommerleir/oslo/"]) {
     const fil = new URL(`../out${sti}index.html`, import.meta.url);
     assert.equal(existsSync(fil), true, sti);
     assert.match(readFileSync(fil, "utf8"), /noindex,\s*follow/);
   }
+  assert.equal(naa.has("/sv/sommerleir/oslo/"), false);
+  assert.equal(naa.has("/en/sommerleir/oslo/"), false);
+  assert.equal(naa.has("/sv/sommerleir/"), true);
+  assert.equal(naa.has("/en/sommerleir/"), true);
   assert.equal(naa.has("/no/oslo/school-holidays/"), false);
   assert.equal(naa.has("/ie/dublin/"), false);
   assert.equal(naa.has("/ie/school-holidays/"), true);
