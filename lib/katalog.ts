@@ -1319,23 +1319,29 @@ export function jsonLd(rute: Rute, side: SideModell): unknown[] {
     });
   }
   if (rute.kind !== "leir" && rute.kind !== "fremhevet") {
-    const bareBekreftet = rute.kind === "sesong" && rute.navn === "vinter";
-    const elementer = side.leirer
-      .filter((e) => !e.demo && (!bareBekreftet || e.status !== "forventet"))
-      .map((e, i) => ({
-        "@type": "ListItem",
-        position: i + 1,
-        name: e.tittel,
-        url: absolut(e.href),
-      }));
-    if (elementer.length) {
-      blokker.push({
-        "@context": "https://schema.org",
-        "@type": "ItemList",
-        name: side.h1,
-        url,
-        itemListElement: elementer,
-      });
+    const sesongRute = rute.kind === "sesong" || rute.kind === "ferieKommune" || rute.kind === "ferieUke";
+    // Påske har ingen bekreftede tilbud: ingen ItemList (heller ikke med bare forventede).
+    if (!(sesongRute && rute.navn === "paske")) {
+      const bareBekreftet =
+        (rute.kind === "sesong" || rute.kind === "ferieKommune") &&
+        (rute.navn === "vinter" || rute.navn === "sommer");
+      const elementer = side.leirer
+        .filter((e) => !e.demo && (!bareBekreftet || e.status !== "forventet"))
+        .map((e, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          name: e.tittel,
+          url: absolut(e.href),
+        }));
+      if (elementer.length) {
+        blokker.push({
+          "@context": "https://schema.org",
+          "@type": "ItemList",
+          name: side.h1,
+          url,
+          itemListElement: elementer,
+        });
+      }
     }
   }
   return blokker;

@@ -3,6 +3,8 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import { erIntern, guideLenker, inlineTekst, parseGuide, tilpassLenker } from "../lib/guide.mjs";
 import { fyllVinterferieGuide } from "../lib/vinterferie-guide.mjs";
+import { fyllSommerleirGuide } from "../lib/sommerleir-guide.mjs";
+import { fyllPaskeGuide } from "../lib/paske-guide.mjs";
 import { guideData, i18n, katalog } from "./lib/last-katalog.mjs";
 import skoleruteJson from "../data/skolerute.json" with { type: "json" };
 import leirerJson from "../data/leirer.json" with { type: "json" };
@@ -11,11 +13,17 @@ const { alleRuter, finnRute, indekserbar, jsonLd, metadataFor, modell, sammeSti 
 const FILER = {
   vinter: new URL("../data/guide-2027/vinterferie-nb.md", import.meta.url),
   sommer: new URL("../data/guide-2027/sommerleir-nb.md", import.meta.url),
+  paske: new URL("../data/guide-2027/paskeferie-nb.md", import.meta.url),
 };
+function fyllGuide(navn, raw) {
+  if (navn === "vinter") return fyllVinterferieGuide(raw, skoleruteJson, leirerJson);
+  if (navn === "sommer") return fyllSommerleirGuide(raw, skoleruteJson, leirerJson);
+  if (navn === "paske") return fyllPaskeGuide(raw, skoleruteJson, leirerJson);
+  return raw;
+}
 function lesGuide(navn, url) {
   const raw = readFileSync(url, "utf8");
-  const md = navn === "vinter" ? fyllVinterferieGuide(raw, skoleruteJson, leirerJson) : raw;
-  return parseGuide(md);
+  return parseGuide(fyllGuide(navn, raw));
 }
 const guider = Object.fromEntries(Object.entries(FILER).map(([navn, url]) => [navn, lesGuide(navn, url)]));
 
