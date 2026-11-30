@@ -107,11 +107,7 @@ Se også [Vinterferie i Oslo](/vinterferie/oslo/).
 
 - **[Klatrecamp vinterferien 10–16 år (Skullerud)](/leir/oslo-klatresenter-klatrecamp-vinterferien-10-16-ar-skullerud-oslo-oslo/)** (Oslo Klatresenter) · Uke 8 · 22. feb. 2027–24. feb. 2027 · Klatring · Oslo · 10–16 år · Påmelding: ukjent – sjekk arrangørens side · Sist sjekket på WeekSlot: 27. nov. 2026 · _WeekSlot merker at noe mangler på kilden._
 
-- **[Saltouke vinterferien (Haslehallen)](/leir/oslo-turnforening-saltouke-vinterferien-haslehallen-oslo-oslo/)** (Oslo Turnforening) · Uke 8 · 22. feb. 2027–26. feb. 2027 · Idrett · Oslo · 10–14 år · Påmelding: ukjent – sjekk arrangørens side · Sist sjekket på WeekSlot: 27. nov. 2026 · _WeekSlot merker at noe mangler på kilden._
-
 - **[Sjakkleir i vinterferien (Skøyen skole)](/leir/sjakkevent-sjakkleir-pa-skoyen-skole-sjakkleir-i-vinterferien-skoyen-skole-oslo-oslo/)** (SjakkEvent (sjakkleir på Skøyen skole)) · Uke 8 · 22. feb. 2027–26. feb. 2027 · sjakk · Oslo · 6–12 år · Påmelding åpen · Sist sjekket på WeekSlot: 27. nov. 2026
-
-- **[Turnskole vinterferien (Haslehallen)](/leir/oslo-turnforening-turnskole-vinterferien-haslehallen-oslo-oslo/)** (Oslo Turnforening) · Uke 8 · 22. feb. 2027–26. feb. 2027 · Idrett · Oslo · 6–10 år · Påmelding: ukjent – sjekk arrangørens side · Sist sjekket på WeekSlot: 27. nov. 2026 · _WeekSlot merker at noe mangler på kilden._
 
 - **[Vinterferiecamp ishockey, Løren ishall](/leir/hasle-loren-il-ishockey-vinterferiecamp-ishockey-loren-ishall-oslo-oslo/)** (Hasle-Løren IL Ishockey) · Uke 8 · 22. feb. 2027–24. feb. 2027 · Idrett · Oslo · 8–14 år · Påmelding åpen · Sist sjekket på WeekSlot: 27. nov. 2026
 
@@ -119,7 +115,11 @@ Se også [Vinterferie i Oslo](/vinterferie/oslo/).
 
 - **[Lyn Vintercamp (Kringsjå)](/leir/lyn-fotball-lyn-vintercamp-kringsja-oslo-oslo/) (forventet, ikke bekreftet for 2027)** (Lyn Fotball) · Ventet uke 8 (ikke bekreftet) · Idrett · Oslo · Alder ikke oppgitt · Påmelding: ukjent – sjekk arrangørens side · Fjorårets dato: 16.–18.02.2026. Siden viser bare 2026-program (også sommerfotball… · Sist sjekket på WeekSlot: 27. nov. 2026 · _**Forventet** – 2027-dato ikke publisert ennå på arrangørens side (slik merket på WeekSlot 28.11.2026)._
 
+- **[Saltouke vinterferien (Haslehallen)](/leir/oslo-turnforening-saltouke-vinterferien-haslehallen-oslo-oslo/) (forventet, ikke bekreftet for 2027)** (Oslo Turnforening) · Ventet uke 8 (ikke bekreftet) · Idrett · Oslo · 10–14 år · Påmelding: ukjent – sjekk arrangørens side · 2027-dato ikke lenger synlig på kildesiden · Sist sjekket på WeekSlot: 30. nov. 2026 · _**Forventet** – 2027-dato ikke publisert ennå på arrangørens side (slik merket på WeekSlot 30.11.2026)._
+
 - **[Treningssamling i vinterferien (Leirskallen)](/leir/nordstrand-turnforening-treningssamling-i-vinterferien-leirskallen-oslo-oslo/) (forventet, ikke bekreftet for 2027)** (Nordstrand Turnforening) · Ventet uke 8 (ikke bekreftet) · Idrett · Oslo · Alder ikke oppgitt · Påmelding: ukjent – sjekk arrangørens side · Fjorårets dato: 16.–18.02.2026, kl. 13–16.30, født 2008–2017. 2027 ikke publisert · Sist sjekket på WeekSlot: 27. nov. 2026 · _**Forventet** – 2027-dato ikke publisert ennå på arrangørens side (slik merket på WeekSlot 28.11.2026)._
+
+- **[Turnskole vinterferien (Haslehallen)](/leir/oslo-turnforening-turnskole-vinterferien-haslehallen-oslo-oslo/) (forventet, ikke bekreftet for 2027)** (Oslo Turnforening) · Ventet uke 8 (ikke bekreftet) · Idrett · Oslo · 6–10 år · Påmelding: ukjent – sjekk arrangørens side · 2027-dato ikke lenger synlig på kildesiden · Sist sjekket på WeekSlot: 30. nov. 2026 · _**Forventet** – 2027-dato ikke publisert ennå på arrangørens side (slik merket på WeekSlot 30.11.2026)._
 
 - **[VinterCamp parkour (Konows gate)](/leir/oslo-parkour-park-vintercamp-parkour-konows-gate-oslo-oslo/) (forventet, ikke bekreftet for 2027)** (Oslo Parkour Park) · Ventet uke 8 (ikke bekreftet) · Idrett · Oslo · 8–13 år · Påmelding: ukjent – sjekk arrangørens side · Sist sjekket på WeekSlot: 27. nov. 2026 · _**Forventet** – 2027-dato ikke publisert ennå på arrangørens side (slik merket på WeekSlot 28.11.2026)._
 
