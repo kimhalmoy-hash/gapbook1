@@ -232,9 +232,10 @@ test("personvernsidene finnes på alle tre språk, på samme adresser som før",
     assert.ok(blokker.some((b) => b.type === "ul"));
   }
   const sitemap = readFileSync(path.join(ROT, "tests", "fixtures", "sitemap-main-558c160.txt"), "utf8");
-  for (const u of ["https://weekslot.com/personvern/", "https://weekslot.com/sv/integritet/", "https://weekslot.com/en/privacy/"]) {
-    assert.ok(sitemap.split("\n").includes(u), u);
-  }
+  assert.ok(sitemap.split("\n").includes("https://weekslot.com/personvern/"));
+  // sv/en-personvern består som sider (adressene over), men er ikke i sitemap.
+  assert.equal(sitemap.split("\n").includes("https://weekslot.com/sv/integritet/"), false);
+  assert.equal(sitemap.split("\n").includes("https://weekslot.com/en/privacy/"), false);
 });
 
 test("personverntekstene nevner behandlingsansvarlig og samtykkelenken, og gamle løfter er borte", () => {
@@ -276,10 +277,10 @@ test("meta description for personvernsidene er første avsnitt", () => {
 
 // ---------- Sitemap og eksport ----------
 
-test("baseline-sitemapen fra main (558c160) har 647 URL-er", () => {
+test("baseline-sitemapen fra main (558c160) har 445 URL-er", () => {
   const urler = les("tests", "fixtures", "sitemap-main-558c160.txt").split("\n").filter(Boolean);
-  assert.equal(urler.length, 647);
-  assert.equal(new Set(urler).size, 647);
+  assert.equal(urler.length, 445);
+  assert.equal(new Set(urler).size, 445);
 });
 
 const ute = path.join(ROT, "out");

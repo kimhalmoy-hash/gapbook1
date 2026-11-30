@@ -14,6 +14,7 @@ import { byggKalendere, hubberSomSlippes } from "@/lib/kalender-land.mjs";
 import puljerJson from "@/data/gb-puljer.json";
 import globaleLeirerJson from "@/data/leirer-global.json";
 import { personvernBeskrivelse } from "@/lib/personvern.mjs";
+import { svEnKanIndekseres } from "@/lib/sprak-indeks.mjs";
 import {
   campIFerie,
   campUker,
@@ -453,13 +454,14 @@ function leirerFor(rute: Rute): Leir[] {
 }
 
 export function indekserbar(rute: Rute): boolean {
-  if (rute.kind === "skoleruta" || rute.kind === "skolerutaHub") return skolerutaIndeks(rute.kind, rute.locale) === true;
-  if (rute.kind === "fremhevet" || rute.kind === "personvern") return true;
-  if (rute.kind === "global") return rute.indeks === true;
-  if (rute.kind === "leir") {
-    return gruppeTellerMotTerskel(GRUPPE_SLUG.get(rute.id) || [], I_DAG);
-  }
-  return antallIndeks(leirerFor(rute)) >= TEMA_MIN;
+  let ok = false;
+  if (rute.kind === "skoleruta" || rute.kind === "skolerutaHub") ok = skolerutaIndeks(rute.kind, rute.locale) === true;
+  else if (rute.kind === "fremhevet" || rute.kind === "personvern") ok = true;
+  else if (rute.kind === "global") ok = rute.indeks === true;
+  else if (rute.kind === "leir") ok = gruppeTellerMotTerskel(GRUPPE_SLUG.get(rute.id) || [], I_DAG);
+  else ok = antallIndeks(leirerFor(rute)) >= TEMA_MIN;
+  if (!ok) return false;
+  return svEnKanIndekseres(rute, sammeSti(rute, rute.locale));
 }
 
 function feltFor(rad: (typeof skolerute)[number], navn: SesongNavn) {
@@ -1152,7 +1154,12 @@ export function modell(rute: Rute): SideModell {
   if (rute.kind === "leir") {
     const forste = (GRUPPE_SLUG.get(rute.id) || []).find((x) => synlig(x, I_DAG));
     if (forste) {
-      const valgt = velgFlereTilbud(GRUPPER, rute.id, I_DAG, {
+      // Bare lenker til sider som er indekserbare i dette språket (samme krav som sjekk-eksport).
+      const kandidater = GRUPPER.filter((g) => {
+        const annen = finnRute(rute.locale === "nb" ? ["leir", g.slug] : [rute.locale, "leir", g.slug]);
+        return Boolean(annen && indekserbar(annen));
+      });
+      const valgt = velgFlereTilbud(kandidater, rute.id, I_DAG, {
         kommuneSlug: slug(forste.kommune),
         fylkeSlug: slug(forste.fylke || ""),
       });
