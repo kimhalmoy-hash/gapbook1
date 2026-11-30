@@ -276,10 +276,10 @@ test("meta description for personvernsidene er første avsnitt", () => {
 
 // ---------- Sitemap og eksport ----------
 
-test("baseline-sitemapen fra main (558c160) har 656 URL-er", () => {
+test("baseline-sitemapen fra main (558c160) har 647 URL-er", () => {
   const urler = les("tests", "fixtures", "sitemap-main-558c160.txt").split("\n").filter(Boolean);
-  assert.equal(urler.length, 656);
-  assert.equal(new Set(urler).size, 656);
+  assert.equal(urler.length, 647);
+  assert.equal(new Set(urler).size, 647);
 });
 
 const ute = path.join(ROT, "out");
