@@ -3,7 +3,6 @@ https://weekslot.com/arrangor/
 https://weekslot.com/en/
 https://weekslot.com/en/arrangor/
 https://weekslot.com/en/idrettsleir/
-https://weekslot.com/en/idrettsleir/oslo/
 https://weekslot.com/en/idrettsleir/stavanger/
 https://weekslot.com/en/leir/akks-trondheim-loud-songs-latskrivercamp-vinterferien-2027-trondheim-trondheim/
 https://weekslot.com/en/leir/baerums-skiklub-vinterferiekurs-alpint-3-dager-man-ons-baerum-baerum/
@@ -45,8 +44,6 @@ https://weekslot.com/en/leir/oslo-seilforening-sommerleir-seilglede-uke-26-lille
 https://weekslot.com/en/leir/oslo-seilforening-sommerleir-seilglede-uke-27-lille-herbern-oslo-oslo/
 https://weekslot.com/en/leir/oslo-seilforening-sommerleir-seilglede-uke-32-lille-herbern-oslo-oslo/
 https://weekslot.com/en/leir/oslo-seilforening-sommerleir-seilglede-uke-33-lille-herbern-oslo-oslo/
-https://weekslot.com/en/leir/oslo-turnforening-saltouke-vinterferien-haslehallen-oslo-oslo/
-https://weekslot.com/en/leir/oslo-turnforening-turnskole-vinterferien-haslehallen-oslo-oslo/
 https://weekslot.com/en/leir/pivot-studio-kodekurs-for-barn-i-sommerferien-the-lab-skoyen-oslo-oslo/
 https://weekslot.com/en/leir/playwell-sommerskole-gaming-og-spillutvikling-uke-26-bergen-bergen/
 https://weekslot.com/en/leir/playwell-sommerskole-gaming-og-spillutvikling-uke-27-bergen-bergen/
@@ -118,7 +115,6 @@ https://weekslot.com/en/vinterferie/uke-7/
 https://weekslot.com/en/vinterferie/uke-8/
 https://weekslot.com/en/vinterferie/uke-9/
 https://weekslot.com/idrettsleir/
-https://weekslot.com/idrettsleir/oslo/
 https://weekslot.com/idrettsleir/stavanger/
 https://weekslot.com/leir/akks-trondheim-loud-songs-latskrivercamp-vinterferien-2027-trondheim-trondheim/
 https://weekslot.com/leir/baerums-skiklub-vinterferiekurs-alpint-3-dager-man-ons-baerum-baerum/
@@ -160,8 +156,6 @@ https://weekslot.com/leir/oslo-seilforening-sommerleir-seilglede-uke-26-lille-he
 https://weekslot.com/leir/oslo-seilforening-sommerleir-seilglede-uke-27-lille-herbern-oslo-oslo/
 https://weekslot.com/leir/oslo-seilforening-sommerleir-seilglede-uke-32-lille-herbern-oslo-oslo/
 https://weekslot.com/leir/oslo-seilforening-sommerleir-seilglede-uke-33-lille-herbern-oslo-oslo/
-https://weekslot.com/leir/oslo-turnforening-saltouke-vinterferien-haslehallen-oslo-oslo/
-https://weekslot.com/leir/oslo-turnforening-turnskole-vinterferien-haslehallen-oslo-oslo/
 https://weekslot.com/leir/pivot-studio-kodekurs-for-barn-i-sommerferien-the-lab-skoyen-oslo-oslo/
 https://weekslot.com/leir/playwell-sommerskole-gaming-og-spillutvikling-uke-26-bergen-bergen/
 https://weekslot.com/leir/playwell-sommerskole-gaming-og-spillutvikling-uke-27-bergen-bergen/
@@ -523,7 +517,6 @@ https://weekslot.com/sommerleir/uke-33/
 https://weekslot.com/sv/
 https://weekslot.com/sv/arrangor/
 https://weekslot.com/sv/idrettsleir/
-https://weekslot.com/sv/idrettsleir/oslo/
 https://weekslot.com/sv/idrettsleir/stavanger/
 https://weekslot.com/sv/integritet/
 https://weekslot.com/sv/leir/akks-trondheim-loud-songs-latskrivercamp-vinterferien-2027-trondheim-trondheim/
@@ -566,8 +559,6 @@ https://weekslot.com/sv/leir/oslo-seilforening-sommerleir-seilglede-uke-26-lille
 https://weekslot.com/sv/leir/oslo-seilforening-sommerleir-seilglede-uke-27-lille-herbern-oslo-oslo/
 https://weekslot.com/sv/leir/oslo-seilforening-sommerleir-seilglede-uke-32-lille-herbern-oslo-oslo/
 https://weekslot.com/sv/leir/oslo-seilforening-sommerleir-seilglede-uke-33-lille-herbern-oslo-oslo/
-https://weekslot.com/sv/leir/oslo-turnforening-saltouke-vinterferien-haslehallen-oslo-oslo/
-https://weekslot.com/sv/leir/oslo-turnforening-turnskole-vinterferien-haslehallen-oslo-oslo/
 https://weekslot.com/sv/leir/pivot-studio-kodekurs-for-barn-i-sommerferien-the-lab-skoyen-oslo-oslo/
 https://weekslot.com/sv/leir/playwell-sommerskole-gaming-og-spillutvikling-uke-26-bergen-bergen/
 https://weekslot.com/sv/leir/playwell-sommerskole-gaming-og-spillutvikling-uke-27-bergen-bergen/

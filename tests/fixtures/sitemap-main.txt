@@ -3,7 +3,6 @@
 /en/
 /en/arrangor/
 /en/idrettsleir/
-/en/idrettsleir/oslo/
 /en/idrettsleir/stavanger/
 /en/leir/akks-trondheim-loud-songs-latskrivercamp-vinterferien-2027-trondheim-trondheim/
 /en/leir/baerums-skiklub-vinterferiekurs-alpint-3-dager-man-ons-baerum-baerum/
@@ -45,8 +44,6 @@
 /en/leir/oslo-seilforening-sommerleir-seilglede-uke-27-lille-herbern-oslo-oslo/
 /en/leir/oslo-seilforening-sommerleir-seilglede-uke-32-lille-herbern-oslo-oslo/
 /en/leir/oslo-seilforening-sommerleir-seilglede-uke-33-lille-herbern-oslo-oslo/
-/en/leir/oslo-turnforening-saltouke-vinterferien-haslehallen-oslo-oslo/
-/en/leir/oslo-turnforening-turnskole-vinterferien-haslehallen-oslo-oslo/
 /en/leir/pivot-studio-kodekurs-for-barn-i-sommerferien-the-lab-skoyen-oslo-oslo/
 /en/leir/playwell-sommerskole-gaming-og-spillutvikling-uke-26-bergen-bergen/
 /en/leir/playwell-sommerskole-gaming-og-spillutvikling-uke-27-bergen-bergen/
@@ -118,7 +115,6 @@
 /en/vinterferie/uke-8/
 /en/vinterferie/uke-9/
 /idrettsleir/
-/idrettsleir/oslo/
 /idrettsleir/stavanger/
 /leir/akks-trondheim-loud-songs-latskrivercamp-vinterferien-2027-trondheim-trondheim/
 /leir/baerums-skiklub-vinterferiekurs-alpint-3-dager-man-ons-baerum-baerum/
@@ -160,8 +156,6 @@
 /leir/oslo-seilforening-sommerleir-seilglede-uke-27-lille-herbern-oslo-oslo/
 /leir/oslo-seilforening-sommerleir-seilglede-uke-32-lille-herbern-oslo-oslo/
 /leir/oslo-seilforening-sommerleir-seilglede-uke-33-lille-herbern-oslo-oslo/
-/leir/oslo-turnforening-saltouke-vinterferien-haslehallen-oslo-oslo/
-/leir/oslo-turnforening-turnskole-vinterferien-haslehallen-oslo-oslo/
 /leir/pivot-studio-kodekurs-for-barn-i-sommerferien-the-lab-skoyen-oslo-oslo/
 /leir/playwell-sommerskole-gaming-og-spillutvikling-uke-26-bergen-bergen/
 /leir/playwell-sommerskole-gaming-og-spillutvikling-uke-27-bergen-bergen/
@@ -523,7 +517,6 @@
 /sv/
 /sv/arrangor/
 /sv/idrettsleir/
-/sv/idrettsleir/oslo/
 /sv/idrettsleir/stavanger/
 /sv/integritet/
 /sv/leir/akks-trondheim-loud-songs-latskrivercamp-vinterferien-2027-trondheim-trondheim/
@@ -566,8 +559,6 @@
 /sv/leir/oslo-seilforening-sommerleir-seilglede-uke-27-lille-herbern-oslo-oslo/
 /sv/leir/oslo-seilforening-sommerleir-seilglede-uke-32-lille-herbern-oslo-oslo/
 /sv/leir/oslo-seilforening-sommerleir-seilglede-uke-33-lille-herbern-oslo-oslo/
-/sv/leir/oslo-turnforening-saltouke-vinterferien-haslehallen-oslo-oslo/
-/sv/leir/oslo-turnforening-turnskole-vinterferien-haslehallen-oslo-oslo/
 /sv/leir/pivot-studio-kodekurs-for-barn-i-sommerferien-the-lab-skoyen-oslo-oslo/
 /sv/leir/playwell-sommerskole-gaming-og-spillutvikling-uke-26-bergen-bergen/
 /sv/leir/playwell-sommerskole-gaming-og-spillutvikling-uke-27-bergen-bergen/
