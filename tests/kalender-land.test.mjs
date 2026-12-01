@@ -6,7 +6,7 @@ import { parseSkolekalender, validerSkolekalender } from "../lib/skolekalender.m
 import { SEARCH_CONSOLE_VERIFISERT } from "../lib/terskel.mjs";
 
 const puljer = JSON.parse(readFileSync(new URL("../data/gb-puljer.json", import.meta.url), "utf8"));
-const { sider, innhold } = byggKalendere("2026-11-28", puljer);
+const { sider, innhold } = byggKalendere("2026-12-01", puljer);
 
 test("kilder eldre enn 90 dager er ikke ferske", () => {
   assert.equal(kildeErFersk("2026-11-28", "2026-11-28"), true);
