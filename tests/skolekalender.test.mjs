@@ -15,7 +15,7 @@ const geo = JSON.parse(readFileSync(new URL("../data/geografi.json", import.meta
 const rader = lesSkolekalender();
 
 test("skolekalenderen følger skjema v2", () => {
-  assert.equal(rader.length, 1933);
+  assert.equal(rader.length, 1938);
   assert.deepEqual(validerSkolekalender(rader), []);
   const uke = /^\d{4}-W\d{2}$/;
   assert.ok(rader.every((rad) => !rad.iso_uke_fra || uke.test(rad.iso_uke_fra)));
