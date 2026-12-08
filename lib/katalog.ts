@@ -925,6 +925,14 @@ function soketittel(rute: Rute): string | null {
   return (sokeTitler as Record<string, string>)[path] || null;
 }
 
+const HJEM_BRODSMUL: Record<string, string> = {
+  DE: "Startseite",
+  AT: "Startseite",
+  SE: "Startsida",
+  GB: "Home",
+  IE: "Home",
+};
+
 export function modell(rute: Rute): SideModell {
   const tekst = copy(rute.locale);
   const home = sti(rute.locale, []);
@@ -1119,6 +1127,11 @@ export function modell(rute: Rute): SideModell {
     kalender = { perioder: blokk.perioder, kommuner: blokk.kommuner, delomrade: blokk.delomrade };
     utenlandsk = { tilbud: [], lenker: [] };
     sesongLenkerTom = true;
+    const hjem = HJEM_BRODSMUL[rute.landKode] || "Home";
+    utenlandskCrumbs = [
+      { name: hjem, href: `/${rute.landKode.toLowerCase()}/` },
+      { name: h1, href: rute.path },
+    ];
   }
 
   if (rute.kind === "global" && rute.landKode && rute.landKode !== "NO" && !kalender) {
