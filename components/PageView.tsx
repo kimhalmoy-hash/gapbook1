@@ -56,7 +56,7 @@ export function PageView({ rute }: { rute: Rute }) {
           </nav>
           <h1 className="mt-4 max-w-4xl font-serif text-4xl leading-tight sm:text-5xl">{side.h1}</h1>
           {side.ingress ? <p className="mt-4 max-w-2xl text-lg text-muted">{side.ingress}</p> : null}
-          {side.kalender ? <KalenderLand kalender={side.kalender} /> : null}
+          {side.kalender ? <KalenderLand kalender={side.kalender} kildeEtikett={kildeEtikett(side.spraakKode)} delomradeOverskrift={delomradeOverskrift(side.spraakKode)} /> : null}
           {side.utenlandsk.lenker.length ? (
             <ul className="mt-6 flex flex-wrap gap-2 text-sm">
               {side.utenlandsk.lenker.map((lenke) => (
@@ -458,7 +458,29 @@ function Innhold({ side, plasser }: { side: ReturnType<typeof modell>; plasser: 
   );
 }
 
-function KalenderLand({ kalender }: { kalender: NonNullable<ReturnType<typeof modell>["kalender"]> }) {
+function kildeEtikett(spraakKode: string | null): string {
+  if (spraakKode === "de-DE" || spraakKode === "de-AT") return "Quelle";
+  if (spraakKode === "sv-SE") return "Källa";
+  if (spraakKode === "en-GB" || spraakKode === "en-IE") return "Source";
+  return "Kilde";
+}
+
+function delomradeOverskrift(spraakKode: string | null): string {
+  if (spraakKode === "de-DE" || spraakKode === "de-AT") return "Gilt nur für Teile der Region";
+  if (spraakKode === "sv-SE") return "Gäller endast delar av regionen";
+  if (spraakKode === "en-GB" || spraakKode === "en-IE") return "Applies to parts of the region only";
+  return "Gjelder bare deler av regionen";
+}
+
+function KalenderLand({
+  kalender,
+  kildeEtikett: kilde,
+  delomradeOverskrift,
+}: {
+  kalender: NonNullable<ReturnType<typeof modell>["kalender"]>;
+  kildeEtikett: string;
+  delomradeOverskrift: string;
+}) {
   return (
     <div className="mt-8 grid gap-8">
       {kalender.perioder.length ? (
@@ -467,8 +489,10 @@ function KalenderLand({ kalender }: { kalender: NonNullable<ReturnType<typeof mo
             <li key={`${rad.navn}-${rad.fra}`} className="rounded-xl border border-line bg-card px-4 py-3 text-sm">
               <p className="font-medium">{rad.navn}</p>
               <p>{rad.fra}–{rad.til} · {rad.uke}</p>
-              {rad.kilder.map((url) => (
-                <a key={url} className="mr-3 text-pine hover:underline" href={url} rel="noopener noreferrer">Kilde</a>
+              {rad.kilder.map((url, indeks) => (
+                <a key={url} className="mr-3 text-pine hover:underline" href={url} rel="noopener noreferrer">
+                  {rad.kilder.length > 1 ? `${kilde} ${indeks + 1}` : kilde}
+                </a>
               ))}
             </li>
           ))}
@@ -486,7 +510,7 @@ function KalenderLand({ kalender }: { kalender: NonNullable<ReturnType<typeof mo
       ))}
       {kalender.delomrade.length ? (
         <section>
-          <h2 className="font-serif text-2xl">Gjelder bare deler av regionen</h2>
+          <h2 className="font-serif text-2xl">{delomradeOverskrift}</h2>
           <ul className="mt-2 text-sm">
             {kalender.delomrade.map((rad) => (
               <li key={`${rad.omrade}-${rad.navn}`}>{rad.omrade}: {rad.navn} {rad.fra}–{rad.til}</li>
