@@ -378,8 +378,8 @@ test("importert skolerute og leirer", () => {
   assert.equal(alta.vinterferie.datoTil, "2027-02-26");
   assert.equal(skolerute.some((r) => r.kommune === "Rælingen"), true);
   assert.equal(skolerute.some((r) => r.kildeType === "ikke funnet"), false);
-  assert.equal(leirer.length, 627);
-  assert.equal(leirer.filter((e) => e.status === "verifisert").length, 51);
+  assert.equal(leirer.length, 628);
+  assert.equal(leirer.filter((e) => e.status === "verifisert").length, 52);
   assert.equal(leirer.filter((e) => e.status === "delvis").length, 27);
   assert.equal(leirer.filter((e) => e.status === "forventet").length, 549);
   const fjor = leirer.filter((e) => erFjoraarsSommer(e));
