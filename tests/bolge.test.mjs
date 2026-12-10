@@ -57,7 +57,7 @@ test("bølge 1-ruter har data, og Irland er over gruppeterskelen", () => {
   assert.equal(SEARCH_CONSOLE_VERIFISERT, false);
   assert.deepEqual(
     sider.filter((side) => side.indeks).map((side) => side.path),
-    ["/se/stockholm/", "/se/dalarna/", "/se/ostergotland/", "/se/jonkoping/", "/de/nordrhein-westfalen/", "/de/bayern/", "/de/baden-wuerttemberg/", "/de/hessen/", "/de/mecklenburg-vorpommern/", "/de/schleswig-holstein/", "/at/niederoesterreich/", "/gb/england/", "/gb/scotland/", "/gb/wales/"],
+    ["/se/stockholm/", "/se/dalarna/", "/se/ostergotland/", "/se/jonkoping/", "/de/nordrhein-westfalen/", "/de/bayern/", "/de/baden-wuerttemberg/", "/de/hessen/", "/de/niedersachsen/", "/de/mecklenburg-vorpommern/", "/de/schleswig-holstein/", "/at/steiermark/", "/at/niederoesterreich/", "/gb/england/", "/gb/scotland/", "/gb/wales/"],
   );
 });
 
