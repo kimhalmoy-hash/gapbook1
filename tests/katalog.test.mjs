@@ -379,9 +379,9 @@ test("importert skolerute og leirer", () => {
   assert.equal(skolerute.some((r) => r.kommune === "Rælingen"), true);
   assert.equal(skolerute.some((r) => r.kildeType === "ikke funnet"), false);
   assert.equal(leirer.length, 628);
-  assert.equal(leirer.filter((e) => e.status === "verifisert").length, 52);
+  assert.equal(leirer.filter((e) => e.status === "verifisert").length, 53);
   assert.equal(leirer.filter((e) => e.status === "delvis").length, 27);
-  assert.equal(leirer.filter((e) => e.status === "forventet").length, 549);
+  assert.equal(leirer.filter((e) => e.status === "forventet").length, 548);
   const fjor = leirer.filter((e) => erFjoraarsSommer(e));
   assert.ok(fjor.length > 0);
   for (const e of fjor) {
