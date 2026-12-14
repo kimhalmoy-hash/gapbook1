@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { byggKalendere, kalenderTall, kildeErFersk, lesSluppet, merkKoe } from "../lib/kalender-land.mjs";
+import { LANDKVOTE, byggKalendere, hubberSomSlippes, kalenderTall, kildeErFersk, lesSluppet, merkKoe } from "../lib/kalender-land.mjs";
 import { parseSkolekalender, validerSkolekalender } from "../lib/skolekalender.mjs";
 import { SEARCH_CONSOLE_VERIFISERT } from "../lib/terskel.mjs";
 
@@ -25,7 +25,7 @@ test("kalendere bygges fra verifiserte rader og køen holder 150", () => {
   assert.equal(tall.IE.bygget, 1);
   assert.equal(tall.IE.indeks, 1);
   assert.ok(tall.GB.bygget > 150);
-  assert.equal(tall.GB.indeks, 145);
+  assert.equal(tall.GB.indeks, 158); // 145→158: 13 nye GB-kalendersider sluppet 14.12.2026 (LANDKVOTE GB 163 = 158 + 5 hubber)
   assert.equal(tall.GB.indeks + tall.GB.koe, tall.GB.bygget);
   assert.equal(sider.some((side) => side.path === "/ie/school-holidays/" && side.indeks), true);
   const sachsen = innhold.get("/de/sachsen/schulferien/");
@@ -64,13 +64,13 @@ test("allerede slupne kalendersider fortrenges ikke av nye sider med bedre rang"
   const ny = side("/gb/england/ny/school-holidays/", 1);
   const sluppet = new Set(gamle.map((s) => s.path));
   // kvote 8 gir tak 3 for GB (5 plasser går til hubber)
-  merkKoe([ny, ...gamle], { kvote: 8, sluppet });
+  merkKoe([ny, ...gamle], { kvote: 8, sluppet, landKvote: {} });
   assert.deepEqual(gamle.map((s) => s.indeks), [true, true, true]);
   assert.equal(ny.indeks, false);
   assert.equal(ny.koe, true);
   // uten slupne sider ville den nye siden tatt plassen til siste side (feilen vi ikke skal ha)
   const a = [side("/gb/england/a/school-holidays/", 10), side("/gb/england/b/school-holidays/", 11), side("/gb/england/c/school-holidays/", 12), side("/gb/england/ny/school-holidays/", 1)];
-  merkKoe(a, { kvote: 8, sluppet: new Set() });
+  merkKoe(a, { kvote: 8, sluppet: new Set(), landKvote: {} });
   assert.equal(a[2].indeks, false);
 });
 
@@ -81,5 +81,23 @@ test("alle sider i data/kalender-sluppet.json er fortsatt indekserbare, og ingen
   const mangler = [...sluppet].filter((p) => !indeks.has(p));
   assert.deepEqual(mangler, []);
   const tall = kalenderTall(nå);
-  assert.ok(tall.GB.indeks <= 145);
+  assert.ok(tall.GB.indeks <= LANDKVOTE.GB - 5);
+});
+
+const NYE_GB = ["west-sussex", "wandsworth", "lambeth", "bolton", "salford", "walsall", "sefton", "cumberland", "westmorland-and-furness", "merton", "calderdale", "bury", "hammersmith-and-fulham"].map((n) => "/gb/england/" + n + "/school-holidays/");
+
+test("GB-slipp 14.12: de 13 nye sidene er indekserbare, ingen eldre side skyves ut, hubbene står", () => {
+  const { sider: nå } = byggKalendere("2026-12-14", puljer);
+  const per = new Map(nå.map((s) => [s.path, s]));
+  for (const sti of NYE_GB) assert.equal(per.get(sti)?.indeks, true, sti);
+  const tall = kalenderTall(nå);
+  assert.equal(tall.GB.indeks, 158);
+  assert.equal(tall.GB.indeks, 145 + NYE_GB.length);
+  const hubber = hubberSomSlippes(nå);
+  for (const sti of ["/gb/", "/gb/england/", "/gb/scotland/", "/gb/wales/", "/gb/northern-ireland/"]) assert.ok(hubber.has(sti), sti);
+  assert.equal(tall.GB.indeks + [...hubber].filter((s) => s.startsWith("/gb/")).length, LANDKVOTE.GB);
+});
+
+test("taket for GB er hevet akkurat nok: 163 totalt, andre land uendret på 150", () => {
+  assert.deepEqual(LANDKVOTE, { GB: 163 });
 });
