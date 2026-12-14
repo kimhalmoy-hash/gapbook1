@@ -5,7 +5,6 @@
     "kommune": "Oslo",
     "kommunenummer": "0301",
     "fylke": "Oslo",
-    "folketall": 731375,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -28,8 +27,8 @@
       "forsteKildeUrl": "https://lovdata.no/dokument/LTII/forskrift/2026-08-13-1631"
     },
     "kildeUrl": "https://lovdata.no/dokument/LTII/forskrift/2026-08-13-1631",
-    "kildeType": "lovdata",
-    "merknad": "Avvik avklart 26.11.2026. Brukt: endringsforskrift FOR-2026-08-13-1631 (utdanningsdirektøren 13.08.2026), som gjengir hele tabellen; feriedatoene er de samme som i FOR-2025-06-25-3097. Påskeferie t.o.m. tirsdag 30.03. | sommer: Første skoledag mandag 16.08 fra endringsforskrift FOR-2026-08-13-1631. Den opprinnelige FOR-2025-06-25-3097 sa mandag 23.08.",
+    "kildeType": "lovtekst",
+    "merknad": "Avvik avklart 26.11.2026. Brukt: endringsforskrift FOR-2026-08-13-1631 (utdanningsdirektøren 13.08.2026; URL i Lovtidend avd. II, fordi /dokument/LF/…-1631 gir 404), som gjengir hele tabellen; feriedatoene er de samme som i FOR-2025-06-25-3097. Påskeferie t.o.m. tirsdag 30.03. URL-en kontrollert 28.11.2026. | sommer: Første skoledag mandag 16.08 fra endringsforskrift FOR-2026-08-13-1631 (URL i Lovtidend avd. II; /dokument/LF/…-1631 gir 404). Den opprinnelige FOR-2025-06-25-3097 sa mandag 23.08.",
     "slug": "oslo"
   },
   {
@@ -38,7 +37,6 @@
     "kommune": "Bergen",
     "kommunenummer": "4601",
     "fylke": "Vestland",
-    "folketall": 295589,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -61,8 +59,8 @@
       "forsteKildeUrl": "https://lovdata.no/dokument/LF/forskrift/2026-06-02-992"
     },
     "kildeUrl": "https://lovdata.no/dokument/LTII/forskrift/2025-06-23-1333",
-    "kildeType": "lovdata",
-    "merknad": "Avvik avklart 26.11.2026. Brukt: endringsforskrift FOR-2025-06-23-1333 (fastsatt 23.06.2025), som flytter vinterferien til 1.–5. mars (uke 9). Den opprinnelige forskriften FOR-2025-06-03-980 (03.06.2025) sa 22.–26. februar. Kommunens side sier også 1.–5. mars. Veiledende rute; planleggingsdager varierer per skole. | sommer: AVVIK: Lovdata FOR-2025-06-23-1333 sier «onsdag 18. juni 2027», men 18.06.2027 er en fredag. Datoen 18.06 er brukt; ukedagen er feil i kilden (uavklart).",
+    "kildeType": "lovtekst",
+    "merknad": "Avvik avklart 26.11.2026. Brukt: endringsforskrift FOR-2025-06-23-1333 (fastsatt 23.06.2025; URL i Lovtidend avd. II, fordi /dokument/LF/…-1333 gir 404), som flytter vinterferien til 1.–5. mars (uke 9). Den opprinnelige forskriften FOR-2025-06-03-980 (03.06.2025) sa 22.–26. februar. Kommunens side sier også 1.–5. mars. Veiledende rute; planleggingsdager varierer per skole. | sommer: Siste skoledag er fredag 18.06.2027. Tabellen i den opprinnelige FOR-2025-06-03-980 (ikke endret av endringsforskrift FOR-2025-06-23-1333) sier «Fredag 18. juni | Siste skoledag før sommerferien». Innledningsteksten i begge forskriftene skriver feil ukedag («onsdag 18. juni 2027»; 18.06.2027 er en fredag). Avklart 28.11.2026 mot tabellen og kommunens side https://www.bergen.kommune.no/omkommunen/avdelinger/etat-for-skole/ferie-og-fridager (samme dato og ukedag). Første skoledag mandag 16.08.2027 fra FOR-2026-06-02-992.",
     "slug": "bergen"
   },
   {
@@ -71,7 +69,6 @@
     "kommune": "Trondheim",
     "kommunenummer": "5001",
     "fylke": "Trøndelag",
-    "folketall": 219759,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -104,7 +101,6 @@
     "kommune": "Stavanger",
     "kommunenummer": "1103",
     "fylke": "Rogaland",
-    "folketall": 152198,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -137,7 +133,6 @@
     "kommune": "Bærum",
     "kommunenummer": "3201",
     "fylke": "Akershus",
-    "folketall": 134101,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -170,7 +165,6 @@
     "kommune": "Kristiansand",
     "kommunenummer": "4204",
     "fylke": "Agder",
-    "folketall": 120421,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -203,7 +197,6 @@
     "kommune": "Drammen",
     "kommunenummer": "3301",
     "fylke": "Buskerud",
-    "folketall": 106462,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -236,7 +229,6 @@
     "kommune": "Asker",
     "kommunenummer": "3203",
     "fylke": "Akershus",
-    "folketall": 102072,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -269,7 +261,6 @@
     "kommune": "Lillestrøm",
     "kommunenummer": "3205",
     "fylke": "Akershus",
-    "folketall": 97439,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -302,7 +293,6 @@
     "kommune": "Fredrikstad",
     "kommunenummer": "3107",
     "fylke": "Østfold",
-    "folketall": 86659,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -321,12 +311,12 @@
     "sommer": {
       "sisteSkole": "2027-06-18",
       "forsteSkole": "2027-08-18",
-      "kildeUrl": "http://cms.fredrikstad.kommune.no/media/z0cjsh5d/skolerute-2026-2027.pdf",
+      "kildeUrl": "https://www.fredrikstad.kommune.no/media/z0cjsh5d/skolerute-2026-2027.pdf",
       "forsteKildeUrl": "https://www.fredrikstad.kommune.no/media/x23d3mo1/skolerute-2027-2028.pdf"
     },
     "kildeUrl": "https://www.fredrikstad.kommune.no/media/z0cjsh5d/skolerute-2026-2027.pdf",
     "kildeType": "kommune-pdf",
-    "merknad": "Kommunens PDF (lenket fra https://www.fredrikstad.kommune.no/tjenester/skole-og-utdanning/skolerute/).",
+    "merknad": "Kommunens PDF (lenket fra https://www.fredrikstad.kommune.no/tjenester/skole-og-utdanning/skolerute/). | sommer: Kommunens PDF-er, lenket fra https://www.fredrikstad.kommune.no/tjenester/skole-og-utdanning/skolerute/ (kontrollert 28.11.2026). Den gamle cms-adressen for 2026/27-PDF-en svarer ikke (HTTP 500).",
     "slug": "fredrikstad"
   },
   {
@@ -335,7 +325,6 @@
     "kommune": "Sandnes",
     "kommunenummer": "1108",
     "fylke": "Rogaland",
-    "folketall": 86403,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -358,8 +347,8 @@
       "forsteKildeUrl": null
     },
     "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2025-12-15-2699",
-    "kildeType": "lovdata",
-    "merknad": "Forskriften sier høstferie uke 41 og vinterferie uke 7 «felles for hele Rogaland». Påskeferie 22.–30. mars (30.03 fridag/planleggingsdag); første skoledag 31.03. Kommunens PDF-lenke ga 404. | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "kildeType": "lovtekst",
+    "merknad": "Forskriften sier høstferie uke 41 og vinterferie uke 7 «felles for hele Rogaland». Påskeferie 22.–30. mars (30.03 fridag/planleggingsdag); første skoledag 31.03. Kommunens PDF-lenke ga 404.",
     "slug": "sandnes"
   },
   {
@@ -368,7 +357,6 @@
     "kommune": "Tromsø",
     "kommunenummer": "5501",
     "fylke": "Troms",
-    "folketall": 80072,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-30",
@@ -392,7 +380,7 @@
     },
     "kildeUrl": "https://www.tromso.kommune.no/barnehage-og-skole/skole/ferie-og-fridager-i-skoler-og-barnehager",
     "kildeType": "kommune-side",
-    "merknad": "Høstferien er bare 3 dager (onsdag 30.09–fredag 02.10); 28.–29.09 er skoledager. Ekstra elevfri 16.–17.11. Oppstart etter påske 30.03. Lovdata FOR-2025-09-03-1885 er en rammeforskrift uten datoer (skoleruta publiseres av kommunen), så det er ingen konflikt med Lovdata. | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": "Høstferien er bare 3 dager (onsdag 30.09–fredag 02.10); 28.–29.09 er skoledager. Ekstra elevfri 16.–17.11. Oppstart etter påske 30.03. Lovdata FOR-2025-09-03-1885 er en rammeforskrift uten datoer (skoleruta publiseres av kommunen), så det er ingen konflikt med Lovdata.",
     "slug": "tromso"
   },
   {
@@ -401,7 +389,6 @@
     "kommune": "Sandefjord",
     "kommunenummer": "3907",
     "fylke": "Vestfold",
-    "folketall": 67543,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -425,7 +412,7 @@
     },
     "kildeUrl": "https://www.sandefjord.kommune.no/barnehage-skole-sfo/skole/ferie-og-fridager/skolerute/",
     "kildeType": "kommune-side",
-    "merknad": "Vestfold-mønster (uke 41/8). | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026). | sommer: Kommunens side: «Skoleruta for 2027-2028 blir snart lagt ut» (skoleruta er felles for fylket).",
+    "merknad": "Vestfold-mønster (uke 41/8).",
     "slug": "sandefjord"
   },
   {
@@ -434,7 +421,6 @@
     "kommune": "Nordre Follo",
     "kommunenummer": "3207",
     "fylke": "Akershus",
-    "folketall": 65664,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -458,7 +444,7 @@
     },
     "kildeUrl": "https://www.nordrefollo.kommune.no/tjenester/skole/ferie-og-fravar/ferie-og-fridager",
     "kildeType": "kommune-side",
-    "merknad": "Følger Akershus-mønsteret. Forskrift: https://lovdata.no/dokument/LF/forskrift/2025-03-26-553 | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": "Følger Akershus-mønsteret. Forskrift: https://lovdata.no/dokument/LF/forskrift/2025-03-26-553",
     "slug": "nordre-follo"
   },
   {
@@ -467,7 +453,6 @@
     "kommune": "Sarpsborg",
     "kommunenummer": "3105",
     "fylke": "Østfold",
-    "folketall": 60966,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -500,7 +485,6 @@
     "kommune": "Tønsberg",
     "kommunenummer": "3905",
     "fylke": "Vestfold",
-    "folketall": 60488,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -524,7 +508,7 @@
     },
     "kildeUrl": "https://www.tonsberg.kommune.no/tjenester/barnehage-og-skole/skole/ferie-fri-og-planleggingsdager-skoleruta/2026-2027/",
     "kildeType": "kommune-side",
-    "merknad": "Vestfold-mønster (uke 41/8). | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": "Vestfold-mønster (uke 41/8).",
     "slug": "tonsberg"
   },
   {
@@ -533,7 +517,6 @@
     "kommune": "Ålesund",
     "kommunenummer": "1508",
     "fylke": "Møre og Romsdal",
-    "folketall": 59970,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -566,7 +549,6 @@
     "kommune": "Skien",
     "kommunenummer": "4003",
     "fylke": "Telemark",
-    "folketall": 57048,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -599,7 +581,6 @@
     "kommune": "Bodø",
     "kommunenummer": "1804",
     "fylke": "Nordland",
-    "folketall": 53896,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -632,7 +613,6 @@
     "kommune": "Moss",
     "kommunenummer": "3103",
     "fylke": "Østfold",
-    "folketall": 53235,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -665,7 +645,6 @@
     "kommune": "Lørenskog",
     "kommunenummer": "3222",
     "fylke": "Akershus",
-    "folketall": 52658,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -698,7 +677,6 @@
     "kommune": "Larvik",
     "kommunenummer": "3909",
     "fylke": "Vestfold",
-    "folketall": 48994,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -731,7 +709,6 @@
     "kommune": "Indre Østfold",
     "kommunenummer": "3118",
     "fylke": "Østfold",
-    "folketall": 48211,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -755,7 +732,7 @@
     },
     "kildeUrl": "https://www.io.kommune.no/tjenester/skole-og-utdanning/ferie-og-fridager-skoleruta/skoleruta-2026-2027/",
     "kildeType": "kommune-side",
-    "merknad": "sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": null,
     "slug": "indre-ostfold"
   },
   {
@@ -764,7 +741,6 @@
     "kommune": "Ullensaker",
     "kommunenummer": "3209",
     "fylke": "Akershus",
-    "folketall": 46711,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -788,7 +764,7 @@
     },
     "kildeUrl": "https://www.ullensaker.kommune.no/contentassets/aad7f63f7ca14aaab998367a6a2520f2/skoleruta-26-27.pdf",
     "kildeType": "kommune-pdf",
-    "merknad": "Kommunens PDF. Følger Akershus-mønsteret. | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": "Kommunens PDF. Følger Akershus-mønsteret.",
     "slug": "ullensaker"
   },
   {
@@ -797,7 +773,6 @@
     "kommune": "Arendal",
     "kommunenummer": "4203",
     "fylke": "Agder",
-    "folketall": 46579,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -815,13 +790,13 @@
     },
     "sommer": {
       "sisteSkole": "2027-06-18",
-      "forsteSkole": null,
+      "forsteSkole": "2027-08-19",
       "kildeUrl": "https://www.arendal.kommune.no/tjenester/barnehage-og-skole/skole/ferie-og-fridager-i-skolen/",
-      "forsteKildeUrl": null
+      "forsteKildeUrl": "https://www.arendal.kommune.no/tjenester/barnehage-og-skole/skole/ferie-og-fridager-i-skolen/"
     },
     "kildeUrl": "https://www.arendal.kommune.no/tjenester/barnehage-og-skole/skole/ferie-og-fridager-i-skolen/",
     "kildeType": "kommune-side",
-    "merknad": "Påskeferie t.o.m. tirsdag 30.03. | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026). | sommer: Kommunens side: «Skoleruta 2027/2028 – Kommer».",
+    "merknad": "Påskeferie t.o.m. tirsdag 30.03. | sommer: Kommunens skolerute-side, hentet 07.12.2026. 2027/28-tabellen er nå publisert (se egne rader). Kommunens skolerute-side (tabell 2027/2028), hentet 07.12.2026. Tidligere sto det «Skoleruta 2027/2028 – Kommer». Siden skriver også «fredag 25. mai (inneklemt dag)» etter Kristi himmelfartsdag 25.05.2028 (torsdag); 25.05.2028 er en torsdag, så den inneklemte fredagen er ikke tatt med som egen rad.",
     "slug": "arendal"
   },
   {
@@ -830,7 +805,6 @@
     "kommune": "Karmøy",
     "kommunenummer": "1149",
     "fylke": "Rogaland",
-    "folketall": 43900,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -849,12 +823,12 @@
     "sommer": {
       "sisteSkole": "2027-06-24",
       "forsteSkole": "2027-08-19",
-      "kildeUrl": "https://lovdata.no/dokument/LTII/forskrift/2025-09-25-2018",
+      "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2025-09-25-2018",
       "forsteKildeUrl": "https://www.karmoy.kommune.no/innbygger/barn-og-familie/skole/skolerute/"
     },
     "kildeUrl": "https://www.karmoy.kommune.no/innbygger/barn-og-familie/skole/skolerute/",
     "kildeType": "kommune-side",
-    "merknad": "Rogaland uke 7. Forskrift: https://lovdata.no/dokument/LFO/forskrift/2025-09-25-2018 . Skolestart torsdag 20.08.2026, siste skoledag 24.06.2027. | sommer: Første skoledag fra kommunens side («Elevstart: torsdag 19. august»); siste skoledag torsdag 24.06 fra Lovdata FOR-2025-09-25-2018 (Haugalandet slutter torsdag).",
+    "merknad": "Rogaland uke 7. Forskrift: https://lovdata.no/dokument/LFO/forskrift/2025-09-25-2018. Skolestart torsdag 20.08.2026, siste skoledag 24.06.2027. | sommer: Første skoledag fra kommunens side («Elevstart: torsdag 19. august»); siste skoledag torsdag 24.06 fra Lovdata FOR-2025-09-25-2018 (Haugalandet slutter torsdag).",
     "slug": "karmoy"
   },
   {
@@ -863,7 +837,6 @@
     "kommune": "Øygarden",
     "kommunenummer": "4626",
     "fylke": "Vestland",
-    "folketall": 40888,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -896,7 +869,6 @@
     "kommune": "Haugesund",
     "kommunenummer": "1106",
     "fylke": "Rogaland",
-    "folketall": 38756,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -920,7 +892,7 @@
     },
     "kildeUrl": "https://www.haugesund.kommune.no/_f/p1/i39b70b33-accc-45b4-ae0d-727bd622d290/skolerute-2026-2027.pdf",
     "kildeType": "kommune-pdf",
-    "merknad": "Kommunens forskrift-PDF; også https://www.haugesund.kommune.no/skole-og-utdanning/skolerute-ferie-og-fridager/ . Rogaland uke 7.",
+    "merknad": "Kommunens forskrift-PDF; også https://www.haugesund.kommune.no/skole-og-utdanning/skolerute-ferie-og-fridager/. Rogaland uke 7.",
     "slug": "haugesund"
   },
   {
@@ -929,7 +901,6 @@
     "kommune": "Porsgrunn",
     "kommunenummer": "4001",
     "fylke": "Telemark",
-    "folketall": 37603,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -953,7 +924,7 @@
     },
     "kildeUrl": "https://www.porsgrunn.kommune.no/skole-og-barnehage/skolerute-og-aapningstider/",
     "kildeType": "kommune-side",
-    "merknad": "Telemark-mønster (uke 41/8). Skolene kan ha egne planleggingsdager. | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": "Telemark-mønster (uke 41/8). Skolene kan ha egne planleggingsdager.",
     "slug": "porsgrunn"
   },
   {
@@ -962,7 +933,6 @@
     "kommune": "Ringsaker",
     "kommunenummer": "3411",
     "fylke": "Innlandet",
-    "folketall": 36315,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -995,7 +965,6 @@
     "kommune": "Hamar",
     "kommunenummer": "3403",
     "fylke": "Innlandet",
-    "folketall": 34135,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -1019,7 +988,7 @@
     },
     "kildeUrl": "https://www.hamar.kommune.no/skolene/skoleruta-skolens-ferie-og-fridager/",
     "kildeType": "kommune-side",
-    "merknad": "Samsvarer med forskrift https://lovdata.no/dokument/LF/forskrift/2025-02-19-2476 | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": "Samsvarer med forskrift https://lovdata.no/dokument/LF/forskrift/2025-02-19-2476",
     "slug": "hamar"
   },
   {
@@ -1028,7 +997,6 @@
     "kommune": "Molde",
     "kommunenummer": "1506",
     "fylke": "Møre og Romsdal",
-    "folketall": 33430,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -1061,7 +1029,6 @@
     "kommune": "Ringerike",
     "kommunenummer": "3305",
     "fylke": "Buskerud",
-    "folketall": 32076,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -1085,7 +1052,7 @@
     },
     "kildeUrl": "https://www.ringerike.kommune.no/innhold/skole/felles-for-skolene/skolerute/",
     "kildeType": "kommune-side",
-    "merknad": "sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": null,
     "slug": "ringerike"
   },
   {
@@ -1094,7 +1061,6 @@
     "kommune": "Halden",
     "kommunenummer": "3101",
     "fylke": "Østfold",
-    "folketall": 32039,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -1118,7 +1084,7 @@
     },
     "kildeUrl": "https://www.halden.kommune.no/haldenskolen/tjenester/skoleruta/",
     "kildeType": "kommune-side",
-    "merknad": "Samsvarer med forskrift https://lovdata.no/dokument/LTII/forskrift/2026-09-10-1951 | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026). | sommer: Siste skoledag torsdag 17.06 fra FOR-2026-06-16-1476 (FOR-2026-06-16-1579 er opphevet ved FOR-2026-09-10-1951).",
+    "merknad": "Samsvarer med forskrift https://lovdata.no/dokument/LF/forskrift/2026-09-10-1951 | sommer: Siste skoledag torsdag 17.06 fra FOR-2026-06-16-1476 (FOR-2026-06-16-1579 er opphevet ved FOR-2026-09-10-1951).",
     "slug": "halden"
   },
   {
@@ -1127,7 +1093,6 @@
     "kommune": "Gjøvik",
     "kommunenummer": "3407",
     "fylke": "Innlandet",
-    "folketall": 31522,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -1160,7 +1125,6 @@
     "kommune": "Askøy",
     "kommunenummer": "4627",
     "fylke": "Vestland",
-    "folketall": 30787,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -1183,8 +1147,8 @@
       "forsteKildeUrl": null
     },
     "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2025-09-24-3024",
-    "kildeType": "lovdata",
-    "merknad": "FOR-2025-09-24-3024 | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026). | sommer: Kommunens side for 2027–2029 er merket «Test skolerute 27/28», og Lovdata-lenken der er en plassholder (…/XXXX-XX-XX-XXXX). Ikke brukt.",
+    "kildeType": "lovtekst",
+    "merknad": "FOR-2025-09-24-3024 | sommer: Kommunens side for 2027–2029 er merket «Test skolerute 27/28», og Lovdata-lenken der er en plassholder (…/XXXX-XX-XX-XXXX). Ikke brukt.",
     "slug": "askoy"
   },
   {
@@ -1193,7 +1157,6 @@
     "kommune": "Alver",
     "kommunenummer": "4631",
     "fylke": "Vestland",
-    "folketall": 30486,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -1215,9 +1178,9 @@
       "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2026-01-20-184",
       "forsteKildeUrl": null
     },
-    "kildeUrl": "https://lovdata.no/dokument/LTII/forskrift/2026-01-20-57",
-    "kildeType": "lovdata",
-    "merknad": "Avvik avklart 26.11.2026. Brukt: FOR-2026-01-20-57 (kommunedirektøren 20.01.2026): vinterferie veke 9 (1.–5. mars). Kommunens høyringsside for 2026–2027 er eit utkast, ikkje eit vedtak, og er eldre enn forskrifta. | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026). | sommer: Siste skuledag torsdag 17.06 frå FOR-2026-01-20-184 (kunngjort 11.02.2026). FOR-2026-01-20-57 (same vedtaksdato) seier fredag 18.06. Den nyast kunngjorde er brukt (uavklart).",
+    "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2026-01-20-57",
+    "kildeType": "lovtekst",
+    "merknad": "Uavklart avvik (siste skoledag): Siste skuledag torsdag 17.06 frå FOR-2026-01-20-184 (kunngjort 11.02.2026). FOR-2026-01-20-57 (same vedtaksdato) seier fredag 18.06. Den nyast kunngjorde er brukt (uavklart). | Avvik avklart 26.11.2026. Brukt: FOR-2026-01-20-57 (kommunedirektøren 20.01.2026): vinterferie veke 9 (1.–5. mars). Kommunens høyringsside for 2026–2027 er eit utkast, ikkje eit vedtak, og er eldre enn forskrifta.",
     "slug": "alver"
   },
   {
@@ -1226,7 +1189,6 @@
     "kommune": "Lillehammer",
     "kommunenummer": "3405",
     "fylke": "Innlandet",
-    "folketall": 29742,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -1249,8 +1211,8 @@
       "forsteKildeUrl": null
     },
     "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2024-11-05-2654",
-    "kildeType": "lovdata",
-    "merknad": "FOR-2024-11-05-2654 kommunens side viser ikke 2026/27: https://lillehammer.kommune.no/barnehage-og-skole/voksenopplaring/opplaring/skolerute-ferier-og-fridager/ | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "kildeType": "lovtekst",
+    "merknad": "FOR-2024-11-05-2654 kommunens side viser ikke 2026/27: https://lillehammer.kommune.no/barnehage-og-skole/voksenopplaring/opplaring/skolerute-ferier-og-fridager/",
     "slug": "lillehammer"
   },
   {
@@ -1259,7 +1221,6 @@
     "kommune": "Sola",
     "kommunenummer": "1124",
     "fylke": "Rogaland",
-    "folketall": 29623,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -1292,7 +1253,6 @@
     "kommune": "Kongsberg",
     "kommunenummer": "3303",
     "fylke": "Buskerud",
-    "folketall": 29357,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -1315,8 +1275,8 @@
       "forsteKildeUrl": null
     },
     "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2025-02-19-1601",
-    "kildeType": "lovdata",
-    "merknad": "FOR-2025-02-19-1601 | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026). Bare høringsutkast funnet, ikke vedtatt.",
+    "kildeType": "lovtekst",
+    "merknad": "FOR-2025-02-19-1601",
     "slug": "kongsberg"
   },
   {
@@ -1325,7 +1285,6 @@
     "kommune": "Lier",
     "kommunenummer": "3312",
     "fylke": "Buskerud",
-    "folketall": 28931,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -1342,14 +1301,14 @@
       "datoTil": "2027-03-30"
     },
     "sommer": {
-      "sisteSkole": null,
+      "sisteSkole": "2027-06-18",
       "forsteSkole": "2027-08-18",
-      "kildeUrl": null,
+      "kildeUrl": "https://www.lier.kommune.no/skole-og-barnehage/skole-og-sfo/skolens-ferier-og-fridager/",
       "forsteKildeUrl": "https://lovdata.no/dokument/LF/forskrift/2026-11-03-2269"
     },
     "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2024-12-03-3188",
-    "kildeType": "lovdata",
-    "merknad": "FOR-2024-12-03-3188 | sommer: ikke funnet (siste skoledag 2027 står ikke i kildene for 2026/27) | sommer: AVVIK: FOR-2024-12-03-3188 oppgir «fredag 19. juni» for 2026/27, men 19.06.2027 er en lørdag. Feltet er tomt (uavklart). Første skoledag fra FOR-2026-11-03-2269 (2027–2028 og 2028–2029): onsdag 18.08.",
+    "kildeType": "lovtekst",
+    "merknad": "FOR-2024-12-03-3188 | sommer: Kommunens side «Skolens ferier og fridager» (sist oppdatert 06.11.2026), hentet 14.12.2026: «Siste skoledag før sommerferie: Fredag 18. juni.» Tidligere avvik: FOR-2024-12-03-3188 oppgir «fredag 19. juni», men 19.06.2027 er en lørdag. Kommunens side avklarer datoen. AVVIK: FOR-2024-12-03-3188 oppgir «fredag 19. juni» for 2026/27, men 19.06.2027 er en lørdag. Feltet er tomt (uavklart). Første skoledag fra FOR-2026-11-03-2269 (2027–2028 og 2028–2029): onsdag 18.08.",
     "slug": "lier"
   },
   {
@@ -1358,7 +1317,6 @@
     "kommune": "Eidsvoll",
     "kommunenummer": "3240",
     "fylke": "Akershus",
-    "folketall": 28817,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -1382,7 +1340,7 @@
     },
     "kildeUrl": "https://www.eidsvoll.kommune.no/contentassets/25b76f35e44e48ada11463bd484856ad/skoleruta-eidsvoll-2026-2027.pdf",
     "kildeType": "kommune-pdf",
-    "merknad": "sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": null,
     "slug": "eidsvoll"
   },
   {
@@ -1391,7 +1349,6 @@
     "kommune": "Horten",
     "kommunenummer": "3901",
     "fylke": "Vestfold",
-    "folketall": 28151,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -1409,13 +1366,13 @@
     },
     "sommer": {
       "sisteSkole": "2027-06-18",
-      "forsteSkole": null,
+      "forsteSkole": "2027-08-16",
       "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2024-11-05-2696",
-      "forsteKildeUrl": null
+      "forsteKildeUrl": "https://www.horten.kommune.no/barnehage-og-skole/hortenskolen/ferie-og-fridager/"
     },
     "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2024-11-05-2696",
-    "kildeType": "lovdata",
-    "merknad": "Avvik avklart 26.11.2026. Brukt: FOR-2024-11-05-2696 (kommunestyret 06.11.2024): høstferie uke 41. Den eldre FOR-2024-06-19-1846 (19.06.2024) hadde uke 40. Kommunens barnehagerute oppgir også «uke 41 – høstferie for skole». | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026). | sommer: Kommunens side: «Skolerute for 2027/28 er foreløpig ikke klar».",
+    "kildeType": "lovtekst",
+    "merknad": "Avvik avklart 26.11.2026. Brukt: FOR-2024-11-05-2696 (kommunestyret 06.11.2024): høstferie uke 41. Den eldre FOR-2024-06-19-1846 (19.06.2024) hadde uke 40. Kommunens barnehagerute oppgir også «uke 41 – høstferie for skole». | sommer: Kommunens skolerute-side (Skolerute 2027/2028, sist endret 02.12.2026), hentet 14.12.2026. Tidligere sto det «Skolerute for 2027/28 er foreløpig ikke klar». Siden oppgir «Uke 15 (10.–16. april) – Påskeferie» og «17.04.28 – 2. påskedag – offentlig fridag»; påskeferien er ført t.o.m. 17.04 som for 2026/27.",
     "slug": "horten"
   },
   {
@@ -1424,7 +1381,6 @@
     "kommune": "Færder",
     "kommunenummer": "3911",
     "fylke": "Vestfold",
-    "folketall": 27802,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -1457,7 +1413,6 @@
     "kommune": "Holmestrand",
     "kommunenummer": "3903",
     "fylke": "Vestfold",
-    "folketall": 27209,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -1490,7 +1445,6 @@
     "kommune": "Bjørnafjorden",
     "kommunenummer": "4624",
     "fylke": "Vestland",
-    "folketall": 27000,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -1523,7 +1477,6 @@
     "kommune": "Nittedal",
     "kommunenummer": "3232",
     "fylke": "Akershus",
-    "folketall": 26043,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -1546,8 +1499,8 @@
       "forsteKildeUrl": null
     },
     "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2025-02-04-137",
-    "kildeType": "lovdata",
-    "merknad": "FOR-2025-02-04-137 kommunens side viser ikke 2026/27: https://www.nittedal.kommune.no/artikkel/skoleruta-for-nittedal-kommune | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "kildeType": "lovtekst",
+    "merknad": "FOR-2025-02-04-137 kommunens side viser ikke 2026/27: https://www.nittedal.kommune.no/artikkel/skoleruta-for-nittedal-kommune",
     "slug": "nittedal"
   },
   {
@@ -1556,7 +1509,6 @@
     "kommune": "Grimstad",
     "kommunenummer": "4202",
     "fylke": "Agder",
-    "folketall": 25791,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -1589,7 +1541,6 @@
     "kommune": "Rana",
     "kommunenummer": "1833",
     "fylke": "Nordland",
-    "folketall": 25765,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -1613,7 +1564,7 @@
     },
     "kildeUrl": "https://www.rana.kommune.no/vare-tjenester/barn-unge-familie-og-integrering/skole-og-sfo/skole/skoleruta/",
     "kildeType": "kommune-side",
-    "merknad": "sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": null,
     "slug": "rana"
   },
   {
@@ -1622,7 +1573,6 @@
     "kommune": "Harstad",
     "kommunenummer": "5503",
     "fylke": "Troms",
-    "folketall": 25301,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-30",
@@ -1655,7 +1605,6 @@
     "kommune": "Stjørdal",
     "kommunenummer": "5035",
     "fylke": "Trøndelag",
-    "folketall": 25232,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -1688,7 +1637,6 @@
     "kommune": "Nes",
     "kommunenummer": "3228",
     "fylke": "Akershus",
-    "folketall": 25074,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -1711,8 +1659,8 @@
       "forsteKildeUrl": null
     },
     "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2025-02-25-970",
-    "kildeType": "lovdata",
-    "merknad": "Manuelt kontrollert. Forskrift 2025–2027 (FOR-2025-02-25-970), del for 2026/27. | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "kildeType": "lovtekst",
+    "merknad": "Manuelt kontrollert. Forskrift 2025–2027 (FOR-2025-02-25-970), del for 2026/27.",
     "slug": "nes"
   },
   {
@@ -1721,7 +1669,6 @@
     "kommune": "Kristiansund",
     "kommunenummer": "1505",
     "fylke": "Møre og Romsdal",
-    "folketall": 24390,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -1754,7 +1701,6 @@
     "kommune": "Steinkjer",
     "kommunenummer": "5006",
     "fylke": "Trøndelag",
-    "folketall": 23921,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -1787,7 +1733,6 @@
     "kommune": "Lindesnes",
     "kommunenummer": "4205",
     "fylke": "Agder",
-    "folketall": 23744,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -1820,7 +1765,6 @@
     "kommune": "Ås",
     "kommunenummer": "3218",
     "fylke": "Akershus",
-    "folketall": 23022,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -1843,7 +1787,7 @@
       "forsteKildeUrl": "https://www.as.kommune.no/download/18.c02152d1a1a197816126dd/1794218317617/Barnehage-%20og%20skolerute%202027-28.pdf"
     },
     "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2024-06-05-3719",
-    "kildeType": "lovdata",
+    "kildeType": "lovtekst",
     "merknad": "FOR-2024-06-05-3719 | sommer: Barnehage- og skolerute 2027-28 (PDF): plandager 17.–20. august, «Første skoledag: Mandag 23. august». («16. og 17. august» i samme tabell gjelder SFO.)",
     "slug": "as"
   },
@@ -1853,7 +1797,6 @@
     "kommune": "Sunnfjord",
     "kommunenummer": "4647",
     "fylke": "Vestland",
-    "folketall": 22835,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -1872,7 +1815,7 @@
       "forsteKildeUrl": "https://lovdata.no/dokument/LF/forskrift/2026-03-26-586"
     },
     "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2026-03-26-586",
-    "kildeType": "lovdata",
+    "kildeType": "lovtekst",
     "merknad": "Manuelt kontrollert. Forskrift om skule- og feriedagar (2026–2028) oppgir bare uketal (veke 41 og 8); datoane er måndag–fredag i veka. Påske ikkje lese ut. Automatisk funnen side var kulturskulen og er ikkje brukt.",
     "slug": "sunnfjord"
   },
@@ -1882,7 +1825,6 @@
     "kommune": "Alta",
     "kommunenummer": "5601",
     "fylke": "Finnmark",
-    "folketall": 22147,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -1915,7 +1857,6 @@
     "kommune": "Elverum",
     "kommunenummer": "3420",
     "fylke": "Innlandet",
-    "folketall": 22095,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -1948,7 +1889,6 @@
     "kommune": "Stange",
     "kommunenummer": "3413",
     "fylke": "Innlandet",
-    "folketall": 21893,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -1972,7 +1912,7 @@
     },
     "kildeUrl": "https://www.stange.kommune.no/getfile.php/13127231-1749545342/Stange%20kommune/FILER%20OG%20DOKUMENTER/Forskrifter%2C%20vedtekter%20og%20reglement/Forskrift%20om%20skole-%20og%20feriedager%202025_2026%20og%202026_2027.pdf",
     "kildeType": "kommune-pdf",
-    "merknad": "hostferie: bare uketall i kilden, datoer = man–fre i uka vinterferie: bare uketall i kilden, datoer = man–fre i uka Automatisk kontroll: host: bare uketall; vinter: bare uketall | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026). | sommer: Kommunens side har bare «HØRING - skoleruta 2027-2028»; ingen vedtatt rute.",
+    "merknad": "hostferie: bare uketall i kilden, datoer = man–fre i uka vinterferie: bare uketall i kilden, datoer = man–fre i uka Automatisk kontroll: host: bare uketall; vinter: bare uketall",
     "slug": "stange"
   },
   {
@@ -1981,7 +1921,6 @@
     "kommune": "Narvik",
     "kommunenummer": "1806",
     "fylke": "Nordland",
-    "folketall": 21715,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -1999,13 +1938,13 @@
     },
     "sommer": {
       "sisteSkole": "2027-06-18",
-      "forsteSkole": null,
+      "forsteSkole": "2027-08-19",
       "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2026-03-26-523",
-      "forsteKildeUrl": null
+      "forsteKildeUrl": "https://www.narvik.kommune.no/innbygger/tjenester/barnehage-og-skole/skoler/skolerute/"
     },
     "kildeUrl": "https://www.narvik.kommune.no/innbygger/tjenester/barnehage-og-skole/skoler/skolerute/",
     "kildeType": "kommune-side",
-    "merknad": "Samsvarer med forskrift https://lovdata.no/dokument/LF/forskrift/2026-03-26-523 | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": "Samsvarer med forskrift https://lovdata.no/dokument/LF/forskrift/2026-03-26-523 | sommer: Vedtatt av kommunestyret 29.10.2026. Kilde: kommunens skolerute-side (detaljert tabell 2027–2028).",
     "slug": "narvik"
   },
   {
@@ -2014,7 +1953,6 @@
     "kommune": "Klepp",
     "kommunenummer": "1120",
     "fylke": "Rogaland",
-    "folketall": 21534,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -2037,7 +1975,7 @@
       "forsteKildeUrl": "https://lovdata.no/dokument/LF/forskrift/2026-02-09-189"
     },
     "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2026-02-09-188",
-    "kildeType": "lovdata",
+    "kildeType": "lovtekst",
     "merknad": "FOR-2026-02-09-188 kommunens side viser ikke 2026/27: https://www.klepp.kommune.no/artikkel/skulerute-ferie-og-fritid",
     "slug": "klepp"
   },
@@ -2047,7 +1985,6 @@
     "kommune": "Nesodden",
     "kommunenummer": "3212",
     "fylke": "Akershus",
-    "folketall": 21218,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -2070,8 +2007,8 @@
       "forsteKildeUrl": null
     },
     "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2025-01-29-121",
-    "kildeType": "lovdata",
-    "merknad": "FOR-2025-01-29-121 | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "kildeType": "lovtekst",
+    "merknad": "FOR-2025-01-29-121",
     "slug": "nesodden"
   },
   {
@@ -2080,7 +2017,6 @@
     "kommune": "Øvre Eiker",
     "kommunenummer": "3314",
     "fylke": "Buskerud",
-    "folketall": 21113,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -2103,8 +2039,8 @@
       "forsteKildeUrl": null
     },
     "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2025-12-18-2794",
-    "kildeType": "lovdata",
-    "merknad": "FOR-2025-12-18-2794 | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "kildeType": "lovtekst",
+    "merknad": "FOR-2025-12-18-2794",
     "slug": "ovre-eiker"
   },
   {
@@ -2113,7 +2049,6 @@
     "kommune": "Rælingen",
     "kommunenummer": "3224",
     "fylke": "Akershus",
-    "folketall": 20999,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -2146,7 +2081,6 @@
     "kommune": "Levanger",
     "kommunenummer": "5037",
     "fylke": "Trøndelag",
-    "folketall": 20841,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -2179,7 +2113,6 @@
     "kommune": "Time",
     "kommunenummer": "1121",
     "fylke": "Rogaland",
-    "folketall": 20629,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -2212,7 +2145,6 @@
     "kommune": "Vestby",
     "kommunenummer": "3216",
     "fylke": "Akershus",
-    "folketall": 20444,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -2236,7 +2168,7 @@
     },
     "kildeUrl": "https://www.vestby.kommune.no/download/18.52c6e51a19ed47b4cbd6b4b/1782895417089/Skolerute%2026-27%20med%20plandager.pdf",
     "kildeType": "kommune-pdf",
-    "merknad": "Manuelt kontrollert. Kommunens PDF «Ferie og fridager 2026-2027» (funnet via nettsøk; nettstedet har ingen sitemap). | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": "Manuelt kontrollert. Kommunens PDF «Ferie og fridager 2026-2027» (funnet via nettsøk; nettstedet har ingen sitemap).",
     "slug": "vestby"
   },
   {
@@ -2245,7 +2177,6 @@
     "kommune": "Hå",
     "kommunenummer": "1119",
     "fylke": "Rogaland",
-    "folketall": 20034,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -2278,7 +2209,6 @@
     "kommune": "Stord",
     "kommunenummer": "4614",
     "fylke": "Vestland",
-    "folketall": 19262,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -2301,7 +2231,7 @@
       "forsteKildeUrl": "https://lovdata.no/dokument/LF/forskrift/2026-06-12-2284"
     },
     "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2025-06-30-1390",
-    "kildeType": "lovdata",
+    "kildeType": "lovtekst",
     "merknad": "FOR-2025-06-30-1390",
     "slug": "stord"
   },
@@ -2311,7 +2241,6 @@
     "kommune": "Orkland",
     "kommunenummer": "5059",
     "fylke": "Trøndelag",
-    "folketall": 18804,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -2344,7 +2273,6 @@
     "kommune": "Aurskog-Høland",
     "kommunenummer": "3226",
     "fylke": "Akershus",
-    "folketall": 18591,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -2368,7 +2296,7 @@
     },
     "kildeUrl": "https://www.ahk.no/innhold/Barn-skole-og-familie/skole-og-SFO/skoleruta/",
     "kildeType": "kommune-side",
-    "merknad": "sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": null,
     "slug": "aurskog-holand"
   },
   {
@@ -2377,7 +2305,6 @@
     "kommune": "Kongsvinger",
     "kommunenummer": "3401",
     "fylke": "Innlandet",
-    "folketall": 18175,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -2410,7 +2337,6 @@
     "kommune": "Melhus",
     "kommunenummer": "5028",
     "fylke": "Trøndelag",
-    "folketall": 17843,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -2443,7 +2369,6 @@
     "kommune": "Kinn",
     "kommunenummer": "4602",
     "fylke": "Vestland",
-    "folketall": 17238,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -2476,7 +2401,6 @@
     "kommune": "Nannestad",
     "kommunenummer": "3238",
     "fylke": "Akershus",
-    "folketall": 16921,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -2500,7 +2424,7 @@
     },
     "kildeUrl": "https://www.nannestad.kommune.no/contentassets/bc5e2481ce404b2c852d53d3a8ccf66c/skolerute-for-nannestadskolen-skolearet-26-27.pdf",
     "kildeType": "kommune-pdf",
-    "merknad": "Manuelt kontrollert. | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": "Manuelt kontrollert.",
     "slug": "nannestad"
   },
   {
@@ -2509,7 +2433,6 @@
     "kommune": "Voss",
     "kommunenummer": "4621",
     "fylke": "Vestland",
-    "folketall": 16573,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -2533,7 +2456,7 @@
     },
     "kildeUrl": "https://voss.herad.no/tenester/barn-og-familie/vossabarnehagen/barnehage-og-skuleruta/barnehage-og-skuleruta-2026-2027/",
     "kildeType": "kommune-pdf",
-    "merknad": "hostferie: bare uketall i kilden, datoer = man–fre i uka vinterferie: bare uketall i kilden, datoer = man–fre i uka Automatisk kontroll: host: bare uketall; vinter: bare uketall | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": "hostferie: bare uketall i kilden, datoer = man–fre i uka vinterferie: bare uketall i kilden, datoer = man–fre i uka Automatisk kontroll: host: bare uketall; vinter: bare uketall",
     "slug": "voss"
   },
   {
@@ -2542,7 +2465,6 @@
     "kommune": "Vennesla",
     "kommunenummer": "4223",
     "fylke": "Agder",
-    "folketall": 15834,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -2575,7 +2497,6 @@
     "kommune": "Eigersund",
     "kommunenummer": "1101",
     "fylke": "Rogaland",
-    "folketall": 15625,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -2608,7 +2529,6 @@
     "kommune": "Verdal",
     "kommunenummer": "5038",
     "fylke": "Trøndelag",
-    "folketall": 15401,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -2632,7 +2552,7 @@
     },
     "kildeUrl": "https://www.verdal.kommune.no/tjenester/barnehage-og-skole/skole/skoleruta-permisjon-og-fravar/ferie-og-fridager-i-skolen-2/",
     "kildeType": "kommune-side",
-    "merknad": "sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": null,
     "slug": "verdal"
   },
   {
@@ -2641,7 +2561,6 @@
     "kommune": "Namsos",
     "kommunenummer": "5007",
     "fylke": "Trøndelag",
-    "folketall": 15036,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -2674,7 +2593,6 @@
     "kommune": "Malvik",
     "kommunenummer": "5031",
     "fylke": "Trøndelag",
-    "folketall": 14988,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -2697,7 +2615,7 @@
       "forsteKildeUrl": "https://lovdata.no/dokument/LF/forskrift/2026-04-27-704"
     },
     "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2025-04-28-717",
-    "kildeType": "lovdata",
+    "kildeType": "lovtekst",
     "merknad": "FOR-2025-04-28-717 kommunens side viser ikke 2026/27: https://www.malvik.kommune.no/artikkel/skoleruta",
     "slug": "malvik"
   },
@@ -2707,7 +2625,6 @@
     "kommune": "Østre Toten",
     "kommunenummer": "3442",
     "fylke": "Innlandet",
-    "folketall": 14971,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -2730,8 +2647,8 @@
       "forsteKildeUrl": "https://innlandetfylke.no/_f/p1/i008da88b-5a5d-4b22-a69f-c73b59246608/skolerute-innlandet-2027-2028.pdf"
     },
     "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2024-10-02-2578",
-    "kildeType": "lovdata",
-    "merknad": "FOR-2024-10-02-2578 | sommer: ikke funnet (siste skoledag 2027 står ikke i kildene for 2026/27) | sommer: Kommunen viser til den felles Innlandet-ruta for 2027/28. innlandetfylke.no svarte 503 den 27.11.2026, så datoen er lest i den samme «skolerute-innlandet-2027-2028.pdf» slik Engerdal kommune publiserer den: første skoledag mandag 23.08. | sommer: Siste skoledag 2027 står ikke i FOR-2024-10-02-2578 (tabellen for 2026–2027 har ikke juni-linje).",
+    "kildeType": "lovtekst",
+    "merknad": "FOR-2024-10-02-2578 | sommer: Kommunen viser til den felles Innlandet-ruta for 2027/28. innlandetfylke.no svarte 503 den 27.11.2026, så datoen er lest i den samme «skolerute-innlandet-2027-2028.pdf» slik Engerdal kommune publiserer den: første skoledag mandag 23.08.",
     "slug": "ostre-toten"
   },
   {
@@ -2740,7 +2657,6 @@
     "kommune": "Senja",
     "kommunenummer": "5530",
     "fylke": "Troms",
-    "folketall": 14945,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-30",
@@ -2773,7 +2689,6 @@
     "kommune": "Modum",
     "kommunenummer": "3316",
     "fylke": "Buskerud",
-    "folketall": 14810,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -2796,8 +2711,8 @@
       "forsteKildeUrl": null
     },
     "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2024-10-21-3803",
-    "kildeType": "lovdata",
-    "merknad": "FOR-2024-10-21-3803 | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "kildeType": "lovtekst",
+    "merknad": "FOR-2024-10-21-3803",
     "slug": "modum"
   },
   {
@@ -2806,7 +2721,6 @@
     "kommune": "Bamble",
     "kommunenummer": "4012",
     "fylke": "Telemark",
-    "folketall": 14272,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -2830,7 +2744,7 @@
     },
     "kildeUrl": "https://www.bamble.kommune.no/barnehage-og-skole/skolerute/",
     "kildeType": "kommune-side",
-    "merknad": "sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": null,
     "slug": "bamble"
   },
   {
@@ -2839,7 +2753,6 @@
     "kommune": "Strand",
     "kommunenummer": "1130",
     "fylke": "Rogaland",
-    "folketall": 14040,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -2863,7 +2776,7 @@
     },
     "kildeUrl": "https://www.strand.kommune.no/tjenester/barnehage-og-skole/skole/ferie-og-fridager-i-skolen/",
     "kildeType": "kommune-side",
-    "merknad": "Samsvarer med forskrift https://lovdata.no/dokument/LF/forskrift/2026-09-30-1993 | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": "Samsvarer med forskrift https://lovdata.no/dokument/LF/forskrift/2026-09-30-1993",
     "slug": "strand"
   },
   {
@@ -2872,7 +2785,6 @@
     "kommune": "Gran",
     "kommunenummer": "3446",
     "fylke": "Innlandet",
-    "folketall": 13675,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -2890,13 +2802,13 @@
     },
     "sommer": {
       "sisteSkole": "2027-06-18",
-      "forsteSkole": null,
+      "forsteSkole": "2027-08-23",
       "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2024-12-19-3568",
-      "forsteKildeUrl": null
+      "forsteKildeUrl": "https://www.gran.kommune.no/download/18.104185eb1a23a569354394d/1796731962897/Skolerute%20Gran%20kommune%202027%E2%80%932028.pdf"
     },
     "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2024-12-19-3568",
-    "kildeType": "lovdata",
-    "merknad": "FOR-2024-12-19-3568 | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "kildeType": "lovtekst",
+    "merknad": "FOR-2024-12-19-3568 | sommer: Kommunens PDF «Skolerute Gran kommune 2027–2028», lenket fra https://www.gran.kommune.no/tjenester/skole-og-sfo/skole---nyttig-informasjon/skolerute; hentet 14.12.2026. Kalender: skolestart mandag 23.08.2027, HF 4.–8.10.2027, VF 21.–25.02.2028, PF 10.–17.04.2028, siste skoledag fredag 23.06.2028.",
     "slug": "gran"
   },
   {
@@ -2905,7 +2817,6 @@
     "kommune": "Vestre Toten",
     "kommunenummer": "3443",
     "fylke": "Innlandet",
-    "folketall": 13600,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -2923,13 +2834,13 @@
     },
     "sommer": {
       "sisteSkole": "2027-06-18",
-      "forsteSkole": null,
+      "forsteSkole": "2027-08-23",
       "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2024-08-20-3810",
-      "forsteKildeUrl": null
+      "forsteKildeUrl": "https://vestre-toten.kommune.no/_f/p1/i7e08d9e7-06b7-4db0-9bab-dcd00f0c4bce/skolerute-innlandet-2027-2028.pdf"
     },
     "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2024-08-20-3810",
-    "kildeType": "lovdata",
-    "merknad": "FOR-2024-08-20-3810 | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "kildeType": "lovtekst",
+    "merknad": "FOR-2024-08-20-3810 | sommer: Kommunens PDF «Skolerute Innlandet 2027/2028», lenket fra https://vestre-toten.kommune.no/barnehage-skole-og-ppt/skole-og-sfo/skolerute/; hentet 14.12.2026. Kalender: skolestart mandag 23.08.2027, HF uke 41, VF 28.02.–03.03.2028, PF 10.–17.04.2028, siste skoledag fredag 23.06.2028.",
     "slug": "vestre-toten"
   },
   {
@@ -2938,7 +2849,6 @@
     "kommune": "Hustadvika",
     "kommunenummer": "1579",
     "fylke": "Møre og Romsdal",
-    "folketall": 13593,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -2971,7 +2881,6 @@
     "kommune": "Vefsn",
     "kommunenummer": "1824",
     "fylke": "Nordland",
-    "folketall": 13482,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -3004,7 +2913,6 @@
     "kommune": "Kvinnherad",
     "kommunenummer": "4617",
     "fylke": "Vestland",
-    "folketall": 13311,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -3037,7 +2945,6 @@
     "kommune": "Gjesdal",
     "kommunenummer": "1122",
     "fylke": "Rogaland",
-    "folketall": 12811,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -3070,7 +2977,6 @@
     "kommune": "Sogndal",
     "kommunenummer": "4640",
     "fylke": "Vestland",
-    "folketall": 12624,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -3093,8 +2999,8 @@
       "forsteKildeUrl": null
     },
     "kildeUrl": "https://lovdata.no/dokument/LTII/forskrift/2025-11-10-2239",
-    "kildeType": "lovdata",
-    "merknad": "Avvik avklart 26.11.2026. Brukt: endringsforskrift FOR-2025-11-10-2239 (kommunedirektøren 10.11.2025), som gjengir hele tabellen; feriedatoene er de samme som i FOR-2025-08-28-1777. | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "kildeType": "lovtekst",
+    "merknad": "Avvik avklart 26.11.2026. Brukt: endringsforskrift FOR-2025-11-10-2239 (kommunedirektøren 10.11.2025; URL i Lovtidend avd. II, fordi /dokument/LF/…-2239 gir 404), som gjengir hele tabellen; feriedatoene er de samme som i FOR-2025-08-28-1777. Datoene kontrollert mot forskriftsteksten 28.11.2026.",
     "slug": "sogndal"
   },
   {
@@ -3103,7 +3009,6 @@
     "kommune": "Bømlo",
     "kommunenummer": "4613",
     "fylke": "Vestland",
-    "folketall": 12547,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -3136,7 +3041,6 @@
     "kommune": "Lillesand",
     "kommunenummer": "4215",
     "fylke": "Agder",
-    "folketall": 11911,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -3169,7 +3073,6 @@
     "kommune": "Tysvær",
     "kommunenummer": "1146",
     "fylke": "Rogaland",
-    "folketall": 11742,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -3202,7 +3105,6 @@
     "kommune": "Enebakk",
     "kommunenummer": "3220",
     "fylke": "Akershus",
-    "folketall": 11719,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -3225,8 +3127,8 @@
       "forsteKildeUrl": null
     },
     "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2026-04-13-605",
-    "kildeType": "lovdata",
-    "merknad": "FOR-2026-04-13-605 | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "kildeType": "lovtekst",
+    "merknad": "FOR-2026-04-13-605",
     "slug": "enebakk"
   },
   {
@@ -3235,7 +3137,6 @@
     "kommune": "Vestvågøy",
     "kommunenummer": "1860",
     "fylke": "Nordland",
-    "folketall": 11591,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -3268,7 +3169,6 @@
     "kommune": "Hammerfest",
     "kommunenummer": "5603",
     "fylke": "Finnmark",
-    "folketall": 11377,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-30",
@@ -3301,7 +3201,6 @@
     "kommune": "Ørsta",
     "kommunenummer": "1520",
     "fylke": "Møre og Romsdal",
-    "folketall": 11119,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -3324,8 +3223,8 @@
       "forsteKildeUrl": null
     },
     "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2025-05-22-858",
-    "kildeType": "lovdata",
-    "merknad": "FOR-2025-05-22-858 | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "kildeType": "lovtekst",
+    "merknad": "FOR-2025-05-22-858",
     "slug": "orsta"
   },
   {
@@ -3334,7 +3233,6 @@
     "kommune": "Midt-Telemark",
     "kommunenummer": "4020",
     "fylke": "Telemark",
-    "folketall": 11071,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -3358,7 +3256,7 @@
     },
     "kildeUrl": "https://midt-telemark.kommune.no/vare-tjenester/skole/skolerute-og-barnehagerute/skole-og-barnehagerute-2026-2027.132785.aspx",
     "kildeType": "kommune-side",
-    "merknad": "sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": null,
     "slug": "midt-telemark"
   },
   {
@@ -3367,7 +3265,6 @@
     "kommune": "Ullensvang",
     "kommunenummer": "4618",
     "fylke": "Vestland",
-    "folketall": 10938,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -3390,7 +3287,7 @@
       "forsteKildeUrl": "https://lovdata.no/dokument/LF/forskrift/2026-11-11-2448"
     },
     "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2025-10-20-2077",
-    "kildeType": "lovdata",
+    "kildeType": "lovtekst",
     "merknad": "Avvik avklart 26.11.2026. Brukt: FOR-2025-10-20-2077 (kommunestyret 20.10.2025): påskeferie 22.–29.03. Hauso skule si side (kommunal skule) seier det same (første skuledag 30.03); tidlegare rad hadde feil 30.03 frå automatisk tolking.",
     "slug": "ullensvang"
   },
@@ -3400,7 +3297,6 @@
     "kommune": "Sortland",
     "kommunenummer": "1870",
     "fylke": "Nordland",
-    "folketall": 10755,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -3424,7 +3320,7 @@
     },
     "kildeUrl": "https://www.sortland.kommune.no/tjenester/barn-og-skole/grunnskole/skolerute/",
     "kildeType": "kommune-side",
-    "merknad": "sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": null,
     "slug": "sortland"
   },
   {
@@ -3433,7 +3329,6 @@
     "kommune": "Ørland",
     "kommunenummer": "5057",
     "fylke": "Trøndelag",
-    "folketall": 10709,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -3456,7 +3351,7 @@
       "forsteKildeUrl": "https://www.orland.kommune.no/vare-tjenester/barnehage-og-skole/barnehage-og-skolerute-26-27/"
     },
     "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2026-03-19-725",
-    "kildeType": "lovdata",
+    "kildeType": "lovtekst",
     "merknad": "FOR-2026-03-19-725",
     "slug": "orland"
   },
@@ -3466,7 +3361,6 @@
     "kommune": "Kragerø",
     "kommunenummer": "4014",
     "fylke": "Telemark",
-    "folketall": 10355,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -3499,7 +3393,6 @@
     "kommune": "Sør-Varanger",
     "kommunenummer": "5605",
     "fylke": "Finnmark",
-    "folketall": 9975,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -3532,7 +3425,6 @@
     "kommune": "Indre Fosen",
     "kommunenummer": "5054",
     "fylke": "Trøndelag",
-    "folketall": 9971,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -3550,13 +3442,13 @@
     },
     "sommer": {
       "sisteSkole": "2027-06-18",
-      "forsteSkole": null,
+      "forsteSkole": "2027-08-19",
       "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2025-04-02-609",
-      "forsteKildeUrl": null
+      "forsteKildeUrl": "https://www.indrefosen.kommune.no/tjenester/barnehage-og-skole/skole/skolerute-ferier-og-fridager/"
     },
     "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2025-04-02-609",
-    "kildeType": "lovdata",
-    "merknad": "FOR-2025-04-02-609 | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "kildeType": "lovtekst",
+    "merknad": "FOR-2025-04-02-609 | sommer: Kommunens skolerute-side (Skoleruta 2027/2028), hentet 14.12.2026.",
     "slug": "indre-fosen"
   },
   {
@@ -3565,7 +3457,6 @@
     "kommune": "Farsund",
     "kommunenummer": "4206",
     "fylke": "Agder",
-    "folketall": 9956,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -3598,7 +3489,6 @@
     "kommune": "Vågan",
     "kommunenummer": "1865",
     "fylke": "Nordland",
-    "folketall": 9942,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -3627,7 +3517,6 @@
     "kommune": "Nærøysund",
     "kommunenummer": "5060",
     "fylke": "Trøndelag",
-    "folketall": 9935,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -3660,7 +3549,6 @@
     "kommune": "Sula",
     "kommunenummer": "1531",
     "fylke": "Møre og Romsdal",
-    "folketall": 9824,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -3683,8 +3571,8 @@
       "forsteKildeUrl": null
     },
     "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2026-02-05-161",
-    "kildeType": "lovdata",
-    "merknad": "Manuelt kontrollert. Skulerute for grunnskulane 2026–2027. Automatisk funnet PDF var barnehageruta og er ikke brukt. | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "kildeType": "lovtekst",
+    "merknad": "Manuelt kontrollert. Skulerute for grunnskulane 2026–2027. Automatisk funnet PDF var barnehageruta og er ikke brukt.",
     "slug": "sula"
   },
   {
@@ -3693,7 +3581,6 @@
     "kommune": "Fauske",
     "kommunenummer": "1841",
     "fylke": "Nordland",
-    "folketall": 9688,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -3726,7 +3613,6 @@
     "kommune": "Stad",
     "kommunenummer": "4649",
     "fylke": "Vestland",
-    "folketall": 9680,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -3750,7 +3636,7 @@
     },
     "kildeUrl": "https://www.stad.kommune.no/tenester/skule-og-barnehage/skule-og-opplaring/skuleruta/",
     "kildeType": "kommune-side",
-    "merknad": "Samsvarer med forskrift https://lovdata.no/dokument/LF/forskrift/2026-06-18-1277 | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": "Samsvarer med forskrift https://lovdata.no/dokument/LF/forskrift/2026-06-18-1277",
     "slug": "stad"
   },
   {
@@ -3759,7 +3645,6 @@
     "kommune": "Lunner",
     "kommunenummer": "3234",
     "fylke": "Akershus",
-    "folketall": 9544,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -3783,7 +3668,7 @@
     },
     "kildeUrl": "https://www.lunner.kommune.no/tjenester/skoler/skolerute",
     "kildeType": "kommune-side",
-    "merknad": "Samsvarer med forskrift https://lovdata.no/dokument/LF/forskrift/2024-12-12-3602 | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": "Samsvarer med forskrift https://lovdata.no/dokument/LF/forskrift/2024-12-12-3602",
     "slug": "lunner"
   },
   {
@@ -3792,7 +3677,6 @@
     "kommune": "Haram",
     "kommunenummer": "1580",
     "fylke": "Møre og Romsdal",
-    "folketall": 9529,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -3825,7 +3709,6 @@
     "kommune": "Flekkefjord",
     "kommunenummer": "4207",
     "fylke": "Agder",
-    "folketall": 9359,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -3858,7 +3741,6 @@
     "kommune": "Vindafjord",
     "kommunenummer": "1160",
     "fylke": "Rogaland",
-    "folketall": 9224,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -3891,7 +3773,6 @@
     "kommune": "Giske",
     "kommunenummer": "1532",
     "fylke": "Møre og Romsdal",
-    "folketall": 8885,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -3915,7 +3796,7 @@
     },
     "kildeUrl": "https://www.giske.kommune.no/tenester/skule-og-barnehage/skule/skulerute/skulerute-2026-2027/",
     "kildeType": "kommune-side",
-    "merknad": "Manuelt kontrollert. | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": "Manuelt kontrollert.",
     "slug": "giske"
   },
   {
@@ -3924,7 +3805,6 @@
     "kommune": "Rakkestad",
     "kommunenummer": "3120",
     "fylke": "Østfold",
-    "folketall": 8567,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -3948,7 +3828,7 @@
     },
     "kildeUrl": "https://www.rakkestad.kommune.no/download/18.7a40e8cb19ddcaf330c1ef/1777540629553/Skolerute%202026-2027.pdf",
     "kildeType": "kommune-pdf",
-    "merknad": "sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": null,
     "slug": "rakkestad"
   },
   {
@@ -3957,7 +3837,6 @@
     "kommune": "Skaun",
     "kommunenummer": "5029",
     "fylke": "Trøndelag",
-    "folketall": 8562,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -3990,7 +3869,6 @@
     "kommune": "Kvam",
     "kommunenummer": "4622",
     "fylke": "Vestland",
-    "folketall": 8511,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -4023,7 +3901,6 @@
     "kommune": "Hadsel",
     "kommunenummer": "1866",
     "fylke": "Nordland",
-    "folketall": 8321,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -4046,7 +3923,7 @@
       "forsteKildeUrl": "https://lovdata.no/dokument/LF/forskrift/2025-02-12-206"
     },
     "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2025-02-12-206",
-    "kildeType": "lovdata",
+    "kildeType": "lovtekst",
     "merknad": "FOR-2025-02-12-206",
     "slug": "hadsel"
   },
@@ -4056,7 +3933,6 @@
     "kommune": "Sør-Odal",
     "kommunenummer": "3415",
     "fylke": "Innlandet",
-    "folketall": 8181,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -4080,7 +3956,7 @@
     },
     "kildeUrl": "https://www.sor-odal.kommune.no/barnehage-skole/ferie-og-fridager-skoleruta/",
     "kildeType": "kommune-side",
-    "merknad": "sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": null,
     "slug": "sor-odal"
   },
   {
@@ -4089,7 +3965,6 @@
     "kommune": "Løten",
     "kommunenummer": "3412",
     "fylke": "Innlandet",
-    "folketall": 7912,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -4122,7 +3997,6 @@
     "kommune": "Råde",
     "kommunenummer": "3112",
     "fylke": "Østfold",
-    "folketall": 7899,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -4146,7 +4020,7 @@
     },
     "kildeUrl": "https://www.rade.kommune.no/tjenestemeny/skole-og-barnehage/skole/skoleruten/",
     "kildeType": "kommune-side",
-    "merknad": "sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": null,
     "slug": "rade"
   },
   {
@@ -4155,7 +4029,6 @@
     "kommune": "Brønnøy",
     "kommunenummer": "1813",
     "fylke": "Nordland",
-    "folketall": 7811,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -4179,7 +4052,7 @@
     },
     "kildeUrl": "https://www.bronnoy.kommune.no/tjenester/barnehage-skole-og-familie/skole/skoleruta/skoleruta-2026-2027/",
     "kildeType": "kommune-side",
-    "merknad": "sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": null,
     "slug": "bronnoy"
   },
   {
@@ -4188,7 +4061,6 @@
     "kommune": "Sykkylven",
     "kommunenummer": "1528",
     "fylke": "Møre og Romsdal",
-    "folketall": 7602,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -4221,7 +4093,6 @@
     "kommune": "Alstahaug",
     "kommunenummer": "1820",
     "fylke": "Nordland",
-    "folketall": 7535,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -4245,7 +4116,7 @@
     },
     "kildeUrl": "https://www.alstahaug.kommune.no/tjenester/barn-og-opplaering/skole-og-sfo/skolerute",
     "kildeType": "kommune-side",
-    "merknad": "Manuelt kontrollert. «Tabell for skolerute 2026–2027» på kommunens side. | sommer: ikke funnet (første skoledag 2027: et dokument for 2027/28 finnes, men datoen er ikke funnet i det) | sommer: Siste skoledag fra kommunens skolerute-side (2026/27: «18.juni | Siste skoledag»). 2027/28: skoleruta ble vedtatt av kommunestyret 19.06.2025 ifølge høringsbrevet, men den vedtatte teksten er ikke funnet; et endringsforslag (første skoledag 19.08) er på høring fra 23.11.2026. Første skoledag er derfor ikke fylt ut.",
+    "merknad": "Manuelt kontrollert. «Tabell for skolerute 2026–2027» på kommunens side. | sommer: Siste skoledag fra kommunens skolerute-side (2026/27: «18.juni | Siste skoledag»). 2027/28: skoleruta ble vedtatt av kommunestyret 19.06.2025 ifølge høringsbrevet, men den vedtatte teksten er ikke funnet; et endringsforslag (første skoledag 19.08) er på høring fra 23.11.2026. Første skoledag er derfor ikke fylt ut.",
     "slug": "alstahaug"
   },
   {
@@ -4254,7 +4125,6 @@
     "kommune": "Oppdal",
     "kommunenummer": "5021",
     "fylke": "Trøndelag",
-    "folketall": 7452,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -4287,7 +4157,6 @@
     "kommune": "Stryn",
     "kommunenummer": "4651",
     "fylke": "Vestland",
-    "folketall": 7310,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -4320,7 +4189,6 @@
     "kommune": "Vestnes",
     "kommunenummer": "1535",
     "fylke": "Møre og Romsdal",
-    "folketall": 7266,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -4353,7 +4221,6 @@
     "kommune": "Hole",
     "kommunenummer": "3310",
     "fylke": "Buskerud",
-    "folketall": 7259,
     "hostferie": null,
     "vinterferie": {
       "uke": 9,
@@ -4382,7 +4249,6 @@
     "kommune": "Rauma",
     "kommunenummer": "1539",
     "fylke": "Møre og Romsdal",
-    "folketall": 7231,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -4406,7 +4272,7 @@
     },
     "kildeUrl": "https://www.rauma.kommune.no/tjenester/barnehage-skole-og-sfo/skole-og-sfo/skoleruta-ferie-og-fridager/",
     "kildeType": "kommune-side",
-    "merknad": "Manuelt kontrollert. | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": "Manuelt kontrollert.",
     "slug": "rauma"
   },
   {
@@ -4415,7 +4281,6 @@
     "kommune": "Åsnes",
     "kommunenummer": "3418",
     "fylke": "Innlandet",
-    "folketall": 7192,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -4448,7 +4313,6 @@
     "kommune": "Inderøy",
     "kommunenummer": "5053",
     "fylke": "Trøndelag",
-    "folketall": 7073,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -4466,13 +4330,13 @@
     },
     "sommer": {
       "sisteSkole": "2027-06-18",
-      "forsteSkole": null,
+      "forsteSkole": "2027-08-19",
       "kildeUrl": "https://www.inderoy.kommune.no/inderoy-ungdomsskole/hovedmeny/om-skolen/skoleruta-ferie-og-fridager/",
-      "forsteKildeUrl": null
+      "forsteKildeUrl": "https://www.inderoy.kommune.no/inderoy-ungdomsskole/hovedmeny/om-skolen/skoleruta-ferie-og-fridager/"
     },
     "kildeUrl": "https://www.inderoy.kommune.no/inderoy-ungdomsskole/hovedmeny/om-skolen/skoleruta-ferie-og-fridager/",
     "kildeType": "kommune-side",
-    "merknad": "sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": "sommer: Kommunens skolerute-side (Skoleruta 2027/2028, sist endret 09.12.2026), hentet 14.12.2026.",
     "slug": "inderoy"
   },
   {
@@ -4481,7 +4345,6 @@
     "kommune": "Jevnaker",
     "kommunenummer": "3236",
     "fylke": "Akershus",
-    "folketall": 7047,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -4505,7 +4368,7 @@
     },
     "kildeUrl": "https://www.jevnaker.kommune.no/tjenester/skole/skoleruta",
     "kildeType": "kommune-side",
-    "merknad": "sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": null,
     "slug": "jevnaker"
   },
   {
@@ -4514,7 +4377,6 @@
     "kommune": "Målselv",
     "kommunenummer": "5524",
     "fylke": "Troms",
-    "folketall": 6833,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-30",
@@ -4532,13 +4394,13 @@
     },
     "sommer": {
       "sisteSkole": "2027-06-18",
-      "forsteSkole": null,
+      "forsteSkole": "2027-08-18",
       "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2026-02-05-155",
-      "forsteKildeUrl": null
+      "forsteKildeUrl": "https://www.malselv.kommune.no/artikkel/skolerute"
     },
     "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2026-02-05-155",
-    "kildeType": "lovdata",
-    "merknad": "Uavklart avvik (26.11.2026): Brukt: FOR-2026-02-05-155 (kommunestyret 05.02.2026). Forskriftens § 2 sier «vinterferien i uke 10», men tabellen i § 4 sier 22.–26. februar (uke 8). Ingen nyere vedtak funnet; kommunens skolerute-side (malselv.kommune.no/skolerute.6191477-587555.html) ga 404 26.11.2026. En søkemotorkopi av den viste vinterferie 22.–26.02 (uke 8), men er ikke brukt som kilde. Tabellen er brukt. Uavklart: forskriftens egen tekst er selvmotsigende. Høstferien er bare 3 dager. | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "kildeType": "lovtekst",
+    "merknad": "Uavklart avvik (26.11.2026): Brukt: FOR-2026-02-05-155 (kommunestyret 05.02.2026). Forskriftens § 2 sier «vinterferien i uke 10», men tabellen i § 4 sier 22.–26. februar (uke 8). Ingen nyere vedtak funnet; kommunens skolerute-side (malselv.kommune.no/skolerute.6191477-587555.html) ga 404 26.11.2026. En søkemotorkopi av den viste vinterferie 22.–26.02 (uke 8), men er ikke brukt som kilde. Tabellen er brukt. Uavklart: forskriftens egen tekst er selvmotsigende. Høstferien er bare 3 dager. | sommer: Kommunens skolerute-side (Skoleåret 2027–2028), hentet 14.12.2026. Den gamle URL-en ga 404 tidligere; denne siden svarer nå. Høstferien er bare 3 dager (6.–8.10.2027).",
     "slug": "malselv"
   },
   {
@@ -4547,7 +4409,6 @@
     "kommune": "Risør",
     "kommunenummer": "4201",
     "fylke": "Agder",
-    "folketall": 6632,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -4571,7 +4432,7 @@
     },
     "kildeUrl": "https://www.risor.kommune.no/tjenester/barnehage-og-skole/skole/viktige-datoer-ferie-og-fridager-2/",
     "kildeType": "kommune-side",
-    "merknad": "Samsvarer med forskrift https://lovdata.no/dokument/LF/forskrift/2025-11-27-2380 | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": "Samsvarer med forskrift https://lovdata.no/dokument/LF/forskrift/2025-11-27-2380",
     "slug": "risor"
   },
   {
@@ -4580,7 +4441,6 @@
     "kommune": "Nome",
     "kommunenummer": "4018",
     "fylke": "Telemark",
-    "folketall": 6524,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -4604,7 +4464,7 @@
     },
     "kildeUrl": "https://www.nome.kommune.no/_f/p9/ib2aeb74d-f101-4c7d-9974-ea475c27a85e/skole-og-barnehagerute-26-27.pdf",
     "kildeType": "kommune-pdf",
-    "merknad": "sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": null,
     "slug": "nome"
   },
   {
@@ -4613,7 +4473,6 @@
     "kommune": "Nordre Land",
     "kommunenummer": "3448",
     "fylke": "Innlandet",
-    "folketall": 6489,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -4636,7 +4495,7 @@
       "forsteKildeUrl": "https://www.nordre-land.kommune.no/tjenester/barn-og-familie/skole/skoleruta"
     },
     "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2024-09-26-2402",
-    "kildeType": "lovdata",
+    "kildeType": "lovtekst",
     "merknad": "FOR-2024-09-26-2402",
     "slug": "nordre-land"
   },
@@ -4646,7 +4505,6 @@
     "kommune": "Tvedestrand",
     "kommunenummer": "4213",
     "fylke": "Agder",
-    "folketall": 6474,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -4669,8 +4527,8 @@
       "forsteKildeUrl": "https://lovdata.no/dokument/LF/forskrift/2026-06-17-1757"
     },
     "kildeUrl": "https://lovdata.no/dokument/LTII/forskrift/2026-02-11-872",
-    "kildeType": "lovdata",
-    "merknad": "Avvik avklart 26.11.2026. Brukt: endringsforskrift FOR-2026-02-11-872 (kommunestyret 11.02.2026): påskeferie t.o.m. tirsdag 30.03. Opprinnelig forskrift FOR-2025-11-19-2969 (19.11.2025) sa t.o.m. 29.03. Kommunens side sier 30.03 (samsvarer med endringen).",
+    "kildeType": "lovtekst",
+    "merknad": "Avvik avklart 26.11.2026. Brukt: endringsforskrift FOR-2026-02-11-872 (kommunestyret 11.02.2026; URL i Lovtidend avd. II, fordi /dokument/LF/…-872 gir 404): påskeferie t.o.m. tirsdag 30.03. Opprinnelig forskrift FOR-2025-11-19-2969 (19.11.2025) sa t.o.m. 29.03. Kommunens side sier 30.03 (samsvarer med endringen). Datoene kontrollert mot forskriftsteksten 28.11.2026.",
     "slug": "tvedestrand"
   },
   {
@@ -4679,7 +4537,6 @@
     "kommune": "Trysil",
     "kommunenummer": "3421",
     "fylke": "Innlandet",
-    "folketall": 6466,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -4702,8 +4559,8 @@
       "forsteKildeUrl": null
     },
     "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2024-12-16-3373",
-    "kildeType": "lovdata",
-    "merknad": "FOR-2024-12-16-3373 | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "kildeType": "lovtekst",
+    "merknad": "FOR-2024-12-16-3373",
     "slug": "trysil"
   },
   {
@@ -4712,7 +4569,6 @@
     "kommune": "Nord-Aurdal",
     "kommunenummer": "3451",
     "fylke": "Innlandet",
-    "folketall": 6415,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -4735,9 +4591,41 @@
       "forsteKildeUrl": "https://lovdata.no/dokument/LF/forskrift/2026-05-21-1329"
     },
     "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2024-09-12-2216",
-    "kildeType": "lovdata",
+    "kildeType": "lovtekst",
     "merknad": "FOR-2024-09-12-2216",
     "slug": "nord-aurdal"
+  },
+  {
+    "skolear": "2026-2027",
+    "rang": 155,
+    "kommune": "Froland",
+    "kommunenummer": "4214",
+    "fylke": "Agder",
+    "hostferie": {
+      "uke": 40,
+      "datoFra": "2026-09-28",
+      "datoTil": "2026-10-02"
+    },
+    "vinterferie": {
+      "uke": 8,
+      "datoFra": "2027-02-22",
+      "datoTil": "2027-02-26"
+    },
+    "paske": {
+      "uke": null,
+      "datoFra": "2027-03-22",
+      "datoTil": "2027-03-30"
+    },
+    "sommer": {
+      "sisteSkole": "2027-06-18",
+      "forsteSkole": "2027-08-19",
+      "kildeUrl": "https://www.froland.kommune.no/tjenester/skole-og-barnehage/skole/ferier-og-fridager/skoleruta/skoleruta-2026-2027/",
+      "forsteKildeUrl": "https://www.froland.kommune.no/tjenester/skole-og-barnehage/skole/ferier-og-fridager/skoleruta/skoleruta-2027-2028/"
+    },
+    "kildeUrl": "https://www.froland.kommune.no/tjenester/skole-og-barnehage/skole/ferier-og-fridager/skoleruta/skoleruta-2026-2027/",
+    "kildeType": "kommune-side",
+    "merknad": "Kommunens side «Skoleruta 2026–2027», hentet 14.12.2026: «Høstferie: 28. september – 2. oktober (uke 40)». Tidligere var kommunens side registrert uten lesbare 2026/27-datoer. | Kommunens side «Skoleruta 2026–2027», hentet 14.12.2026: «Vinterferie: 22. – 26. februar (uke 8)». Tidligere var kommunens side registrert uten lesbare 2026/27-datoer. | Kommunens side «Skoleruta 2026–2027», hentet 14.12.2026: «Påskeferie f.o.m. mandag 22. t.o.m. tirsdag 30. mars». Tidligere var kommunens side registrert uten lesbare 2026/27-datoer.",
+    "slug": "froland"
   },
   {
     "skolear": "2026-2027",
@@ -4745,7 +4633,6 @@
     "kommune": "Kvinesdal",
     "kommunenummer": "4227",
     "fylke": "Agder",
-    "folketall": 6208,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -4778,7 +4665,6 @@
     "kommune": "Gausdal",
     "kommunenummer": "3441",
     "fylke": "Innlandet",
-    "folketall": 6162,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -4789,7 +4675,11 @@
       "datoFra": "2027-02-22",
       "datoTil": "2027-02-26"
     },
-    "paske": null,
+    "paske": {
+      "uke": null,
+      "datoFra": "2027-03-22",
+      "datoTil": "2027-03-29"
+    },
     "sommer": {
       "sisteSkole": "2027-06-18",
       "forsteSkole": "2027-08-23",
@@ -4798,7 +4688,7 @@
     },
     "kildeUrl": "https://gausdal.kommune.no/barnehage-og-skole/skole/skoleruta/",
     "kildeType": "kommune-side",
-    "merknad": "Automatisk kontroll: påske: ikke funnet",
+    "merknad": "Automatisk kontroll: påske: ikke funnet | Kommunens skolerute-side, hentet 14.12.2026: «Siste skoledag før påske: 19.03. Første skoledag etter påske: 30.03.» Påskeferien er dermed 22.–29.03.2027. Tidligere ikke funnet ved automatisk kontroll.",
     "slug": "gausdal"
   },
   {
@@ -4807,7 +4697,6 @@
     "kommune": "Heim",
     "kommunenummer": "5055",
     "fylke": "Trøndelag",
-    "folketall": 6100,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -4830,8 +4719,8 @@
       "forsteKildeUrl": null
     },
     "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2025-04-03-842",
-    "kildeType": "lovdata",
-    "merknad": "Manuelt kontrollert. Påske: fri 22.–26.03 + 2. påskedag 29.03. | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "kildeType": "lovtekst",
+    "merknad": "Manuelt kontrollert. Påske: fri 22.–26.03 + 2. påskedag 29.03.",
     "slug": "heim"
   },
   {
@@ -4840,7 +4729,6 @@
     "kommune": "Midtre Gauldal",
     "kommunenummer": "5027",
     "fylke": "Trøndelag",
-    "folketall": 6092,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -4863,7 +4751,7 @@
       "forsteKildeUrl": "https://lovdata.no/dokument/LF/forskrift/2026-03-10-459"
     },
     "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2025-03-25-514",
-    "kildeType": "lovdata",
+    "kildeType": "lovtekst",
     "merknad": "FOR-2025-03-25-514",
     "slug": "midtre-gauldal"
   },
@@ -4873,7 +4761,6 @@
     "kommune": "Averøy",
     "kommunenummer": "1554",
     "fylke": "Møre og Romsdal",
-    "folketall": 6018,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -4897,8 +4784,40 @@
     },
     "kildeUrl": "https://www.averoy.kommune.no/tjenester/skole-og-utdanning/ferie-og-fridager-skolerute/",
     "kildeType": "kommune-side",
-    "merknad": "sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": null,
     "slug": "averoy"
+  },
+  {
+    "skolear": "2026-2027",
+    "rang": 164,
+    "kommune": "Gloppen",
+    "kommunenummer": "4650",
+    "fylke": "Vestland",
+    "hostferie": {
+      "uke": 41,
+      "datoFra": "2026-10-05",
+      "datoTil": "2026-10-09"
+    },
+    "vinterferie": {
+      "uke": 8,
+      "datoFra": "2027-02-22",
+      "datoTil": "2027-02-26"
+    },
+    "paske": {
+      "uke": null,
+      "datoFra": "2027-03-22",
+      "datoTil": "2027-03-29"
+    },
+    "sommer": {
+      "sisteSkole": "2027-06-18",
+      "forsteSkole": "2027-08-16",
+      "kildeUrl": "https://www.gloppen.kommune.no/tenester/barnehage-og-skule/grunnskule/skuleruta/",
+      "forsteKildeUrl": "https://www.gloppen.kommune.no/om-gloppen-kommune/kommunalt-regelverk/skule-og-barnehage/forskrift-om-skule-og-feriedagar-2027-2028-i-gloppen-kommune.203610.aspx"
+    },
+    "kildeUrl": "https://www.gloppen.kommune.no/tenester/barnehage-og-skule/grunnskule/skuleruta/",
+    "kildeType": "kommune-side",
+    "merknad": "Kommunens skulerute-side (2026/2027), hentet 14.12.2026: «Haustferie 5. – 9. oktober 2026 (veke 41)». Tidligere ikke funnet. | Kommunens skulerute-side (2026/2027), hentet 14.12.2026: «Vinterferie 22. – 26. februar 2027 (veke 8)». Tidligere ikke funnet. | Kommunens skulerute-side (2026/2027), hentet 14.12.2026: «Siste skuledag før påske: fredag 19. mars 2027 / Fyrste skuledag etter påske: tysdag 30. mars 2027». Påskeferien er dermed 22.–29.03.2027. Tidligere ikke funnet.",
+    "slug": "gloppen"
   },
   {
     "skolear": "2026-2027",
@@ -4906,7 +4825,6 @@
     "kommune": "Surnadal",
     "kommunenummer": "1566",
     "fylke": "Møre og Romsdal",
-    "folketall": 5961,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -4929,7 +4847,7 @@
       "forsteKildeUrl": "https://mrfylke.no/tenester/skole-og-opplaring/opplaring-i-skole/skoleruta/"
     },
     "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2024-06-19-2035",
-    "kildeType": "lovdata",
+    "kildeType": "lovtekst",
     "merknad": "FOR-2024-06-19-2035",
     "slug": "surnadal"
   },
@@ -4939,7 +4857,6 @@
     "kommune": "Frøya",
     "kommunenummer": "5014",
     "fylke": "Trøndelag",
-    "folketall": 5855,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -4963,7 +4880,7 @@
     },
     "kildeUrl": "https://www.froya.kommune.no/tjenester/oppvekst/skole-og-barnehagerute/skoleruta/",
     "kildeType": "kommune-side",
-    "merknad": "Manuelt kontrollert. Påske: fri 22.–26.03 + 2. påskedag 29.03. | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": "Manuelt kontrollert. Påske: fri 22.–26.03 + 2. påskedag 29.03.",
     "slug": "froya"
   },
   {
@@ -4972,7 +4889,6 @@
     "kommune": "Sveio",
     "kommunenummer": "4612",
     "fylke": "Vestland",
-    "folketall": 5811,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -4990,13 +4906,13 @@
     },
     "sommer": {
       "sisteSkole": "2027-06-18",
-      "forsteSkole": null,
+      "forsteSkole": "2027-08-19",
       "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2026-01-31-1037",
-      "forsteKildeUrl": null
+      "forsteKildeUrl": "https://aimblob.blob.core.windows.net/aimfiles/9b42ea00-9f53-4794-92f6-7960b7440273.pdf"
     },
     "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2026-01-31-1037",
-    "kildeType": "lovdata",
-    "merknad": "FOR-2026-01-31-1037 kommunens side viser ikke 2026/27: https://www.sveio.kommune.no/artikkel/skuleruta-1729230567030 | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026). Bare høringsutkast funnet, ikke vedtatt.",
+    "kildeType": "lovtekst",
+    "merknad": "FOR-2026-01-31-1037 kommunens side viser ikke 2026/27: https://www.sveio.kommune.no/artikkel/skuleruta-1729230567030 | sommer: Kommunens PDF «Skuleruta 2027/2028 Sveio kommune», lenket fra https://www.sveio.kommune.no/artikkel/skuleruta-1729230567030 (PDF opprettet 05.02.2026, etter høyringsfristen 01.02.2026); hentet 14.12.2026.",
     "slug": "sveio"
   },
   {
@@ -5005,7 +4921,6 @@
     "kommune": "Vadsø",
     "kommunenummer": "5607",
     "fylke": "Finnmark",
-    "folketall": 5772,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -5028,8 +4943,8 @@
       "forsteKildeUrl": "https://lovdata.no/dokument/LF/forskrift/2026-02-26-585"
     },
     "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2026-02-26-585",
-    "kildeType": "lovdata",
-    "merknad": "FOR-2026-02-26-585 Vinterferien er bare 3 dager (onsdag–fredag). | sommer: ikke funnet (siste skoledag 2027 står ikke i kildene for 2026/27)",
+    "kildeType": "lovtekst",
+    "merknad": "FOR-2026-02-26-585 Vinterferien er bare 3 dager (onsdag–fredag).",
     "slug": "vadso"
   },
   {
@@ -5038,7 +4953,6 @@
     "kommune": "Røros",
     "kommunenummer": "5025",
     "fylke": "Trøndelag",
-    "folketall": 5639,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -5071,7 +4985,6 @@
     "kommune": "Balsfjord",
     "kommunenummer": "5532",
     "fylke": "Troms",
-    "folketall": 5635,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-30",
@@ -5095,7 +5008,7 @@
     },
     "kildeUrl": "https://www.balsfjord.kommune.no/tjenester/barn-og-utdanning/skoleruta",
     "kildeType": "kommune-side",
-    "merknad": "Manuelt kontrollert. Kommunen følger skoleruta til Troms fylkeskommune (skyss), men datoene står på kommunens egen side. Høstferien er bare 3 dager (onsdag–fredag, «skolefri»). | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": "Manuelt kontrollert. Kommunen følger skoleruta til Troms fylkeskommune (skyss), men datoene står på kommunens egen side. Høstferien er bare 3 dager (onsdag–fredag, «skolefri»).",
     "slug": "balsfjord"
   },
   {
@@ -5104,7 +5017,6 @@
     "kommune": "Søndre Land",
     "kommunenummer": "3447",
     "fylke": "Innlandet",
-    "folketall": 5621,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -5128,7 +5040,7 @@
     },
     "kildeUrl": "https://www.sondre-land.kommune.no/publisert-innhold/barnehage-og-skole/infosider-skoler/skoleruta-2026-2027/",
     "kildeType": "kommune-side",
-    "merknad": "Samsvarer med forskrift https://lovdata.no/dokument/LF/forskrift/2024-10-14-2646 | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": "Samsvarer med forskrift https://lovdata.no/dokument/LF/forskrift/2024-10-14-2646",
     "slug": "sondre-land"
   },
   {
@@ -5137,7 +5049,6 @@
     "kommune": "Hitra",
     "kommunenummer": "5056",
     "fylke": "Trøndelag",
-    "folketall": 5615,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -5170,7 +5081,6 @@
     "kommune": "Austevoll",
     "kommunenummer": "4625",
     "fylke": "Vestland",
-    "folketall": 5574,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -5193,8 +5103,8 @@
       "forsteKildeUrl": "https://lovdata.no/dokument/LF/forskrift/2026-10-21-2264"
     },
     "kildeUrl": "https://lovdata.no/dokument/LTII/forskrift/2025-10-22-3101",
-    "kildeType": "lovdata",
-    "merknad": "Avvik avklart 26.11.2026. Brukt: endringsforskrift FOR-2025-10-22-3101 (tenesteutvalet 22.10.2025), som gjengir hele tabellen; feriedatoene er de samme som i FOR-2025-10-22-3089.",
+    "kildeType": "lovtekst",
+    "merknad": "Avvik avklart 26.11.2026. Brukt: endringsforskrift FOR-2025-10-22-3101 (tenesteutvalet 22.10.2025; URL i Lovtidend avd. II, fordi /dokument/LF/…-3101 gir 404), som gjengir hele tabellen; feriedatoene er de samme som i FOR-2025-10-22-3089. Datoene kontrollert mot forskriftsteksten 28.11.2026.",
     "slug": "austevoll"
   },
   {
@@ -5203,7 +5113,6 @@
     "kommune": "Sel",
     "kommunenummer": "3437",
     "fylke": "Innlandet",
-    "folketall": 5514,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -5236,7 +5145,6 @@
     "kommune": "Tinn",
     "kommunenummer": "4026",
     "fylke": "Telemark",
-    "folketall": 5505,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -5255,12 +5163,12 @@
     "sommer": {
       "sisteSkole": "2027-06-18",
       "forsteSkole": null,
-      "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2026-10-22-2277",
+      "kildeUrl": "https://lovdata.no/dokument/LTII/forskrift/2026-10-22-2277",
       "forsteKildeUrl": null
     },
-    "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2026-10-22-2277",
-    "kildeType": "lovdata",
-    "merknad": "Avvik avklart 26.11.2026. Brukt: endringsforskrift FOR-2026-10-22-2277 (kommunestyret 22.10.2026, i kraft 01.01.2027), som gjengir hele tabellen; feriedatoene er de samme som i FOR-2025-11-20-2920. | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "kildeUrl": "https://lovdata.no/dokument/LTII/forskrift/2026-10-22-2277",
+    "kildeType": "lovtekst",
+    "merknad": "Avvik avklart 26.11.2026. Brukt: endringsforskrift FOR-2026-10-22-2277 (kommunestyret 22.10.2026, i kraft 01.01.2027; URL i Lovtidend avd. II, fordi /dokument/LF/…-2277 gir 404), som gjengir hele tabellen; feriedatoene er de samme som i FOR-2025-11-20-2920. Datoene kontrollert mot forskriftsteksten 28.11.2026.",
     "slug": "tinn"
   },
   {
@@ -5269,7 +5177,6 @@
     "kommune": "Luster",
     "kommunenummer": "4644",
     "fylke": "Vestland",
-    "folketall": 5500,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -5293,7 +5200,7 @@
     },
     "kildeUrl": "https://www.luster.kommune.no/_f/p1/i54d42bda-0a5b-4ee3-9eb2-75e15588222b/skulerute-2026-27.pdf",
     "kildeType": "kommune-pdf",
-    "merknad": "sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": null,
     "slug": "luster"
   },
   {
@@ -5302,7 +5209,6 @@
     "kommune": "Nord-Fron",
     "kommunenummer": "3436",
     "fylke": "Innlandet",
-    "folketall": 5480,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -5335,7 +5241,6 @@
     "kommune": "Birkenes",
     "kommunenummer": "4216",
     "fylke": "Agder",
-    "folketall": 5442,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -5354,7 +5259,7 @@
     "sommer": null,
     "kildeUrl": "https://www.birkenes.kommune.no/globalassets/skolerute-for-birkenes-2026-2027.pdf",
     "kildeType": "kommune-pdf",
-    "merknad": "Manuelt kontrollert. PDF lest visuelt (tekstlaget mangler). | sommer: ikke funnet (siste skoledag 2027 står ikke i kildene for 2026/27) | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": "Manuelt kontrollert. PDF lest visuelt (tekstlaget mangler).",
     "slug": "birkenes"
   },
   {
@@ -5363,7 +5268,6 @@
     "kommune": "Øyer",
     "kommunenummer": "3440",
     "fylke": "Innlandet",
-    "folketall": 5136,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -5396,7 +5300,6 @@
     "kommune": "Årdal",
     "kommunenummer": "4643",
     "fylke": "Vestland",
-    "folketall": 5093,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -5420,7 +5323,7 @@
     },
     "kildeUrl": "https://www.ardal.kommune.no/tenester/barnehage-og-skule/skule/ferie-og-fridagar-skuleruta/",
     "kildeType": "kommune-side",
-    "merknad": "Samsvarer med forskrift https://lovdata.no/dokument/LF/forskrift/2025-09-25-1955 | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": "Samsvarer med forskrift https://lovdata.no/dokument/LF/forskrift/2025-09-25-1955",
     "slug": "ardal"
   },
   {
@@ -5429,7 +5332,6 @@
     "kommune": "Nord-Odal",
     "kommunenummer": "3414",
     "fylke": "Innlandet",
-    "folketall": 5004,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -5452,8 +5354,8 @@
       "forsteKildeUrl": null
     },
     "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2026-05-06-1159",
-    "kildeType": "lovdata",
-    "merknad": "FOR-2026-05-06-1159 | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "kildeType": "lovtekst",
+    "merknad": "FOR-2026-05-06-1159",
     "slug": "nord-odal"
   },
   {
@@ -5462,7 +5364,6 @@
     "kommune": "Ål",
     "kommunenummer": "3328",
     "fylke": "Buskerud",
-    "folketall": 4848,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -5485,8 +5386,8 @@
       "forsteKildeUrl": null
     },
     "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2025-09-23-2030",
-    "kildeType": "lovdata",
-    "merknad": "FOR-2025-09-23-2030 | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "kildeType": "lovtekst",
+    "merknad": "FOR-2025-09-23-2030",
     "slug": "al"
   },
   {
@@ -5495,7 +5396,6 @@
     "kommune": "Nordreisa",
     "kommunenummer": "5544",
     "fylke": "Troms",
-    "folketall": 4764,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-30",
@@ -5519,7 +5419,7 @@
     },
     "kildeUrl": "https://www.nordreisa.kommune.no/skolerute-og-ferie-i-barnehage",
     "kildeType": "kommune-side",
-    "merknad": "Samsvarer med forskrift https://lovdata.no/dokument/LF/forskrift/2025-02-20-302 Høstferien er bare 3 dager (onsdag–fredag). | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": "Samsvarer med forskrift https://lovdata.no/dokument/LF/forskrift/2025-02-20-302 Høstferien er bare 3 dager (onsdag–fredag).",
     "slug": "nordreisa"
   },
   {
@@ -5528,7 +5428,6 @@
     "kommune": "Saltdal",
     "kommunenummer": "1840",
     "fylke": "Nordland",
-    "folketall": 4732,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -5547,7 +5446,7 @@
     "sommer": null,
     "kildeUrl": "https://www.saltdal.kommune.no/download/18.2fc8c13919a0f44c70b26cf/1761580047143/Forskrift%20skolerute%202026%20-%202029%20-%20Saltdal%20kommune%20-%20h%C3%B8ringsutkast.pdf",
     "kildeType": "kommune-pdf",
-    "merknad": "sommer: ikke funnet (siste skoledag 2027 står ikke i kildene for 2026/27) | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026). Bare høringsutkast funnet (forslag: 23.08), ikke vedtatt.",
+    "merknad": null,
     "slug": "saltdal"
   },
   {
@@ -5556,7 +5455,6 @@
     "kommune": "Øksnes",
     "kommunenummer": "1868",
     "fylke": "Nordland",
-    "folketall": 4659,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -5580,7 +5478,7 @@
     },
     "kildeUrl": "https://www.oksnes.kommune.no/tjenester/barn-og-familie/skole/skoleruta/",
     "kildeType": "kommune-side",
-    "merknad": "sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": null,
     "slug": "oksnes"
   },
   {
@@ -5589,7 +5487,6 @@
     "kommune": "Andøy",
     "kommunenummer": "1871",
     "fylke": "Nordland",
-    "folketall": 4625,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -5613,7 +5510,7 @@
     },
     "kildeUrl": "https://www.andoy.kommune.no/tjenester/skole-og-barnehage/skole/skole-og-barnehagerute/",
     "kildeType": "kommune-side",
-    "merknad": "Samsvarer med forskrift https://lovdata.no/dokument/LF/forskrift/2024-06-17-1075 | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": "Samsvarer med forskrift https://lovdata.no/dokument/LF/forskrift/2024-06-17-1075",
     "slug": "andoy"
   },
   {
@@ -5622,7 +5519,6 @@
     "kommune": "Hol",
     "kommunenummer": "3330",
     "fylke": "Buskerud",
-    "folketall": 4592,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -5645,8 +5541,8 @@
       "forsteKildeUrl": null
     },
     "kildeUrl": "https://lovdata.no/dokument/LTII/forskrift/2026-09-03-1874",
-    "kildeType": "lovdata",
-    "merknad": "Avvik avklart 26.11.2026. Brukt: endringsforskrift FOR-2026-09-03-1874 (kommunestyret 03.09.2026), som gjengir hele tabellen; feriedatoene er de samme som i FOR-2026-01-22-447 (FOR-2026-01-22-135 utgikk ved en inkurie). | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "kildeType": "lovtekst",
+    "merknad": "Avvik avklart 26.11.2026. Brukt: endringsforskrift FOR-2026-09-03-1874 (kommunestyret 03.09.2026; URL i Lovtidend avd. II, fordi /dokument/LF/…-1874 gir 404), som gjengir hele tabellen; feriedatoene er de samme som i FOR-2026-01-22-447 (FOR-2026-01-22-135 utgikk ved en inkurie). Datoene kontrollert mot forskriftsteksten 28.11.2026.",
     "slug": "hol"
   },
   {
@@ -5655,7 +5551,6 @@
     "kommune": "Sauda",
     "kommunenummer": "1135",
     "fylke": "Rogaland",
-    "folketall": 4586,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -5688,7 +5583,6 @@
     "kommune": "Hemnes",
     "kommunenummer": "1832",
     "fylke": "Nordland",
-    "folketall": 4500,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -5712,7 +5606,7 @@
     },
     "kildeUrl": "https://www.hemnes.kommune.no/tjenester/oppvekst-og-familie/skole-og-sfo/skoleruter/",
     "kildeType": "kommune-side",
-    "merknad": "Samsvarer med forskrift https://lovdata.no/dokument/LF/forskrift/2024-06-18-1569 | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": "Samsvarer med forskrift https://lovdata.no/dokument/LF/forskrift/2024-06-18-1569",
     "slug": "hemnes"
   },
   {
@@ -5721,7 +5615,6 @@
     "kommune": "Grue",
     "kommunenummer": "3417",
     "fylke": "Innlandet",
-    "folketall": 4485,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -5740,7 +5633,7 @@
     "sommer": null,
     "kildeUrl": "https://www.grue.kommune.no/getfile.php/13173464-1786617595/grue-kommune/filer/politikk-organisasjon/Skolerute%20Innlandet%202026-2027.pdf",
     "kildeType": "region-felles",
-    "merknad": "Manuelt kontrollert. Kommunen lenker til «Skolerute Innlandet 2026-2027» (felles rute). Datoene er fra Innlandet fylkeskommunes forskrift FOR-2026-06-16-1160 (https://lovdata.no/dokument/LF/forskrift/2026-06-16-1160), hovedruta (ikke Hadeland-ruta). | sommer: ikke funnet (siste skoledag 2027 står ikke i kildene for 2026/27) | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": "Manuelt kontrollert. Kommunen lenker til «Skolerute Innlandet 2026-2027» (felles rute). Datoene er fra Innlandet fylkeskommunes forskrift FOR-2026-06-16-1160 (https://lovdata.no/dokument/LF/forskrift/2026-06-16-1160), hovedruta (ikke Hadeland-ruta).",
     "slug": "grue"
   },
   {
@@ -5749,7 +5642,6 @@
     "kommune": "Ringebu",
     "kommunenummer": "3439",
     "fylke": "Innlandet",
-    "folketall": 4459,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -5769,7 +5661,7 @@
     },
     "kildeUrl": "https://www.ringebu.kommune.no/barnehage-og-skole/skole/skolerute/",
     "kildeType": "kommune-side",
-    "merknad": "hostferie: bare uketall i kilden, datoer = man–fre i uka vinterferie: bare uketall i kilden, datoer = man–fre i uka Automatisk kontroll: host: bare uketall; vinter: bare uketall; påske: ikke funnet | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": "hostferie: bare uketall i kilden, datoer = man–fre i uka vinterferie: bare uketall i kilden, datoer = man–fre i uka Automatisk kontroll: host: bare uketall; vinter: bare uketall; påske: ikke funnet",
     "slug": "ringebu"
   },
   {
@@ -5778,7 +5670,6 @@
     "kommune": "Åfjord",
     "kommunenummer": "5058",
     "fylke": "Trøndelag",
-    "folketall": 4386,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -5811,7 +5702,6 @@
     "kommune": "Selbu",
     "kommunenummer": "5032",
     "fylke": "Trøndelag",
-    "folketall": 4273,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -5844,7 +5734,6 @@
     "kommune": "Tjeldsund",
     "kommunenummer": "5512",
     "fylke": "Troms",
-    "folketall": 4246,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-30",
@@ -5868,7 +5757,7 @@
     },
     "kildeUrl": "https://www.tjeldsund.kommune.no/download/18.966840419c9860a77d11c5/1772533031545/Skoleruta%2026-27.pdf",
     "kildeType": "kommune-pdf",
-    "merknad": "Manuelt kontrollert. Høstferien er bare 3 dager (onsdag 30.09–fredag 02.10). Oppstart etter påske 30.03. | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": "Manuelt kontrollert. Høstferien er bare 3 dager (onsdag 30.09–fredag 02.10). Oppstart etter påske 30.03.",
     "slug": "tjeldsund"
   },
   {
@@ -5877,7 +5766,6 @@
     "kommune": "Åmot",
     "kommunenummer": "3422",
     "fylke": "Innlandet",
-    "folketall": 4218,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -5910,7 +5798,6 @@
     "kommune": "Etne",
     "kommunenummer": "4611",
     "fylke": "Vestland",
-    "folketall": 4141,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -5943,7 +5830,6 @@
     "kommune": "Drangedal",
     "kommunenummer": "4016",
     "fylke": "Telemark",
-    "folketall": 4054,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -5967,7 +5853,7 @@
     },
     "kildeUrl": "https://www.drangedal.kommune.no/globalassets/skole-og-barnehage/skoleruta/skolerute-for-drangedal-kommune-2026-2027.pdf",
     "kildeType": "kommune-pdf",
-    "merknad": "Uavklart avvik (26.11.2026): Kommunens PDF (opprettet 14.09.2026, uten vedtaksdato) sier vinterferie uke 8, 22.–26. februar. FOR-2025-03-13-972 (kommunestyret 13.03.2025) sier «uke 8» men datoene 15.–19. februar (uke 7). Ingen nyere vedtak funnet (søkt i Lovdata og på nett). Dagens verdi (22.–26.02, kommunens PDF) er beholdt. | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": "Uavklart avvik (26.11.2026): Kommunens PDF (opprettet 14.09.2026, uten vedtaksdato) sier vinterferie uke 8, 22.–26. februar. FOR-2025-03-13-972 (kommunestyret 13.03.2025) sier «uke 8» men datoene 15.–19. februar (uke 7). Ingen nyere vedtak funnet (søkt i Lovdata og på nett). Dagens verdi (22.–26.02, kommunens PDF) er beholdt.",
     "slug": "drangedal"
   },
   {
@@ -5976,7 +5862,6 @@
     "kommune": "Bardu",
     "kommunenummer": "5520",
     "fylke": "Troms",
-    "folketall": 3960,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-30",
@@ -6000,7 +5885,7 @@
     },
     "kildeUrl": "https://www.bardu.kommune.no/getfile.php/5377915.181.limkt7pntamjzz/Skolerute+2026-2027.docx",
     "kildeType": "kommune-pdf",
-    "merknad": "Manuelt kontrollert. Word-fil lenket fra https://www.bardu.kommune.no/skoleruta.533363.no.html (kilde_type kommune-pdf brukt for dokumentfil). Høstferien er bare 3 dager (onsdag–fredag). | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": "Manuelt kontrollert. Word-fil lenket fra https://www.bardu.kommune.no/skoleruta.533363.no.html (kilde_type kommune-pdf brukt for dokumentfil). Høstferien er bare 3 dager (onsdag–fredag).",
     "slug": "bardu"
   },
   {
@@ -6009,7 +5894,6 @@
     "kommune": "Skiptvet",
     "kommunenummer": "3116",
     "fylke": "Østfold",
-    "folketall": 3956,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -6029,7 +5913,7 @@
     },
     "kildeUrl": "https://www.skiptvet.kommune.no/download/18.52c6e51a19ed47b4cbd17b85/1785823861926/Skolerute%20Skiptvet%2026-27.pdf",
     "kildeType": "kommune-pdf",
-    "merknad": "Automatisk kontroll: påske: bare dag etter påske funnet | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": "Automatisk kontroll: påske: bare dag etter påske funnet",
     "slug": "skiptvet"
   },
   {
@@ -6038,7 +5922,6 @@
     "kommune": "Evje og Hornnes",
     "kommunenummer": "4219",
     "fylke": "Agder",
-    "folketall": 3946,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -6062,7 +5945,7 @@
     },
     "kildeUrl": "https://www.e-h.kommune.no/vare-tjenester/barnehage-og-skole/skole/skoleruta-ferie-og-fridager/",
     "kildeType": "kommune-side",
-    "merknad": "Samsvarer med forskrift https://lovdata.no/dokument/LF/forskrift/2025-01-21-1648 | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": "Samsvarer med forskrift https://lovdata.no/dokument/LF/forskrift/2025-01-21-1648",
     "slug": "evje-og-hornnes"
   },
   {
@@ -6071,7 +5954,6 @@
     "kommune": "Porsanger",
     "kommunenummer": "5622",
     "fylke": "Finnmark",
-    "folketall": 3920,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -6094,7 +5976,7 @@
       "forsteKildeUrl": "https://lovdata.no/dokument/LF/forskrift/2026-06-12-1189"
     },
     "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2025-04-24-697",
-    "kildeType": "lovdata",
+    "kildeType": "lovtekst",
     "merknad": "FOR-2025-04-24-697 Vinterferien er bare 3 dager (onsdag–fredag).",
     "slug": "porsanger"
   },
@@ -6104,7 +5986,6 @@
     "kommune": "Høyanger",
     "kommunenummer": "4638",
     "fylke": "Vestland",
-    "folketall": 3912,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -6127,8 +6008,8 @@
       "forsteKildeUrl": null
     },
     "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2026-02-26-433",
-    "kildeType": "lovdata",
-    "merknad": "Avvik avklart 26.11.2026. Brukt: FOR-2026-02-26-433 (kommunestyret 26.02.2026). Endringsforskrift FOR-2026-04-30-784 (30.04.2026) endrer bare juleferie-teksten og 1. mai, ikke høst-, vinter- eller påskeferien. Kommunens side har samme høst- og vinterferie; påske er tatt fra forskriften. | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "kildeType": "lovtekst",
+    "merknad": "Avvik avklart 26.11.2026. Brukt: FOR-2026-02-26-433 (kommunestyret 26.02.2026). Endringsforskrift FOR-2026-04-30-784 (30.04.2026) endrer bare juleferie-teksten og 1. mai, ikke høst-, vinter- eller påskeferien. Kommunens side har samme høst- og vinterferie; påske er tatt fra forskriften.",
     "slug": "hoyanger"
   },
   {
@@ -6137,7 +6018,6 @@
     "kommune": "Suldal",
     "kommunenummer": "1134",
     "fylke": "Rogaland",
-    "folketall": 3858,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -6148,7 +6028,11 @@
       "datoFra": "2027-02-15",
       "datoTil": "2027-02-19"
     },
-    "paske": null,
+    "paske": {
+      "uke": null,
+      "datoFra": "2027-03-22",
+      "datoTil": "2027-03-29"
+    },
     "sommer": {
       "sisteSkole": "2027-06-24",
       "forsteSkole": "2027-08-19",
@@ -6157,7 +6041,7 @@
     },
     "kildeUrl": "https://www.suldal.kommune.no/tenester/barn-unge-og-familie/barnehage/ferie-og-fridagar/barnehagearet-26-27/",
     "kildeType": "kommune-side",
-    "merknad": "Manuelt kontrollert. Kjelda er kommunens barnehageside for 2026/27, som oppgir skulens ferie: «Skulen haustferie 5.–9. oktober», «Skulen vinterferie 15.–19. februar». Påskeferie for skulen står ikkje. Bør kontrollerast mot skulesida. | sommer: Kommunens side «Skuleåret 26/27»: «Siste skuledag: 24.juni» (torsdag, som resten av Haugalandet).",
+    "merknad": "Manuelt kontrollert. Kjelda er kommunens barnehageside for 2026/27, som oppgir skulens ferie: «Skulen haustferie 5.–9. oktober», «Skulen vinterferie 15.–19. februar». Påskeferie for skulen står ikkje. Bør kontrollerast mot skulesida. | Kommunens skuleside «Skuleåret 26/27», hentet 14.12.2026: «Påskeferie: 22. mars – 29. mars». Tidligere var bare barnehagesiden brukt, som ikke oppga skolens påskeferie. | sommer: Kommunens side «Skuleåret 26/27»: «Siste skuledag: 24.juni» (torsdag, som resten av Haugalandet).",
     "slug": "suldal"
   },
   {
@@ -6166,7 +6050,6 @@
     "kommune": "Vinje",
     "kommunenummer": "4036",
     "fylke": "Telemark",
-    "folketall": 3808,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -6190,7 +6073,7 @@
     },
     "kildeUrl": "https://www.vinje.kommune.no/download/18.a6616f419c987826e4ed47/1773322655004/Skuleruta%202026-2027.pdf",
     "kildeType": "kommune-pdf",
-    "merknad": "sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": null,
     "slug": "vinje"
   },
   {
@@ -6199,7 +6082,6 @@
     "kommune": "Aukra",
     "kommunenummer": "1547",
     "fylke": "Møre og Romsdal",
-    "folketall": 3804,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -6232,7 +6114,6 @@
     "kommune": "Marker",
     "kommunenummer": "3122",
     "fylke": "Østfold",
-    "folketall": 3694,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -6256,7 +6137,7 @@
     },
     "kildeUrl": "https://www.marker.kommune.no/download/18.12bcb6f819e6392ae1079cd/1780995100856/Skoleruta%202026-2027.pdf",
     "kildeType": "kommune-pdf",
-    "merknad": "sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": null,
     "slug": "marker"
   },
   {
@@ -6265,7 +6146,6 @@
     "kommune": "Våler (Innlandet)",
     "kommunenummer": "3419",
     "fylke": "Innlandet",
-    "folketall": 3685,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -6288,8 +6168,8 @@
       "forsteKildeUrl": null
     },
     "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2025-04-07-629",
-    "kildeType": "lovdata",
-    "merknad": "FOR-2025-04-07-629 | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "kildeType": "lovtekst",
+    "merknad": "FOR-2025-04-07-629",
     "slug": "valer-innlandet"
   },
   {
@@ -6298,7 +6178,6 @@
     "kommune": "Vågå",
     "kommunenummer": "3435",
     "fylke": "Innlandet",
-    "folketall": 3578,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -6322,7 +6201,7 @@
     },
     "kildeUrl": "https://www.vaga.kommune.no/barnehage-og-skule/barneskule/skuleruta-2/",
     "kildeType": "kommune-side",
-    "merknad": "sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": null,
     "slug": "vaga"
   },
   {
@@ -6331,7 +6210,6 @@
     "kommune": "Sigdal",
     "kommunenummer": "3332",
     "fylke": "Buskerud",
-    "folketall": 3503,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -6354,8 +6232,8 @@
       "forsteKildeUrl": null
     },
     "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2025-06-26-1496",
-    "kildeType": "lovdata",
-    "merknad": "FOR-2025-06-26-1496 | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "kildeType": "lovtekst",
+    "merknad": "FOR-2025-06-26-1496",
     "slug": "sigdal"
   },
   {
@@ -6364,7 +6242,6 @@
     "kommune": "Bremanger",
     "kommunenummer": "4648",
     "fylke": "Vestland",
-    "folketall": 3364,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -6388,7 +6265,7 @@
     },
     "kildeUrl": "https://www.bremanger.kommune.no/_f/p2/i3ce0eda8-1d74-4879-9f11-f29e64774cd0/forskrift-om-skulerute-2026-2027.pdf",
     "kildeType": "kommune-pdf",
-    "merknad": "Samsvarer med forskrift https://lovdata.no/dokument/LF/forskrift/2025-12-18-2961 | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": "Samsvarer med forskrift https://lovdata.no/dokument/LF/forskrift/2025-12-18-2961",
     "slug": "bremanger"
   },
   {
@@ -6397,7 +6274,6 @@
     "kommune": "Øystre Slidre",
     "kommunenummer": "3453",
     "fylke": "Innlandet",
-    "folketall": 3358,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -6420,7 +6296,7 @@
       "forsteKildeUrl": "https://lovdata.no/dokument/LF/forskrift/2026-11-12-2355"
     },
     "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2025-04-03-611",
-    "kildeType": "lovdata",
+    "kildeType": "lovtekst",
     "merknad": "FOR-2025-04-03-611",
     "slug": "oystre-slidre"
   },
@@ -6430,7 +6306,6 @@
     "kommune": "Sokndal",
     "kommunenummer": "1111",
     "fylke": "Rogaland",
-    "folketall": 3354,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -6454,8 +6329,40 @@
     },
     "kildeUrl": "https://www.sokndal.kommune.no/_f/p3/i5a5ef19a-7e30-4248-8586-bb66de72168e/forskrift-om-skolerute-2026-2027.pdf",
     "kildeType": "kommune-pdf",
-    "merknad": "Samsvarer med forskrift https://lovdata.no/dokument/LF/forskrift/2025-12-11-2924 vinterferie: bare uketall i kilden, datoer = man–fre i uka Automatisk kontroll: vinter: bare uketall | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": "Samsvarer med forskrift https://lovdata.no/dokument/LF/forskrift/2025-12-11-2924 vinterferie: bare uketall i kilden, datoer = man–fre i uka Automatisk kontroll: vinter: bare uketall",
     "slug": "sokndal"
+  },
+  {
+    "skolear": "2026-2027",
+    "rang": 221,
+    "kommune": "Aure",
+    "kommunenummer": "1576",
+    "fylke": "Møre og Romsdal",
+    "hostferie": {
+      "uke": 41,
+      "datoFra": "2026-10-05",
+      "datoTil": "2026-10-09"
+    },
+    "vinterferie": {
+      "uke": 8,
+      "datoFra": "2027-02-22",
+      "datoTil": "2027-02-26"
+    },
+    "paske": {
+      "uke": null,
+      "datoFra": "2027-03-22",
+      "datoTil": "2027-03-29"
+    },
+    "sommer": {
+      "sisteSkole": "2027-06-18",
+      "forsteSkole": "2027-08-16",
+      "kildeUrl": "https://mrfylke.no/tenester/skole-og-opplaring/opplaring-i-skole/skoleruta/",
+      "forsteKildeUrl": "https://mrfylke.no/tenester/skole-og-opplaring/opplaring-i-skole/skoleruta/"
+    },
+    "kildeUrl": "https://mrfylke.no/tenester/skole-og-opplaring/opplaring-i-skole/skoleruta/",
+    "kildeType": "region-felles",
+    "merknad": "Aure kommune lenker fra sin side «Ferie og fridager i skolen» til Møre og Romsdal fylkeskommunes skolerute. Fylkets side, hentet 14.12.2026: «Haustferie: 5. – 9. okt. (veke 41)». Tidligere ikke funnet. | Aure kommune lenker fra sin side «Ferie og fridager i skolen» til Møre og Romsdal fylkeskommunes skolerute. Fylkets side, hentet 14.12.2026: «Vinterferie: 22. – 26. feb (veke 8)». Tidligere ikke funnet. | Aure kommune lenker fra sin side «Ferie og fridager i skolen» til Møre og Romsdal fylkeskommunes skolerute. Fylkets side, hentet 14.12.2026: «Påskeferie: 22. – 29. mars.» Tidligere ikke funnet.",
+    "slug": "aure"
   },
   {
     "skolear": "2026-2027",
@@ -6463,7 +6370,6 @@
     "kommune": "Fitjar",
     "kommunenummer": "4615",
     "fylke": "Vestland",
-    "folketall": 3265,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -6487,7 +6393,7 @@
     },
     "kildeUrl": "https://www.fitjar.kommune.no/download/18.62111e3a1a0862e4ef31a80/1789109802334/Skulerute%20-%202026-2027.pdf",
     "kildeType": "kommune-pdf",
-    "merknad": "Samsvarer med forskrift https://lovdata.no/dokument/LF/forskrift/2026-02-19-282 | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": "Samsvarer med forskrift https://lovdata.no/dokument/LF/forskrift/2026-02-19-282",
     "slug": "fitjar"
   },
   {
@@ -6496,7 +6402,6 @@
     "kommune": "Nesbyen",
     "kommunenummer": "3322",
     "fylke": "Buskerud",
-    "folketall": 3218,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -6520,7 +6425,7 @@
     },
     "kildeUrl": "https://www.nesbyen.kommune.no/contentassets/e4699744e7d94724900c0b5e23b998c7/lokal-forskrift-om-skole--og-feriedager-2026-2027.pdf",
     "kildeType": "kommune-pdf",
-    "merknad": "Samsvarer med forskrift https://lovdata.no/dokument/LF/forskrift/2025-05-08-3056 | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": "Samsvarer med forskrift https://lovdata.no/dokument/LF/forskrift/2025-05-08-3056",
     "slug": "nesbyen"
   },
   {
@@ -6529,7 +6434,6 @@
     "kommune": "Lund",
     "kommunenummer": "1112",
     "fylke": "Rogaland",
-    "folketall": 3190,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -6552,8 +6456,8 @@
       "forsteKildeUrl": null
     },
     "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2025-12-18-2882",
-    "kildeType": "lovdata",
-    "merknad": "FOR-2025-12-18-2882 | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026). Bare høringsutkast funnet (forslag: 12.08, 16.08), ikke vedtatt.",
+    "kildeType": "lovtekst",
+    "merknad": "FOR-2025-12-18-2882",
     "slug": "lund"
   },
   {
@@ -6562,7 +6466,6 @@
     "kommune": "Vanylven",
     "kommunenummer": "1511",
     "fylke": "Møre og Romsdal",
-    "folketall": 3020,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -6586,7 +6489,7 @@
     },
     "kildeUrl": "https://www.vanylven.kommune.no/_f/p38/ie936b7fc-f765-49aa-9ecf-3dfd22beba7f/skuleruta-2026-2027.docx",
     "kildeType": "kommune-pdf",
-    "merknad": "Manuelt kontrollert. Word-fil lenket fra https://www.vanylven.kommune.no/tenester/oppvekst/grunnskular/skulerute/ (kilde_type kommune-pdf brukt for dokumentfil). | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": "Manuelt kontrollert. Word-fil lenket fra https://www.vanylven.kommune.no/tenester/oppvekst/grunnskular/skulerute/ (kilde_type kommune-pdf brukt for dokumentfil).",
     "slug": "vanylven"
   },
   {
@@ -6595,7 +6498,6 @@
     "kommune": "Fjaler",
     "kommunenummer": "4646",
     "fylke": "Vestland",
-    "folketall": 2983,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -6615,7 +6517,7 @@
     },
     "kildeUrl": "https://www.fjaler.kommune.no/tenester/barnehage-og-skule/skule/skuleruta-ferie-og-fridagar/",
     "kildeType": "kommune-side",
-    "merknad": "Automatisk kontroll: påske: bare dag etter påske funnet | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": "Automatisk kontroll: påske: bare dag etter påske funnet",
     "slug": "fjaler"
   },
   {
@@ -6624,7 +6526,6 @@
     "kommune": "Austrheim",
     "kommunenummer": "4632",
     "fylke": "Vestland",
-    "folketall": 2958,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -6647,8 +6548,8 @@
       "forsteKildeUrl": null
     },
     "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2025-10-30-3100",
-    "kildeType": "lovdata",
-    "merknad": "FOR-2025-10-30-3100 kommunens side viser ikke 2026/27: https://www.austrheim.kommune.no/artikkel/her-finn-du-skuleruta-for-kommande-aar | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "kildeType": "lovtekst",
+    "merknad": "FOR-2025-10-30-3100 kommunens side viser ikke 2026/27: https://www.austrheim.kommune.no/artikkel/her-finn-du-skuleruta-for-kommande-aar",
     "slug": "austrheim"
   },
   {
@@ -6657,7 +6558,6 @@
     "kommune": "Nordkapp",
     "kommunenummer": "5620",
     "fylke": "Finnmark",
-    "folketall": 2924,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -6680,7 +6580,7 @@
       "forsteKildeUrl": "https://lovdata.no/dokument/LF/forskrift/2026-11-05-2396"
     },
     "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2026-02-10-287",
-    "kildeType": "lovdata",
+    "kildeType": "lovtekst",
     "merknad": "Avvik avklart 26.11.2026. Brukt: FOR-2026-02-10-287 (kommunestyret 10.02.2026): vinterferie bare torsdag 25.–fredag 26.02. Kommunens side sier det samme. Tidligere merknad sammenlignet feilaktig med FOR-2026-11-05-2396, som gjelder 2027–2028.",
     "slug": "nordkapp"
   },
@@ -6690,7 +6590,6 @@
     "kommune": "Askvoll",
     "kommunenummer": "4645",
     "fylke": "Vestland",
-    "folketall": 2910,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -6710,7 +6609,7 @@
     },
     "kildeUrl": "https://www.askvoll.kommune.no/atloy-skule/informasjon/skulerute-og-arshjul/",
     "kildeType": "kommune-side",
-    "merknad": "Automatisk kontroll: påske: ikke funnet | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026). | sommer: Siste skuledag varierer mellom skulane (Askvoll skule 17.06, Bulandet skule 18.06); Askvoll skule si side er brukt.",
+    "merknad": "Automatisk kontroll: påske: ikke funnet | sommer: Siste skuledag varierer mellom skulane (Askvoll skule 17.06, Bulandet skule 18.06); Askvoll skule si side er brukt.",
     "slug": "askvoll"
   },
   {
@@ -6719,7 +6618,6 @@
     "kommune": "Bjerkreim",
     "kommunenummer": "1114",
     "fylke": "Rogaland",
-    "folketall": 2895,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -6742,8 +6640,8 @@
       "forsteKildeUrl": null
     },
     "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2026-01-13-52",
-    "kildeType": "lovdata",
-    "merknad": "FOR-2026-01-13-52 | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "kildeType": "lovtekst",
+    "merknad": "FOR-2026-01-13-52",
     "slug": "bjerkreim"
   },
   {
@@ -6752,7 +6650,6 @@
     "kommune": "Kvæfjord",
     "kommunenummer": "5510",
     "fylke": "Troms",
-    "folketall": 2858,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-30",
@@ -6775,8 +6672,8 @@
       "forsteKildeUrl": null
     },
     "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2026-02-05-187",
-    "kildeType": "lovdata",
-    "merknad": "FOR-2026-02-05-187 Høstferien er bare 3 dager (onsdag–fredag). | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "kildeType": "lovtekst",
+    "merknad": "FOR-2026-02-05-187 Høstferien er bare 3 dager (onsdag–fredag).",
     "slug": "kvaefjord"
   },
   {
@@ -6785,7 +6682,6 @@
     "kommune": "Sør-Aurdal",
     "kommunenummer": "3449",
     "fylke": "Innlandet",
-    "folketall": 2843,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -6808,7 +6704,7 @@
       "forsteKildeUrl": "https://lovdata.no/dokument/LF/forskrift/2026-11-12-2419"
     },
     "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2026-04-16-840",
-    "kildeType": "lovdata",
+    "kildeType": "lovtekst",
     "merknad": "FOR-2026-04-16-840",
     "slug": "sor-aurdal"
   },
@@ -6818,7 +6714,6 @@
     "kommune": "Tana",
     "kommunenummer": "5628",
     "fylke": "Finnmark",
-    "folketall": 2814,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -6851,7 +6746,6 @@
     "kommune": "Hamarøy",
     "kommunenummer": "1875",
     "fylke": "Nordland",
-    "folketall": 2792,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -6875,7 +6769,7 @@
     },
     "kildeUrl": "https://www.hamaroy.kommune.no/download/18.e6106cc19936f872c41f309/1757594128405/SKOLERUTE%20%202026-2027%20.pdf",
     "kildeType": "kommune-pdf",
-    "merknad": "Manuelt kontrollert. Kilden skriver høstferie «28. sept–3. okt» (3. okt er lørdag). | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": "Manuelt kontrollert. Kilden skriver høstferie «28. sept–3. okt» (3. okt er lørdag).",
     "slug": "hamaroy"
   },
   {
@@ -6884,7 +6778,6 @@
     "kommune": "Skjervøy",
     "kommunenummer": "5542",
     "fylke": "Troms",
-    "folketall": 2777,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-30",
@@ -6908,7 +6801,7 @@
     },
     "kildeUrl": "https://www.skjervoy.kommune.no/download/18.6aff5b0819c986ca6c5b7/1772105864178/Skolerute%202026-2027%20(003).pdf",
     "kildeType": "kommune-pdf",
-    "merknad": "Manuelt kontrollert. Høstferien er bare 3 dager (onsdag–fredag). Oppstart etter påske 30.03. | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": "Manuelt kontrollert. Høstferien er bare 3 dager (onsdag–fredag). Oppstart etter påske 30.03.",
     "slug": "skjervoy"
   },
   {
@@ -6917,7 +6810,6 @@
     "kommune": "Flesberg",
     "kommunenummer": "3334",
     "fylke": "Buskerud",
-    "folketall": 2765,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -6940,8 +6832,8 @@
       "forsteKildeUrl": null
     },
     "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2025-02-20-346",
-    "kildeType": "lovdata",
-    "merknad": "FOR-2025-02-20-346 | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "kildeType": "lovtekst",
+    "merknad": "FOR-2025-02-20-346",
     "slug": "flesberg"
   },
   {
@@ -6950,7 +6842,6 @@
     "kommune": "Hemsedal",
     "kommunenummer": "3326",
     "fylke": "Buskerud",
-    "folketall": 2753,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -6974,7 +6865,7 @@
     },
     "kildeUrl": "https://www.hemsedal.kommune.no/siteassets/barnehage-og-skule/skule/forskrift-og-planer/forskrift-til-skolerute-2026-2027.pdf",
     "kildeType": "kommune-pdf",
-    "merknad": "Uavklart avvik (26.11.2026): Kommunens PDF av forskrifta (opprettet 13.04.2026, uten nytt vedtak) sier påskeferie 22.03 t.o.m. mandag 29.03. Lovdata-versjonen av samme forskrift FOR-2025-11-12-2293 (kommunestyret 12.11.2025) sier «t.o.m. mandag 5. april». Ingen endringsforskrift funnet. Dagens verdi (29.03) er beholdt. Vinterferie uke 9 (1.–5.03) i begge. | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": "Uavklart avvik (26.11.2026): Kommunens PDF av forskrifta (opprettet 13.04.2026, uten nytt vedtak) sier påskeferie 22.03 t.o.m. mandag 29.03. Lovdata-versjonen av samme forskrift FOR-2025-11-12-2293 (kommunestyret 12.11.2025) sier «t.o.m. mandag 5. april». Ingen endringsforskrift funnet. Dagens verdi (29.03) er beholdt. Vinterferie uke 9 (1.–5.03) i begge.",
     "slug": "hemsedal"
   },
   {
@@ -6983,7 +6874,6 @@
     "kommune": "Lyngen",
     "kommunenummer": "5536",
     "fylke": "Troms",
-    "folketall": 2705,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-30",
@@ -7001,13 +6891,13 @@
     },
     "sommer": {
       "sisteSkole": "2027-06-18",
-      "forsteSkole": null,
+      "forsteSkole": "2027-08-18",
       "kildeUrl": "https://www.lyngen.kommune.no/tjenester/skole/skoleruter",
-      "forsteKildeUrl": null
+      "forsteKildeUrl": "https://www.lyngen.kommune.no/tjenester/skole/skoleruter"
     },
     "kildeUrl": "https://www.lyngen.kommune.no/tjenester/skole/skoleruter",
     "kildeType": "kommune-side",
-    "merknad": "Høstferien er bare 3 dager (onsdag–fredag). | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": "Høstferien er bare 3 dager (onsdag–fredag). | sommer: Kommunens skolerute-side (2027/2028, sist oppdatert 4. desember 2026), hentet 14.12.2026. Høstferien er bare 3 dager (onsdag–fredag).",
     "slug": "lyngen"
   },
   {
@@ -7016,7 +6906,6 @@
     "kommune": "Steigen",
     "kommunenummer": "1848",
     "fylke": "Nordland",
-    "folketall": 2690,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -7040,7 +6929,7 @@
     },
     "kildeUrl": "https://www.steigen.kommune.no/tjenester/barnehage-og-skole/skole/skoleruta/",
     "kildeType": "kommune-side",
-    "merknad": "sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": null,
     "slug": "steigen"
   },
   {
@@ -7049,7 +6938,6 @@
     "kommune": "Frosta",
     "kommunenummer": "5036",
     "fylke": "Trøndelag",
-    "folketall": 2661,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -7082,7 +6970,6 @@
     "kommune": "Hjelmeland",
     "kommunenummer": "1133",
     "fylke": "Rogaland",
-    "folketall": 2585,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -7106,7 +6993,7 @@
     },
     "kildeUrl": "https://www.hjelmeland.kommune.no/tenester/barnehage-og-skule/skule/ferie-og-plandagar/barnehage-og-skulerute-2026-2027/",
     "kildeType": "kommune-side",
-    "merknad": "Samsvarer med forskrift https://lovdata.no/dokument/LF/forskrift/2025-12-11-2939 | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026). | sommer: Siste skuledag måndag 21.06.2027 (kommunens side: «21. juni | Siste skuledag før sommaren», «22. juni | Plandag skule»). Lovdata FOR-2025-12-11-2939 har same tabell, men datoane står samanslått («21. juni22. juni | Siste skuledagPlandag»).",
+    "merknad": "Samsvarer med forskrift https://lovdata.no/dokument/LF/forskrift/2025-12-11-2939 | sommer: Siste skuledag måndag 21.06.2027 (kommunens side: «21. juni | Siste skuledag før sommaren», «22. juni | Plandag skule»). Lovdata FOR-2025-12-11-2939 har same tabell, men datoane står samanslått («21. juni22. juni | Siste skuledagPlandag»).",
     "slug": "hjelmeland"
   },
   {
@@ -7115,7 +7002,6 @@
     "kommune": "Bø",
     "kommunenummer": "1867",
     "fylke": "Nordland",
-    "folketall": 2568,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -7138,8 +7024,8 @@
       "forsteKildeUrl": null
     },
     "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2024-06-20-1738",
-    "kildeType": "lovdata",
-    "merknad": "Manuelt kontrollert. Forskrift FOR-2024-06-20-1738 (2024–2027): «Høstferie 28.–2. oktober». | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026). Bare høringsutkast funnet (forslag: 19.08), ikke vedtatt.",
+    "kildeType": "lovtekst",
+    "merknad": "Manuelt kontrollert. Forskrift FOR-2024-06-20-1738 (2024–2027): «Høstferie 28.–2. oktober».",
     "slug": "bo"
   },
   {
@@ -7148,7 +7034,6 @@
     "kommune": "Vik",
     "kommunenummer": "4639",
     "fylke": "Vestland",
-    "folketall": 2532,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -7171,7 +7056,7 @@
       "forsteKildeUrl": "https://lovdata.no/dokument/LF/forskrift/2026-11-01-2412"
     },
     "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2025-06-01-1685",
-    "kildeType": "lovdata",
+    "kildeType": "lovtekst",
     "merknad": "Avvik avklart 26.11.2026. Brukt: FOR-2025-06-01-1685 (kommunalsjef oppvekst 01.06.2025). Endringsforskrift FOR-2026-01-22-66 (22.01.2026) endrer bare elevfri dag i november.",
     "slug": "vik"
   },
@@ -7181,7 +7066,6 @@
     "kommune": "Fjord",
     "kommunenummer": "1578",
     "fylke": "Møre og Romsdal",
-    "folketall": 2521,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -7200,7 +7084,7 @@
     "sommer": null,
     "kildeUrl": "https://www.fjord.kommune.no/tenester/barnehage-og-skule/skule/skuleruta-ferie-og-fridagar/",
     "kildeType": "kommune-side",
-    "merknad": "Manuelt kontrollert. Første skuledag etter påske 30.03. | sommer: ikke funnet (siste skoledag 2027 står ikke i kildene for 2026/27) | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": "Manuelt kontrollert. Første skuledag etter påske 30.03.",
     "slug": "fjord"
   },
   {
@@ -7209,7 +7093,6 @@
     "kommune": "Kviteseid",
     "kommunenummer": "4028",
     "fylke": "Telemark",
-    "folketall": 2510,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -7229,7 +7112,7 @@
     },
     "kildeUrl": "https://www.kviteseid.kommune.no/download/18.3a35b0e819ddc9c3be42a77/1785932053784/Skulerute%202026-2027.pdf",
     "kildeType": "kommune-pdf",
-    "merknad": "hostferie: bare uketall i kilden, datoer = man–fre i uka vinterferie: bare uketall i kilden, datoer = man–fre i uka Automatisk kontroll: host: bare uketall; vinter: bare uketall; påske: ikke funnet | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": "hostferie: bare uketall i kilden, datoer = man–fre i uka vinterferie: bare uketall i kilden, datoer = man–fre i uka Automatisk kontroll: host: bare uketall; vinter: bare uketall; påske: ikke funnet",
     "slug": "kviteseid"
   },
   {
@@ -7238,7 +7121,6 @@
     "kommune": "Meråker",
     "kommunenummer": "5034",
     "fylke": "Trøndelag",
-    "folketall": 2506,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -7271,7 +7153,6 @@
     "kommune": "Rennebu",
     "kommunenummer": "5022",
     "fylke": "Trøndelag",
-    "folketall": 2501,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -7294,8 +7175,8 @@
       "forsteKildeUrl": null
     },
     "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2026-01-29-122",
-    "kildeType": "lovdata",
-    "merknad": "FOR-2026-01-29-122 | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026). Bare høringsutkast funnet, ikke vedtatt.",
+    "kildeType": "lovtekst",
+    "merknad": "FOR-2026-01-29-122",
     "slug": "rennebu"
   },
   {
@@ -7304,7 +7185,6 @@
     "kommune": "Samnanger",
     "kommunenummer": "4623",
     "fylke": "Vestland",
-    "folketall": 2489,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -7327,8 +7207,8 @@
       "forsteKildeUrl": null
     },
     "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2026-03-05-384",
-    "kildeType": "lovdata",
-    "merknad": "FOR-2026-03-05-384 kommunens side viser ikke 2026/27: https://www.samnanger.kommune.no/artikkel/hoeyring---sei-di-meining-om-framlegg-til-forskrift-om-skulerute-for-2027---2028-i-samnanger-kommune-med-oversikt-over-barnehage--og-sfo-rute | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026). Bare høringsutkast funnet, ikke vedtatt. | sommer: 2027/28 er bare lagt ut som høyringsframlegg.",
+    "kildeType": "lovtekst",
+    "merknad": "FOR-2026-03-05-384 kommunens side viser ikke 2026/27: https://www.samnanger.kommune.no/artikkel/hoeyring---sei-di-meining-om-framlegg-til-forskrift-om-skulerute-for-2027---2028-i-samnanger-kommune-med-oversikt-over-barnehage--og-sfo-rute",
     "slug": "samnanger"
   },
   {
@@ -7337,7 +7217,6 @@
     "kommune": "Nore og Uvdal",
     "kommunenummer": "3338",
     "fylke": "Buskerud",
-    "folketall": 2458,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -7360,7 +7239,7 @@
       "forsteKildeUrl": "https://lovdata.no/dokument/LF/forskrift/2026-11-23-2471"
     },
     "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2025-02-03-124",
-    "kildeType": "lovdata",
+    "kildeType": "lovtekst",
     "merknad": "FOR-2025-02-03-124",
     "slug": "nore-og-uvdal"
   },
@@ -7370,7 +7249,6 @@
     "kommune": "Siljan",
     "kommunenummer": "4010",
     "fylke": "Telemark",
-    "folketall": 2391,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -7393,8 +7271,8 @@
       "forsteKildeUrl": null
     },
     "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2024-06-18-1278",
-    "kildeType": "lovdata",
-    "merknad": "FOR-2024-06-18-1278 kommunens side viser ikke 2026/27: https://www.siljan.kommune.no/innhold/skole-og-barnehage/skole/skoleruta/ | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "kildeType": "lovtekst",
+    "merknad": "FOR-2024-06-18-1278 kommunens side viser ikke 2026/27: https://www.siljan.kommune.no/innhold/skole-og-barnehage/skole/skoleruta/",
     "slug": "siljan"
   },
   {
@@ -7403,7 +7281,6 @@
     "kommune": "Leirfjord",
     "kommunenummer": "1822",
     "fylke": "Nordland",
-    "folketall": 2355,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -7426,8 +7303,8 @@
       "forsteKildeUrl": null
     },
     "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2026-01-14-89",
-    "kildeType": "lovdata",
-    "merknad": "FOR-2026-01-14-89 | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026). | sommer: Kommunens side sier bare at skoleruta 2027/2028 «tar utgangspunkt i» Nordland fylkeskommunes rute; ingen vedtatt kommunal rute funnet.",
+    "kildeType": "lovtekst",
+    "merknad": "FOR-2026-01-14-89 | sommer: Kommunens side sier bare at skoleruta 2027/2028 «tar utgangspunkt i» Nordland fylkeskommunes rute; ingen vedtatt kommunal rute funnet.",
     "slug": "leirfjord"
   },
   {
@@ -7436,7 +7313,6 @@
     "kommune": "Gulen",
     "kommunenummer": "4635",
     "fylke": "Vestland",
-    "folketall": 2303,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -7459,7 +7335,7 @@
       "forsteKildeUrl": "https://lovdata.no/dokument/LF/forskrift/2026-10-13-2057"
     },
     "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2025-10-14-2040",
-    "kildeType": "lovdata",
+    "kildeType": "lovtekst",
     "merknad": "FOR-2025-10-14-2040",
     "slug": "gulen"
   },
@@ -7469,7 +7345,6 @@
     "kommune": "Grong",
     "kommunenummer": "5045",
     "fylke": "Trøndelag",
-    "folketall": 2287,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -7493,7 +7368,7 @@
     },
     "kildeUrl": "https://www.grong.kommune.no/tjenester/barnehage-og-skole/skole/skolerute/",
     "kildeType": "kommune-side",
-    "merknad": "Samsvarer med forskrift https://lovdata.no/dokument/LF/forskrift/2026-03-26-531 | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": "Samsvarer med forskrift https://lovdata.no/dokument/LF/forskrift/2026-03-26-531",
     "slug": "grong"
   },
   {
@@ -7502,7 +7377,6 @@
     "kommune": "Krødsherad",
     "kommunenummer": "3318",
     "fylke": "Buskerud",
-    "folketall": 2264,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -7526,7 +7400,7 @@
     },
     "kildeUrl": "https://www.krodsherad.kommune.no/tjenester/barnehage-og-skole/skole-og-sfo/skoleruta-elevpermisjon-og-fravar-i-skolen/skoleruta-2026-2027.34367.aspx",
     "kildeType": "kommune-side",
-    "merknad": "hostferie: bare uketall i kilden, datoer = man–fre i uka vinterferie: bare uketall i kilden, datoer = man–fre i uka Automatisk kontroll: host: bare uketall; vinter: bare uketall | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": "hostferie: bare uketall i kilden, datoer = man–fre i uka vinterferie: bare uketall i kilden, datoer = man–fre i uka Automatisk kontroll: host: bare uketall; vinter: bare uketall",
     "slug": "krodsherad"
   },
   {
@@ -7535,7 +7409,6 @@
     "kommune": "Lom",
     "kommunenummer": "3434",
     "fylke": "Innlandet",
-    "folketall": 2249,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -7559,7 +7432,7 @@
     },
     "kildeUrl": "https://www.lom.kommune.no/barnehage-og-skule/skuleruta/",
     "kildeType": "kommune-side",
-    "merknad": "sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": null,
     "slug": "lom"
   },
   {
@@ -7568,7 +7441,6 @@
     "kommune": "Stor-Elvdal",
     "kommunenummer": "3423",
     "fylke": "Innlandet",
-    "folketall": 2241,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -7592,7 +7464,7 @@
     },
     "kildeUrl": "https://www.stor-elvdal.kommune.no/tjenester/oppvekst-og-utdanning/skole/ferie-fri-og-planleggingsdager-skoleruta/",
     "kildeType": "kommune-side",
-    "merknad": "sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026). | sommer: Kommunens side: «Skoleruta for skoleåret 2027/2028 legges ut så fort den er klar».",
+    "merknad": "sommer: Kommunens side: «Skoleruta for skoleåret 2027/2028 legges ut så fort den er klar».",
     "slug": "stor-elvdal"
   },
   {
@@ -7601,7 +7473,6 @@
     "kommune": "Lærdal",
     "kommunenummer": "4642",
     "fylke": "Vestland",
-    "folketall": 2235,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -7625,7 +7496,7 @@
     },
     "kildeUrl": "https://laerdal.kommune.no/tenester/oppvekst-og-utdanning/skule/ferie-og-fridagar-i-skulen/",
     "kildeType": "kommune-side",
-    "merknad": "hostferie: bare uketall i kilden, datoer = man–fre i uka Automatisk kontroll: host: bare uketall | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": "hostferie: bare uketall i kilden, datoer = man–fre i uka Automatisk kontroll: host: bare uketall",
     "slug": "laerdal"
   },
   {
@@ -7634,7 +7505,6 @@
     "kommune": "Karlsøy",
     "kommunenummer": "5534",
     "fylke": "Troms",
-    "folketall": 2234,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-30",
@@ -7658,7 +7528,7 @@
     },
     "kildeUrl": "https://www.karlsoy.kommune.no/download/18.4b470a9a19c47a800454af3/1771317246678/Skole%20og%20SFO%20rute%2026-27.pdf",
     "kildeType": "kommune-pdf",
-    "merknad": "Manuelt kontrollert. Skole- og SFO-rute. Høstferien er bare 3 dager (onsdag–fredag). | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": "Manuelt kontrollert. Skole- og SFO-rute. Høstferien er bare 3 dager (onsdag–fredag).",
     "slug": "karlsoy"
   },
   {
@@ -7667,7 +7537,6 @@
     "kommune": "Vegårshei",
     "kommunenummer": "4212",
     "fylke": "Agder",
-    "folketall": 2219,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -7678,7 +7547,11 @@
       "datoFra": "2027-02-22",
       "datoTil": "2027-02-26"
     },
-    "paske": null,
+    "paske": {
+      "uke": null,
+      "datoFra": "2027-03-22",
+      "datoTil": "2027-03-30"
+    },
     "sommer": {
       "sisteSkole": "2027-06-18",
       "forsteSkole": "2027-08-19",
@@ -7687,7 +7560,7 @@
     },
     "kildeUrl": "https://www.vegarshei.kommune.no/tjenester/barnehage-og-skole/skole/skolerute-ferier-og-fridager/",
     "kildeType": "kommune-side",
-    "merknad": "Samsvarer med forskrift https://lovdata.no/dokument/LF/forskrift/2025-06-17-1635 Automatisk kontroll: påske: bare dag etter påske funnet",
+    "merknad": "Samsvarer med forskrift https://lovdata.no/dokument/LF/forskrift/2025-06-17-1635 Automatisk kontroll: påske: bare dag etter påske funnet | Kommunens skolerute-side (2026–2027, vedtatt av kommunestyret 17.06.2025), hentet 14.12.2026: «19. mars Siste skoledag før påskeferien / 31. mars (onsdag) Første skoledag etter påskeferien». Påskeferien er dermed 22.–30.03.2027. Tidligere ikke funnet.",
     "slug": "vegarshei"
   },
   {
@@ -7696,7 +7569,6 @@
     "kommune": "Vestre Slidre",
     "kommunenummer": "3452",
     "fylke": "Innlandet",
-    "folketall": 2187,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -7719,8 +7591,8 @@
       "forsteKildeUrl": null
     },
     "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2026-06-25-1537",
-    "kildeType": "lovdata",
-    "merknad": "FOR-2026-06-25-1537 | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "kildeType": "lovtekst",
+    "merknad": "FOR-2026-06-25-1537",
     "slug": "vestre-slidre"
   },
   {
@@ -7729,7 +7601,6 @@
     "kommune": "Snåsa",
     "kommunenummer": "5041",
     "fylke": "Trøndelag",
-    "folketall": 2097,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -7753,7 +7624,7 @@
     },
     "kildeUrl": "https://www.snasa.kommune.no/tjenester/barnehage-og-skole/skole/ferie-og-fridager-i-skolen/",
     "kildeType": "kommune-side",
-    "merknad": "sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": null,
     "slug": "snasa"
   },
   {
@@ -7762,7 +7633,6 @@
     "kommune": "Båtsfjord",
     "kommunenummer": "5632",
     "fylke": "Finnmark",
-    "folketall": 2083,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-30",
@@ -7786,7 +7656,7 @@
     },
     "kildeUrl": "https://www.batsfjord.kommune.no/download/18.734a6c1219ed45b64b9902/1781781213063/Skoleruta+2026-2027.pdf",
     "kildeType": "kommune-pdf",
-    "merknad": "Høstferien er bare 3 dager (onsdag–fredag). | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": "Høstferien er bare 3 dager (onsdag–fredag).",
     "slug": "batsfjord"
   },
   {
@@ -7795,7 +7665,6 @@
     "kommune": "Holtålen",
     "kommunenummer": "5026",
     "fylke": "Trøndelag",
-    "folketall": 2042,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -7818,8 +7687,8 @@
       "forsteKildeUrl": null
     },
     "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2025-10-22-2104",
-    "kildeType": "lovdata",
-    "merknad": "FOR-2025-10-22-2104 | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "kildeType": "lovtekst",
+    "merknad": "FOR-2025-10-22-2104",
     "slug": "holtalen"
   },
   {
@@ -7828,7 +7697,6 @@
     "kommune": "Lødingen",
     "kommunenummer": "1851",
     "fylke": "Nordland",
-    "folketall": 2013,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -7851,8 +7719,8 @@
       "forsteKildeUrl": null
     },
     "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2025-03-27-607",
-    "kildeType": "lovdata",
-    "merknad": "FOR-2025-03-27-607 kommunens side viser ikke 2026/27: https://www.lodingen.kommune.no/tjenester/oppvekst-og-utdanning/skole-og-utdanning/voksenopplaring/skolerute/ | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "kildeType": "lovtekst",
+    "merknad": "FOR-2025-03-27-607 kommunens side viser ikke 2026/27: https://www.lodingen.kommune.no/tjenester/oppvekst-og-utdanning/skole-og-utdanning/voksenopplaring/skolerute/",
     "slug": "lodingen"
   },
   {
@@ -7861,7 +7729,6 @@
     "kommune": "Gildeskål",
     "kommunenummer": "1838",
     "fylke": "Nordland",
-    "folketall": 2006,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -7885,7 +7752,7 @@
     },
     "kildeUrl": "https://www.gildeskal.kommune.no/tjenester/familie-og-oppvekst/grunnskole/skolerute",
     "kildeType": "kommune-side",
-    "merknad": "sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": null,
     "slug": "gildeskal"
   },
   {
@@ -7894,7 +7761,6 @@
     "kommune": "Sømna",
     "kommunenummer": "1812",
     "fylke": "Nordland",
-    "folketall": 2000,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -7917,8 +7783,8 @@
       "forsteKildeUrl": null
     },
     "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2026-02-12-249",
-    "kildeType": "lovdata",
-    "merknad": "FOR-2026-02-12-249 | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "kildeType": "lovtekst",
+    "merknad": "FOR-2026-02-12-249",
     "slug": "somna"
   },
   {
@@ -7927,7 +7793,6 @@
     "kommune": "Lurøy",
     "kommunenummer": "1834",
     "fylke": "Nordland",
-    "folketall": 1952,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -7950,7 +7815,7 @@
       "forsteKildeUrl": "https://lovdata.no/dokument/LF/forskrift/2025-03-19-485"
     },
     "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2025-03-19-485",
-    "kildeType": "lovdata",
+    "kildeType": "lovtekst",
     "merknad": "FOR-2025-03-19-485",
     "slug": "luroy"
   },
@@ -7960,7 +7825,6 @@
     "kommune": "Lesja",
     "kommunenummer": "3432",
     "fylke": "Innlandet",
-    "folketall": 1939,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -7984,7 +7848,7 @@
     },
     "kildeUrl": "https://www.lesja.kommune.no/tjenester/barnehage-og-skole/skole/skoleruta/",
     "kildeType": "kommune-side",
-    "merknad": "sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": null,
     "slug": "lesja"
   },
   {
@@ -7993,7 +7857,6 @@
     "kommune": "Rindal",
     "kommunenummer": "5061",
     "fylke": "Trøndelag",
-    "folketall": 1938,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -8016,8 +7879,8 @@
       "forsteKildeUrl": null
     },
     "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2026-03-25-624",
-    "kildeType": "lovdata",
-    "merknad": "FOR-2026-03-25-624 kommunens side viser ikke 2026/27: https://www.rindal.kommune.no/tjenester/skole-og-utdanning/ | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "kildeType": "lovtekst",
+    "merknad": "FOR-2026-03-25-624 kommunens side viser ikke 2026/27: https://www.rindal.kommune.no/tjenester/skole-og-utdanning/",
     "slug": "rindal"
   },
   {
@@ -8026,8 +7889,11 @@
     "kommune": "Vardø",
     "kommunenummer": "5634",
     "fylke": "Finnmark",
-    "folketall": 1938,
-    "hostferie": null,
+    "hostferie": {
+      "uke": 40,
+      "datoFra": "2026-09-28",
+      "datoTil": "2026-10-02"
+    },
     "vinterferie": {
       "uke": 8,
       "datoFra": "2027-02-24",
@@ -8046,7 +7912,7 @@
     },
     "kildeUrl": "https://www.vardo.kommune.no/tjenester/grunnskole-og-barnehage/skoleruta",
     "kildeType": "kommune-side",
-    "merknad": "Manuelt kontrollert. Høstferie «fri fra mandag 28. september» – sluttdato står ikke i kilden (heller ikke i Lovdata FOR-2026-02-25-1571). Vinterferien er bare 3 dager (onsdag–fredag). | sommer: Første skoledag 18.08 fra Lovdata FOR-2026-02-25-1571; kommunens skoleruta-side sier 19.08 («Planleggingsdager 16., 17. og 18. august. Første skoledag 19.august») (uavklart).",
+    "merknad": "Uavklart avvik (første skoledag): Første skoledag 18.08 fra Lovdata FOR-2026-02-25-1571; kommunens skoleruta-side sier 19.08 («Planleggingsdager 16., 17. og 18. august. Første skoledag 19.august») (uavklart). | Uavklart avvik (sommerferie): Utledet: fra = dagen etter siste skoledag, til = dagen før første skoledag. | Første skoledag 18.08 fra Lovdata FOR-2026-02-25-1571; kommunens skoleruta-side sier 19.08 («Planleggingsdager 16., 17. og 18. august. Første skoledag 19.august») (uavklart). | Manuelt kontrollert 07.12.2026 mot kommunens skolerute-side (sist oppdatert 5. mars 2026). Høstferie «fri fra mandag 28.september» i september-raden og «til fredag 02.oktober» i oktober-raden, lest som én periode 28.09–02.10.2026. Tidligere merknad om manglende sluttdato var en feillesing av tabellen som er splittet over to måneder. Vinterferien er bare 3 dager (onsdag–fredag). | Manuelt kontrollert. Høstferie «fri fra mandag 28. september» – sluttdato står ikke i kilden (heller ikke i Lovdata FOR-2026-02-25-1571). Vinterferien er bare 3 dager (onsdag–fredag).",
     "slug": "vardo"
   },
   {
@@ -8055,7 +7921,6 @@
     "kommune": "Kåfjord",
     "kommunenummer": "5540",
     "fylke": "Troms",
-    "folketall": 1921,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-30",
@@ -8078,8 +7943,8 @@
       "forsteKildeUrl": null
     },
     "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2025-04-09-1541",
-    "kildeType": "lovdata",
-    "merknad": "FOR-2025-04-09-1541 Høstferien er bare 3 dager (onsdag–fredag). | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "kildeType": "lovtekst",
+    "merknad": "FOR-2025-04-09-1541 Høstferien er bare 3 dager (onsdag–fredag).",
     "slug": "kafjord"
   },
   {
@@ -8088,7 +7953,6 @@
     "kommune": "Sirdal",
     "kommunenummer": "4228",
     "fylke": "Agder",
-    "folketall": 1911,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -8111,8 +7975,8 @@
       "forsteKildeUrl": null
     },
     "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2024-03-13-2483",
-    "kildeType": "lovdata",
-    "merknad": "Avvik avklart 26.11.2026. Brukt: FOR-2024-03-13-2483 (utval for oppvekst og levekår 13.03.2024) med endring FOR-2026-02-05-162 (kommunedirektøren 05.02.2026). Endringen gjeld berre Sinnes skule, som følgjer Rogaland-ruta: haustferie 5.–9.10 og vinterferie 15.–19.02. Øvrige skular: tabellen over. | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026). Bare høringsutkast funnet, ikke vedtatt. | sommer: Sinnes skule: siste skuledag 17.06 (følgjer Rogaland-ruta). 2027/28 vart lagt ut på høyring 26.11.2026.",
+    "kildeType": "lovtekst",
+    "merknad": "Avvik avklart 26.11.2026. Brukt: FOR-2024-03-13-2483 (utval for oppvekst og levekår 13.03.2024) med endring FOR-2026-02-05-162 (kommunedirektøren 05.02.2026). Endringen gjeld berre Sinnes skule, som følgjer Rogaland-ruta: haustferie 5.–9.10 og vinterferie 15.–19.02. Øvrige skular: tabellen over. | sommer: Sinnes skule: siste skuledag 17.06 (følgjer Rogaland-ruta). 2027/28 vart lagt ut på høyring 26.11.2026.",
     "slug": "sirdal"
   },
   {
@@ -8121,7 +7985,6 @@
     "kommune": "Aurland",
     "kommunenummer": "4641",
     "fylke": "Vestland",
-    "folketall": 1895,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -8140,8 +8003,8 @@
       "forsteKildeUrl": null
     },
     "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2026-03-26-641",
-    "kildeType": "lovdata",
-    "merknad": "FOR-2026-03-26-641 kommunens side viser ikke 2026/27: https://www.aurland.kommune.no/artikkel/feriar-fridagar-og-utviklingsdagar Automatisk kontroll: påske: bare dag etter påske funnet | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "kildeType": "lovtekst",
+    "merknad": "FOR-2026-03-26-641 kommunens side viser ikke 2026/27: https://www.aurland.kommune.no/artikkel/feriar-fridagar-og-utviklingsdagar Automatisk kontroll: påske: bare dag etter påske funnet",
     "slug": "aurland"
   },
   {
@@ -8150,7 +8013,6 @@
     "kommune": "Herøy (Nordland)",
     "kommunenummer": "1818",
     "fylke": "Nordland",
-    "folketall": 1887,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -8166,10 +8028,15 @@
       "datoFra": "2027-03-22",
       "datoTil": "2027-03-30"
     },
-    "sommer": null,
+    "sommer": {
+      "sisteSkole": null,
+      "forsteSkole": "2027-08-19",
+      "kildeUrl": null,
+      "forsteKildeUrl": "https://www.heroy-no.kommune.no/download/18.273d38e01a23a5683251c29/1796888165479/Forskrift%20om%20skole-%20og%20feriedager%20(skoleruta)%202027-2028.pdf"
+    },
     "kildeUrl": "https://www.heroy-no.kommune.no/tjenester/barn-og-opplaering/heroy-skole/skolerute",
     "kildeType": "kommune-side",
-    "merknad": "Manuelt kontrollert. Skoleruta ligger som bilde (PNG) på siden; lest visuelt. | sommer: ikke funnet (siste skoledag 2027 står ikke i kildene for 2026/27) | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": "Manuelt kontrollert. Skoleruta ligger som bilde (PNG) på siden; lest visuelt. | sommer: Forskrift om skole- og feriedager (skoleruta) 2027-2028, fastsatt av kommunestyret 8. desember 2026, lenket fra kommunens side https://www.heroy-no.kommune.no/tjenester/barn-og-opplaering/heroy-skole/skolerute/skolerute-2027---2028; hentet 14.12.2026. Påskeferie 10.–18. april 2028 ifølge forskriften (t.o.m. tirsdag 18.04).",
     "slug": "heroy-nordland"
   },
   {
@@ -8178,7 +8045,6 @@
     "kommune": "Os",
     "kommunenummer": "3430",
     "fylke": "Innlandet",
-    "folketall": 1884,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -8202,7 +8068,7 @@
     },
     "kildeUrl": "https://www.os.kommune.no/tjenester/oppvekst/skole/ferie-og-fridager-i-skolen/",
     "kildeType": "kommune-side",
-    "merknad": "sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": null,
     "slug": "os"
   },
   {
@@ -8211,7 +8077,6 @@
     "kommune": "Sørfold",
     "kommunenummer": "1845",
     "fylke": "Nordland",
-    "folketall": 1823,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -8244,7 +8109,6 @@
     "kommune": "Storfjord",
     "kommunenummer": "5538",
     "fylke": "Troms",
-    "folketall": 1814,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-30",
@@ -8268,7 +8132,7 @@
     },
     "kildeUrl": "https://www.storfjord.kommune.no/download/18.6ca3585b19980e967c05d263/1756292060407/Skolerute%20Storfjord%20kommune%202026-2027.pdf",
     "kildeType": "kommune-pdf",
-    "merknad": "Avvik avklart 26.11.2026. Kommunens PDF samsvarer med FOR-2025-01-03-6 (kommunedirektøren 03.01.2025), del for 2026/27: høstferie onsdag 30.09–fredag 02.10 (bare 3 dager), vinterferie 22.–26.02, påske 22.–29.03. Tidligere «avvik» var tolking av 2025/26-delen. | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": "Avvik avklart 26.11.2026. Kommunens PDF samsvarer med FOR-2025-01-03-6 (kommunedirektøren 03.01.2025), del for 2026/27: høstferie onsdag 30.09–fredag 02.10 (bare 3 dager), vinterferie 22.–26.02, påske 22.–29.03. Tidligere «avvik» var tolking av 2025/26-delen.",
     "slug": "storfjord"
   },
   {
@@ -8277,7 +8141,6 @@
     "kommune": "Åmli",
     "kommunenummer": "4217",
     "fylke": "Agder",
-    "folketall": 1799,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -8301,7 +8164,7 @@
     },
     "kildeUrl": "https://www.amli.kommune.no/tenester/barnehage-og-skule/skule/skuleruta-ferie-og-fridagar/",
     "kildeType": "kommune-side",
-    "merknad": "Manuelt kontrollert. Kilden skriver vinterferie «22.–28.» (inkl. helg) og påskeferie «22.–30.». | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": "Manuelt kontrollert. Kilden skriver vinterferie «22.–28.» (inkl. helg) og påskeferie «22.–30.».",
     "slug": "amli"
   },
   {
@@ -8310,7 +8173,6 @@
     "kommune": "Hægebostad",
     "kommunenummer": "4226",
     "fylke": "Agder",
-    "folketall": 1793,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -8333,8 +8195,8 @@
       "forsteKildeUrl": null
     },
     "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2025-05-08-789",
-    "kildeType": "lovdata",
-    "merknad": "Avvik avklart 26.11.2026. Brukt: FOR-2025-05-08-789 (kommunestyret 08.05.2025), del for 2026/27: høstferie 28.09–02.10, vinterferie 22.–26.02, påske 22.–30.03. Kommunens skolerute oppgir de samme ukene. Tidligere «avvik» var tolking av 2024/25-delen. | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "kildeType": "lovtekst",
+    "merknad": "Avvik avklart 26.11.2026. Brukt: FOR-2025-05-08-789 (kommunestyret 08.05.2025), del for 2026/27: høstferie 28.09–02.10, vinterferie 22.–26.02, påske 22.–30.03. Kommunens skolerute oppgir de samme ukene. Tidligere «avvik» var tolking av 2024/25-delen.",
     "slug": "haegebostad"
   },
   {
@@ -8343,7 +8205,6 @@
     "kommune": "Nesna",
     "kommunenummer": "1828",
     "fylke": "Nordland",
-    "folketall": 1762,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -8367,7 +8228,7 @@
     },
     "kildeUrl": "https://www.nesna.kommune.no/tjenester/skole-barnehage-og-familie/skole/skolerute/",
     "kildeType": "kommune-side",
-    "merknad": "sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": null,
     "slug": "nesna"
   },
   {
@@ -8376,7 +8237,6 @@
     "kommune": "Masfjorden",
     "kommunenummer": "4634",
     "fylke": "Vestland",
-    "folketall": 1659,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -8399,8 +8259,8 @@
       "forsteKildeUrl": null
     },
     "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2025-12-11-3095",
-    "kildeType": "lovdata",
-    "merknad": "FOR-2025-12-11-3095 kommunens side viser ikke 2026/27: https://www.masfjorden.kommune.no/artikkel/skuleruta | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "kildeType": "lovtekst",
+    "merknad": "FOR-2025-12-11-3095 kommunens side viser ikke 2026/27: https://www.masfjorden.kommune.no/artikkel/skuleruta",
     "slug": "masfjorden"
   },
   {
@@ -8409,7 +8269,6 @@
     "kommune": "Vang",
     "kommunenummer": "3454",
     "fylke": "Innlandet",
-    "folketall": 1653,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -8433,7 +8292,7 @@
     },
     "kildeUrl": "https://www.vang.kommune.no/tenester/utdanning-og-kultur/utdanning/skulerute-2026-2027/",
     "kildeType": "kommune-pdf",
-    "merknad": "Samsvarer med forskrift https://lovdata.no/dokument/LF/forskrift/2026-04-01-565 | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": "Samsvarer med forskrift https://lovdata.no/dokument/LF/forskrift/2026-04-01-565 Kommunens side svarte HTTP 200 den 01.12.2026 (tidligere TLS-feil 28.11.2026).",
     "slug": "vang"
   },
   {
@@ -8442,7 +8301,6 @@
     "kommune": "Hjartdal",
     "kommunenummer": "4024",
     "fylke": "Telemark",
-    "folketall": 1626,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -8465,8 +8323,8 @@
       "forsteKildeUrl": null
     },
     "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2026-02-24-698",
-    "kildeType": "lovdata",
-    "merknad": "FOR-2026-02-24-698 | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "kildeType": "lovtekst",
+    "merknad": "FOR-2026-02-24-698",
     "slug": "hjartdal"
   },
   {
@@ -8475,7 +8333,6 @@
     "kommune": "Folldal",
     "kommunenummer": "3429",
     "fylke": "Innlandet",
-    "folketall": 1538,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -8508,7 +8365,6 @@
     "kommune": "Nissedal",
     "kommunenummer": "4030",
     "fylke": "Telemark",
-    "folketall": 1527,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -8532,7 +8388,7 @@
     },
     "kildeUrl": "https://www.nissedal.kommune.no/tenester/oppvekst-barn-og-utdanning/skule/skuleruta-2026-2027",
     "kildeType": "kommune-side",
-    "merknad": "sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": null,
     "slug": "nissedal"
   },
   {
@@ -8541,7 +8397,6 @@
     "kommune": "Dønna",
     "kommunenummer": "1827",
     "fylke": "Nordland",
-    "folketall": 1446,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -8564,7 +8419,7 @@
       "forsteKildeUrl": "https://lovdata.no/dokument/LF/forskrift/2026-06-23-1515"
     },
     "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2024-06-25-1442",
-    "kildeType": "lovdata",
+    "kildeType": "lovtekst",
     "merknad": "FOR-2024-06-25-1442",
     "slug": "donna"
   },
@@ -8574,7 +8429,6 @@
     "kommune": "Evenes",
     "kommunenummer": "1853",
     "fylke": "Nordland",
-    "folketall": 1412,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-30",
@@ -8597,8 +8451,8 @@
       "forsteKildeUrl": null
     },
     "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2026-06-16-1270",
-    "kildeType": "lovdata",
-    "merknad": "FOR-2026-06-16-1270 Høstferien er bare 3 dager (onsdag–fredag). | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "kildeType": "lovtekst",
+    "merknad": "FOR-2026-06-16-1270 Høstferien er bare 3 dager (onsdag–fredag).",
     "slug": "evenes"
   },
   {
@@ -8607,7 +8461,6 @@
     "kommune": "Grane",
     "kommunenummer": "1825",
     "fylke": "Nordland",
-    "folketall": 1397,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -8631,7 +8484,7 @@
     },
     "kildeUrl": "https://www.grane.kommune.no/tjenester/barnehage-skole-og-familie/skole/skolerute/skoleruten-ferie-og-fridager-2026-2027/",
     "kildeType": "kommune-side",
-    "merknad": "sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": null,
     "slug": "grane"
   },
   {
@@ -8640,7 +8493,6 @@
     "kommune": "Iveland",
     "kommunenummer": "4218",
     "fylke": "Agder",
-    "folketall": 1390,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -8673,7 +8525,6 @@
     "kommune": "Bindal",
     "kommunenummer": "1811",
     "fylke": "Nordland",
-    "folketall": 1365,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -8697,7 +8548,7 @@
     },
     "kildeUrl": "https://www.bindal.kommune.no/tjenester/barnehage-skole-og-integrering/skole-sfo/skolerute-2026-2027/",
     "kildeType": "kommune-side",
-    "merknad": "sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": null,
     "slug": "bindal"
   },
   {
@@ -8706,7 +8557,6 @@
     "kommune": "Etnedal",
     "kommunenummer": "3450",
     "fylke": "Innlandet",
-    "folketall": 1324,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -8729,7 +8579,7 @@
       "forsteKildeUrl": "https://lovdata.no/dokument/LF/forskrift/2026-09-25-1943"
     },
     "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2026-04-24-655",
-    "kildeType": "lovdata",
+    "kildeType": "lovtekst",
     "merknad": "FOR-2026-04-24-655 hostferie: bare uketall i kilden, datoer = man–fre i uka vinterferie: bare uketall i kilden, datoer = man–fre i uka Automatisk kontroll: host: bare uketall; vinter: bare uketall",
     "slug": "etnedal"
   },
@@ -8739,7 +8589,6 @@
     "kommune": "Lierne",
     "kommunenummer": "5042",
     "fylke": "Trøndelag",
-    "folketall": 1310,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -8762,8 +8611,8 @@
       "forsteKildeUrl": null
     },
     "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2026-01-29-146",
-    "kildeType": "lovdata",
-    "merknad": "FOR-2026-01-29-146 | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "kildeType": "lovtekst",
+    "merknad": "FOR-2026-01-29-146",
     "slug": "lierne"
   },
   {
@@ -8772,7 +8621,6 @@
     "kommune": "Ibestad",
     "kommunenummer": "5514",
     "fylke": "Troms",
-    "folketall": 1288,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-30",
@@ -8796,7 +8644,7 @@
     },
     "kildeUrl": "https://www.ibestad.kommune.no/download/18.5a2550ed19b5abd869a1e75d/1770194757935/Skoleruta%202026%202027.pdf",
     "kildeType": "kommune-pdf",
-    "merknad": "Manuelt kontrollert. Høstferien er bare 3 dager (onsdag–fredag). | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": "Manuelt kontrollert. Høstferien er bare 3 dager (onsdag–fredag).",
     "slug": "ibestad"
   },
   {
@@ -8805,7 +8653,6 @@
     "kommune": "Fyresdal",
     "kommunenummer": "4032",
     "fylke": "Telemark",
-    "folketall": 1281,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -8829,7 +8676,7 @@
     },
     "kildeUrl": "https://www.fyresdal.kommune.no/tenester/barnehage-og-skule/gimle-skule/skulerute-2026-2027",
     "kildeType": "kommune-side",
-    "merknad": "sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": null,
     "slug": "fyresdal"
   },
   {
@@ -8838,7 +8685,6 @@
     "kommune": "Hyllestad",
     "kommunenummer": "4637",
     "fylke": "Vestland",
-    "folketall": 1277,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -8858,7 +8704,7 @@
     },
     "kildeUrl": "https://www.hyllestad.kommune.no/tenester/barnehage-og-skule/skule/skuleruta-ferie-og-fridagar/",
     "kildeType": "kommune-side",
-    "merknad": "Automatisk kontroll: påske: bare dag etter påske funnet | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": "Automatisk kontroll: påske: bare dag etter påske funnet",
     "slug": "hyllestad"
   },
   {
@@ -8867,7 +8713,6 @@
     "kommune": "Engerdal",
     "kommunenummer": "3425",
     "fylke": "Innlandet",
-    "folketall": 1267,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -8900,7 +8745,6 @@
     "kommune": "Valle",
     "kommunenummer": "4221",
     "fylke": "Agder",
-    "folketall": 1241,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -8924,7 +8768,7 @@
     },
     "kildeUrl": "https://www.valle.kommune.no/tenester/barn-skule-og-familie/valle-skule/ferie-og-fridagar-i-skulen/",
     "kildeType": "kommune-side",
-    "merknad": "Avvik avklart 26.11.2026. Kommunens side (Valle skule): haustferie 28.–30.09 og 1.–2.10 (heile veke 40). Samsvarer med FOR-2025-11-06-2225 (fastsett administrativt 06.11.2025, «veke 40»). Tidlegare rad hadde feil 30.09 frå automatisk tolking. | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": "Avvik avklart 26.11.2026. Kommunens side (Valle skule): haustferie 28.–30.09 og 1.–2.10 (heile veke 40). Samsvarer med FOR-2025-11-06-2225 (fastsett administrativt 06.11.2025, «veke 40»). Tidlegare rad hadde feil 30.09 frå automatisk tolking.",
     "slug": "valle"
   },
   {
@@ -8933,7 +8777,6 @@
     "kommune": "Hattfjelldal",
     "kommunenummer": "1826",
     "fylke": "Nordland",
-    "folketall": 1231,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -8957,7 +8800,7 @@
     },
     "kildeUrl": "https://hattfjelldal.kommune.no/tjenester/oppvekst/skole/skolerute/",
     "kildeType": "kommune-side",
-    "merknad": "Samsvarer med forskrift https://lovdata.no/dokument/LF/forskrift/2026-04-09-1626 | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": "Samsvarer med forskrift https://lovdata.no/dokument/LF/forskrift/2026-04-09-1626",
     "slug": "hattfjelldal"
   },
   {
@@ -8966,7 +8809,6 @@
     "kommune": "Vega",
     "kommunenummer": "1815",
     "fylke": "Nordland",
-    "folketall": 1214,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -8990,7 +8832,7 @@
     },
     "kildeUrl": "https://www.vega.kommune.no/tjenester/barnehage-skole-og-familie/skole/skoleruta-2026-2027/",
     "kildeType": "kommune-side",
-    "merknad": "sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": null,
     "slug": "vega"
   },
   {
@@ -8999,7 +8841,6 @@
     "kommune": "Flakstad",
     "kommunenummer": "1859",
     "fylke": "Nordland",
-    "folketall": 1211,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -9019,7 +8860,7 @@
     },
     "kildeUrl": "https://flakstad.kommune.no/_f/p1/ic9e4c663-20cb-4ccc-9e60-3296d6a6560c/skoleruta-2024_27.pdf",
     "kildeType": "kommune-pdf",
-    "merknad": "hostferie: bare uketall i kilden, datoer = man–fre i uka vinterferie: bare uketall i kilden, datoer = man–fre i uka Automatisk kontroll: host: bare uketall; vinter: bare uketall; påske: ikke funnet | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": "hostferie: bare uketall i kilden, datoer = man–fre i uka vinterferie: bare uketall i kilden, datoer = man–fre i uka Automatisk kontroll: host: bare uketall; vinter: bare uketall; påske: ikke funnet",
     "slug": "flakstad"
   },
   {
@@ -9028,7 +8869,6 @@
     "kommune": "Høylandet",
     "kommunenummer": "5046",
     "fylke": "Trøndelag",
-    "folketall": 1204,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -9051,8 +8891,8 @@
       "forsteKildeUrl": null
     },
     "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2026-01-29-1601",
-    "kildeType": "lovdata",
-    "merknad": "FOR-2026-01-29-1601 | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026). Bare høringsutkast funnet, ikke vedtatt.",
+    "kildeType": "lovtekst",
+    "merknad": "FOR-2026-01-29-1601",
     "slug": "hoylandet"
   },
   {
@@ -9061,7 +8901,6 @@
     "kommune": "Rødøy",
     "kommunenummer": "1836",
     "fylke": "Nordland",
-    "folketall": 1144,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -9084,8 +8923,8 @@
       "forsteKildeUrl": null
     },
     "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2026-04-28-1585",
-    "kildeType": "lovdata",
-    "merknad": "FOR-2026-04-28-1585 kommunens side viser ikke 2026/27: https://www.rodoy.kommune.no/tjenester/barnehage-og-skole/ | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "kildeType": "lovtekst",
+    "merknad": "FOR-2026-04-28-1585 kommunens side viser ikke 2026/27: https://www.rodoy.kommune.no/tjenester/barnehage-og-skole/",
     "slug": "rodoy"
   },
   {
@@ -9094,7 +8933,6 @@
     "kommune": "Bygland",
     "kommunenummer": "4220",
     "fylke": "Agder",
-    "folketall": 1141,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -9118,7 +8956,7 @@
     },
     "kildeUrl": "https://www.bygland.kommune.no/tenester/barn-oppvekst-og-familie/skule/skulerute/",
     "kildeType": "kommune-side",
-    "merknad": "sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": null,
     "slug": "bygland"
   },
   {
@@ -9127,7 +8965,6 @@
     "kommune": "Flå",
     "kommunenummer": "3320",
     "fylke": "Buskerud",
-    "folketall": 1128,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -9150,8 +8987,8 @@
       "forsteKildeUrl": null
     },
     "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2025-12-11-2574",
-    "kildeType": "lovdata",
-    "merknad": "FOR-2025-12-11-2574 | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "kildeType": "lovtekst",
+    "merknad": "FOR-2025-12-11-2574",
     "slug": "fla"
   },
   {
@@ -9160,7 +8997,6 @@
     "kommune": "Kvænangen",
     "kommunenummer": "5546",
     "fylke": "Troms",
-    "folketall": 1114,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-30",
@@ -9183,8 +9019,8 @@
       "forsteKildeUrl": null
     },
     "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2025-06-24-1434",
-    "kildeType": "lovdata",
-    "merknad": "FOR-2025-06-24-1434 Høstferien er bare 3 dager (onsdag–fredag). | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026). Bare høringsutkast funnet, ikke vedtatt. | sommer: 2027/28: kommunens «Forskrift om skole- og feriedager for 2027-2028» (docx) er et utkast («Vedtatt av Kvænangen kommunestyre 00.00.2027»), og ukedagene passer ikke med 2027 («mandag 18. august»). Ikke brukt.",
+    "kildeType": "lovtekst",
+    "merknad": "FOR-2025-06-24-1434 Høstferien er bare 3 dager (onsdag–fredag).",
     "slug": "kvaenangen"
   },
   {
@@ -9193,7 +9029,6 @@
     "kommune": "Ulvik",
     "kommunenummer": "4620",
     "fylke": "Vestland",
-    "folketall": 1111,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -9216,8 +9051,8 @@
       "forsteKildeUrl": null
     },
     "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2025-10-22-2469",
-    "kildeType": "lovdata",
-    "merknad": "FOR-2025-10-22-2469 kommunens side viser ikke 2026/27: https://www.ulvik.kommune.no/tenester/oppvekst/ | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "kildeType": "lovtekst",
+    "merknad": "FOR-2025-10-22-2469 kommunens side viser ikke 2026/27: https://www.ulvik.kommune.no/tenester/oppvekst/",
     "slug": "ulvik"
   },
   {
@@ -9226,7 +9061,6 @@
     "kommune": "Gratangen",
     "kommunenummer": "5516",
     "fylke": "Troms",
-    "folketall": 1095,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-30",
@@ -9250,7 +9084,7 @@
     },
     "kildeUrl": "https://www.gratangen.kommune.no/download/18.75beba7e19ddcd76d8e8c26/1779171525509/Skoleruta%20for%202026-2027%20Gratangen%20kommune.pdf",
     "kildeType": "kommune-pdf",
-    "merknad": "Manuelt kontrollert. Høstferien er bare 3 dager (onsdag–fredag). | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": "Manuelt kontrollert. Høstferien er bare 3 dager (onsdag–fredag).",
     "slug": "gratangen"
   },
   {
@@ -9259,7 +9093,6 @@
     "kommune": "Måsøy",
     "kommunenummer": "5618",
     "fylke": "Finnmark",
-    "folketall": 1087,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -9283,7 +9116,7 @@
     },
     "kildeUrl": "https://www.masoy.kommune.no/getfile.php/5500207.622.lnwkbiwwaasipi/skolerute+2627.pdf",
     "kildeType": "kommune-pdf",
-    "merknad": "Vinterferien er bare 3 dager (onsdag–fredag). | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": "Vinterferien er bare 3 dager (onsdag–fredag).",
     "slug": "masoy"
   },
   {
@@ -9292,7 +9125,6 @@
     "kommune": "Flatanger",
     "kommunenummer": "5049",
     "fylke": "Trøndelag",
-    "folketall": 1079,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -9316,7 +9148,7 @@
     },
     "kildeUrl": "https://www.flatanger.kommune.no/download/18.52c6e51a19ed47b4cbd1ad0e/1786445995034/skoleruta-for-skolear-2026-2027.pdf",
     "kildeType": "kommune-pdf",
-    "merknad": "sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": null,
     "slug": "flatanger"
   },
   {
@@ -9325,7 +9157,6 @@
     "kommune": "Bykle",
     "kommunenummer": "4222",
     "fylke": "Agder",
-    "folketall": 1057,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -9358,7 +9189,6 @@
     "kommune": "Beiarn",
     "kommunenummer": "1839",
     "fylke": "Nordland",
-    "folketall": 1010,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -9391,7 +9221,6 @@
     "kommune": "Moskenes",
     "kommunenummer": "1874",
     "fylke": "Nordland",
-    "folketall": 984,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -9414,8 +9243,8 @@
       "forsteKildeUrl": null
     },
     "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2025-06-10-1721",
-    "kildeType": "lovdata",
-    "merknad": "FOR-2025-06-10-1721 hostferie: bare uketall i kilden, datoer = man–fre i uka vinterferie: bare uketall i kilden, datoer = man–fre i uka Automatisk kontroll: host: bare uketall; vinter: bare uketall | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "kildeType": "lovtekst",
+    "merknad": "FOR-2025-06-10-1721 hostferie: bare uketall i kilden, datoer = man–fre i uka vinterferie: bare uketall i kilden, datoer = man–fre i uka Automatisk kontroll: host: bare uketall; vinter: bare uketall",
     "slug": "moskenes"
   },
   {
@@ -9424,7 +9253,6 @@
     "kommune": "Gamvik",
     "kommunenummer": "5626",
     "fylke": "Finnmark",
-    "folketall": 983,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -9448,7 +9276,7 @@
     },
     "kildeUrl": "https://www.gamvik.kommune.no/tjenester/barnehage-og-skole/skole/ferie-og-fridager-skoleruta/",
     "kildeType": "kommune-side",
-    "merknad": "Vinterferien er bare 3 dager (onsdag–fredag). | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": "Vinterferien er bare 3 dager (onsdag–fredag).",
     "slug": "gamvik"
   },
   {
@@ -9457,7 +9285,6 @@
     "kommune": "Eidfjord",
     "kommunenummer": "4619",
     "fylke": "Vestland",
-    "folketall": 969,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -9481,7 +9308,7 @@
     },
     "kildeUrl": "https://www.eidfjord.kommune.no/tenester/oppvekst-og-utdanning/skuleruta-ferie-og-fridagar/",
     "kildeType": "kommune-side",
-    "merknad": "Samsvarer med forskrift https://lovdata.no/dokument/LF/forskrift/2026-02-02-153 | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": "Samsvarer med forskrift https://lovdata.no/dokument/LF/forskrift/2026-02-02-153",
     "slug": "eidfjord"
   },
   {
@@ -9490,7 +9317,6 @@
     "kommune": "Hasvik",
     "kommunenummer": "5616",
     "fylke": "Finnmark",
-    "folketall": 962,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -9510,7 +9336,7 @@
     },
     "kildeUrl": "https://www.hasvik.kommune.no/tjenester/oppvekst-og-kultur/grunnskole/skoleruta",
     "kildeType": "kommune-side",
-    "merknad": "Automatisk kontroll: påske: bare dag etter påske funnet | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": "Automatisk kontroll: påske: bare dag etter påske funnet",
     "slug": "hasvik"
   },
   {
@@ -9519,7 +9345,6 @@
     "kommune": "Bokn",
     "kommunenummer": "1145",
     "fylke": "Rogaland",
-    "folketall": 917,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -9552,7 +9377,6 @@
     "kommune": "Osen",
     "kommunenummer": "5020",
     "fylke": "Trøndelag",
-    "folketall": 900,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -9571,7 +9395,7 @@
     "sommer": null,
     "kildeUrl": "https://www.osen.kommune.no/_f/p2/i02403cb0-2786-4c3b-9d59-33b7e331bf22/skoleruta-26_27.pdf",
     "kildeType": "kommune-pdf",
-    "merknad": "sommer: ikke funnet (siste skoledag 2027 står ikke i kildene for 2026/27) | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": null,
     "slug": "osen"
   },
   {
@@ -9580,7 +9404,6 @@
     "kommune": "Åseral",
     "kommunenummer": "4224",
     "fylke": "Agder",
-    "folketall": 896,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -9598,13 +9421,13 @@
     },
     "sommer": {
       "sisteSkole": "2027-06-18",
-      "forsteSkole": null,
+      "forsteSkole": "2027-08-19",
       "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2024-01-23-3360",
-      "forsteKildeUrl": null
+      "forsteKildeUrl": "https://www.aseral.kommune.no/tenester/barnehage-og-skule/skule/skuleruta-ferie-og-fridagar/"
     },
     "kildeUrl": "https://www.aseral.kommune.no/tenester/barnehage-og-skule/skule/skuleruta-ferie-og-fridagar/",
     "kildeType": "kommune-side",
-    "merknad": "Avvik avklart 26.11.2026. Kommunens side: påskeferie t.o.m. 30.03. FOR-2024-01-23-3360 (hovudutval 23.01.2024) seier «22. mars tom 30. april», openbert skrivefeil for 30. mars. Same vedtak; ingen konflikt i praksis. | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": "Avvik avklart 26.11.2026. Kommunens side: påskeferie t.o.m. 30.03. FOR-2024-01-23-3360 (hovudutval 23.01.2024) seier «22. mars tom 30. april», openbert skrivefeil for 30. mars. Same vedtak; ingen konflikt i praksis. | sommer: Kommunens skulerute-side (Skulerute 2027-2028), hentet 14.12.2026.",
     "slug": "aseral"
   },
   {
@@ -9613,7 +9436,6 @@
     "kommune": "Berlevåg",
     "kommunenummer": "5630",
     "fylke": "Finnmark",
-    "folketall": 871,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -9636,7 +9458,7 @@
       "forsteKildeUrl": "https://lovdata.no/dokument/LF/forskrift/2026-04-24-1533"
     },
     "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2026-04-24-1533",
-    "kildeType": "lovdata",
+    "kildeType": "lovtekst",
     "merknad": "FOR-2026-04-24-1533 Vinterferien er bare 3 dager (onsdag–fredag).",
     "slug": "berlevag"
   },
@@ -9646,7 +9468,6 @@
     "kommune": "Nesseby",
     "kommunenummer": "5636",
     "fylke": "Finnmark",
-    "folketall": 869,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -9669,7 +9490,7 @@
       "forsteKildeUrl": "https://lovdata.no/dokument/LF/forskrift/2026-02-12-373"
     },
     "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2026-02-12-373",
-    "kildeType": "lovdata",
+    "kildeType": "lovtekst",
     "merknad": "FOR-2026-02-12-373 Vinterferien er bare 3 dager (onsdag–fredag).",
     "slug": "nesseby"
   },
@@ -9679,7 +9500,6 @@
     "kommune": "Namsskogan",
     "kommunenummer": "5044",
     "fylke": "Trøndelag",
-    "folketall": 799,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -9702,8 +9522,8 @@
       "forsteKildeUrl": null
     },
     "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2026-04-23-720",
-    "kildeType": "lovdata",
-    "merknad": "FOR-2026-04-23-720 kommunens side viser ikke 2026/27: https://www.namsskogan.kommune.no/oppvekst/ | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "kildeType": "lovtekst",
+    "merknad": "FOR-2026-04-23-720 kommunens side viser ikke 2026/27: https://www.namsskogan.kommune.no/oppvekst/",
     "slug": "namsskogan"
   },
   {
@@ -9712,7 +9532,6 @@
     "kommune": "Tydal",
     "kommunenummer": "5033",
     "fylke": "Trøndelag",
-    "folketall": 775,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -9745,7 +9564,6 @@
     "kommune": "Solund",
     "kommunenummer": "4636",
     "fylke": "Vestland",
-    "folketall": 738,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -9769,7 +9587,7 @@
     },
     "kildeUrl": "https://www.solund.kommune.no/tenester/oppvekst/skulen-i-solund/skuleruta-ferie-og-fridagar/",
     "kildeType": "kommune-side",
-    "merknad": "vinterferie: bare uketall i kilden, datoer = man–fre i uka Automatisk kontroll: vinter: bare uketall | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": "vinterferie: bare uketall i kilden, datoer = man–fre i uka Automatisk kontroll: vinter: bare uketall",
     "slug": "solund"
   },
   {
@@ -9778,7 +9596,6 @@
     "kommune": "Værøy",
     "kommunenummer": "1857",
     "fylke": "Nordland",
-    "folketall": 662,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -9796,8 +9613,8 @@
     },
     "sommer": null,
     "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2025-06-17-1269",
-    "kildeType": "lovdata",
-    "merknad": "Manuelt kontrollert. Forskrift 2025–2027 for Værøy skole. | sommer: ikke funnet (siste skoledag 2027 står ikke i kildene for 2026/27) | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026). | sommer: AVVIK: FOR-2025-06-17-1269 oppgir siste skoledag «19. juni» for 2026/27, men 19.06.2027 er en lørdag. Feltet er tomt (uavklart).",
+    "kildeType": "lovtekst",
+    "merknad": "Manuelt kontrollert. Forskrift 2025–2027 for Værøy skole.",
     "slug": "vaeroy"
   },
   {
@@ -9806,7 +9623,6 @@
     "kommune": "Leka",
     "kommunenummer": "5052",
     "fylke": "Trøndelag",
-    "folketall": 571,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -9830,7 +9646,7 @@
     },
     "kildeUrl": "https://www.leka.kommune.no/_f/p7/i97b198d4-87f2-4df3-ae81-896413782a9b/skoleruta-for-skolear-2026-2027.pdf",
     "kildeType": "kommune-pdf",
-    "merknad": "sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": null,
     "slug": "leka"
   },
   {
@@ -9839,7 +9655,6 @@
     "kommune": "Vevelstad",
     "kommunenummer": "1816",
     "fylke": "Nordland",
-    "folketall": 480,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -9859,7 +9674,7 @@
     },
     "kildeUrl": "https://www.vevelstad.kommune.no/tjenester/skole-barnehage-og-familie/skole/forskrift-skolerute-2026-2027/",
     "kildeType": "kommune-pdf",
-    "merknad": "Samsvarer med forskrift https://lovdata.no/dokument/LF/forskrift/2025-02-27-483 hostferie: bare uketall i kilden, datoer = man–fre i uka vinterferie: bare uketall i kilden, datoer = man–fre i uka Automatisk kontroll: host: bare uketall; vinter: bare uketall; påske: ikke funnet | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": "Samsvarer med forskrift https://lovdata.no/dokument/LF/forskrift/2025-02-27-483 hostferie: bare uketall i kilden, datoer = man–fre i uka vinterferie: bare uketall i kilden, datoer = man–fre i uka Automatisk kontroll: host: bare uketall; vinter: bare uketall; påske: ikke funnet",
     "slug": "vevelstad"
   },
   {
@@ -9868,7 +9683,6 @@
     "kommune": "Røst",
     "kommunenummer": "1856",
     "fylke": "Nordland",
-    "folketall": 463,
     "hostferie": {
       "uke": 40,
       "datoFra": "2026-09-28",
@@ -9892,7 +9706,7 @@
     },
     "kildeUrl": "https://rost.kommune.no/tjenester/barnehage-og-skole/skole/skoleruta/",
     "kildeType": "kommune-side",
-    "merknad": "sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "merknad": null,
     "slug": "rost"
   },
   {
@@ -9901,7 +9715,6 @@
     "kommune": "Modalen",
     "kommunenummer": "4629",
     "fylke": "Vestland",
-    "folketall": 389,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -9924,8 +9737,8 @@
       "forsteKildeUrl": null
     },
     "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2026-03-19-1002",
-    "kildeType": "lovdata",
-    "merknad": "FOR-2026-03-19-1002 | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "kildeType": "lovtekst",
+    "merknad": "FOR-2026-03-19-1002",
     "slug": "modalen"
   },
   {
@@ -9934,7 +9747,6 @@
     "kommune": "Utsira",
     "kommunenummer": "1151",
     "fylke": "Rogaland",
-    "folketall": 218,
     "hostferie": {
       "uke": 41,
       "datoFra": "2026-10-05",
@@ -9957,8 +9769,8 @@
       "forsteKildeUrl": null
     },
     "kildeUrl": "https://lovdata.no/dokument/LF/forskrift/2025-10-29-2997",
-    "kildeType": "lovdata",
-    "merknad": "FOR-2025-10-29-2997 | sommer: 2027/28 ikke publisert (ikke i Lovdata eller på kommunens skolerute-side per 26.–27.11.2026).",
+    "kildeType": "lovtekst",
+    "merknad": "FOR-2025-10-29-2997",
     "slug": "utsira"
   }
 ]

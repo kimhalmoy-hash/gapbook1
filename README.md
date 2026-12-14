@@ -8,7 +8,7 @@ Det er gratis å bli lagt inn, inntil videre. Ingen pakker og ingen betalt merki
 
 ## Slik flyter dataene
 
-1. Kildene ligger i `data/kilder/`: `tilbydere-norge-v8.csv`, `skolerute-2027-alle.csv`, `sjekk-plan.md`, `README-supply-v8.md` og `endringer-v8.md`. Katalogen som nettstedet viser, er `data/leirer.json` (Supply v8, 624 objekter, ett per uke). `kurs-norge-v8.csv` fulgte ikke med, så `npm run importer` skriver tilbydere og skolerute, og rører ikke `leirer.json`.
+1. Kildene ligger i `data/kilder/`: `tilbydere-norge-v8.csv`, `sjekk-plan.md`, `README-supply-v8.md` og `endringer-v8.md`. Katalogen som nettstedet viser, er `data/leirer.json` (Supply v8, 624 objekter, ett per uke). `kurs-norge-v8.csv` fulgte ikke med, så `npm run importer` skriver tilbydere og skolerute, og rører ikke `leirer.json`.
 
 Sommeruker med status `forventet` har uketall fra året før. De vises som «Forventet sommeren 2027 · i 2026: uke 25», ikke som en bekreftet uke i 2027. Sommerhuben grupperer dem under «I 2026: uke 25». Verifiserte og delvis rader med 2027-dato vises med den datoen. Sommerferien på skolerutesidene og på sommerhuben per kommune kommer fra siste og første skoledag når de er publisert. Tomme felt fylles ikke inn.
 
@@ -54,7 +54,7 @@ Lister med færre enn 3 synlige `verifisert`- eller `delvis`-rader får `noindex
 
 ## Skolerute
 
-`data/skolerute.json` er bygget fra `data/kilder/skolerute-2027-alle.csv` (357 kommuner, 305 med datoer). «Ikke funnet» blir utelatt og får ingen `/skoleruta/`-side. Datoene `fra`/`til` styrer uke-sidene. Der merknaden sier at avviket er avklart, vises at datoene følger det nyeste offisielle vedtaket. Bergen har vinterferie 1.–5. mars 2027. Alta har vinterferie onsdag–fredag.
+`data/skolerute.json` er bygget fra `data/kalender/no.csv` (skjema v3, master fra 14.12.2026; 357 kommuner, 308 med datoer). `npm run importer -- --bare-skolerute` bygger den på nytt. `data/kilder/skolerute-2027-alle.csv` er arkiv fra 29.11. og leses ikke lenger. «Ikke funnet» blir utelatt og får ingen `/skoleruta/`-side. Datoene `fra`/`til` styrer uke-sidene. Der merknaden sier at avviket er avklart, vises at datoene følger det nyeste offisielle vedtaket. Bergen har vinterferie 1.–5. mars 2027. Alta har vinterferie onsdag–fredag.
 
 Kommuner uten rad viser ingen ferie. Sommerferien vises bare der siste skoledag, og eventuelt første skoledag, er publisert. Uker etter en ukjent sluttdato finnes ikke på.
 

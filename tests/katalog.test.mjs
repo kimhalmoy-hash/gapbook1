@@ -359,7 +359,7 @@ test("importert skolerute og leirer", () => {
   const stavanger = skolerute.find((r) => r.kommune === "Stavanger");
   assert.equal(stavanger.vinterferie.uke, 7);
   assert.equal(stavanger.vinterferie.datoFra, "2027-02-15");
-  assert.equal(skolerute.length, 305);
+  assert.equal(skolerute.length, 308); // 305→308: Froland, Gloppen og Aure har fått verifiserte datoer i no.csv (14.12.2026)
   const osloSommer = sommerPeriode(skolerute.find((r) => r.kommune === "Oslo"));
   assert.equal(osloSommer.fra, "2027-06-19");
   assert.equal(osloSommer.til, "2027-08-15");

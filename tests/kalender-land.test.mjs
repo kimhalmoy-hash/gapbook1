@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { byggKalendere, kalenderTall, kildeErFersk } from "../lib/kalender-land.mjs";
+import { byggKalendere, kalenderTall, kildeErFersk, lesSluppet, merkKoe } from "../lib/kalender-land.mjs";
 import { parseSkolekalender, validerSkolekalender } from "../lib/skolekalender.mjs";
 import { SEARCH_CONSOLE_VERIFISERT } from "../lib/terskel.mjs";
 
@@ -56,4 +56,30 @@ test("skjema v3 godtar var, thanksgiving, distrikt og tom ferie_type", () => {
   assert.equal(snudd.some((linje) => linje.includes("fra etter til")), false);
   const snuddVerifisert = validerSkolekalender([{ ...rader[0], fra: "2027-04-09", til: "2027-04-05" }]);
   assert.ok(snuddVerifisert.some((linje) => linje.includes("fra etter til")));
+});
+
+test("allerede slupne kalendersider fortrenges ikke av nye sider med bedre rang", () => {
+  const side = (path, rang) => ({ land: "GB", slag: "kalender", path, rang, indeks: false, koe: false });
+  const gamle = [side("/gb/england/a/school-holidays/", 10), side("/gb/england/b/school-holidays/", 11), side("/gb/england/c/school-holidays/", 12)];
+  const ny = side("/gb/england/ny/school-holidays/", 1);
+  const sluppet = new Set(gamle.map((s) => s.path));
+  // kvote 8 gir tak 3 for GB (5 plasser går til hubber)
+  merkKoe([ny, ...gamle], { kvote: 8, sluppet });
+  assert.deepEqual(gamle.map((s) => s.indeks), [true, true, true]);
+  assert.equal(ny.indeks, false);
+  assert.equal(ny.koe, true);
+  // uten slupne sider ville den nye siden tatt plassen til siste side (feilen vi ikke skal ha)
+  const a = [side("/gb/england/a/school-holidays/", 10), side("/gb/england/b/school-holidays/", 11), side("/gb/england/c/school-holidays/", 12), side("/gb/england/ny/school-holidays/", 1)];
+  merkKoe(a, { kvote: 8, sluppet: new Set() });
+  assert.equal(a[2].indeks, false);
+});
+
+test("alle sider i data/kalender-sluppet.json er fortsatt indekserbare, og ingen ny side tar kvoten deres", () => {
+  const sluppet = lesSluppet();
+  const { sider: nå } = byggKalendere("2026-12-14", puljer);
+  const indeks = new Set(nå.filter((s) => s.indeks).map((s) => s.path));
+  const mangler = [...sluppet].filter((p) => !indeks.has(p));
+  assert.deepEqual(mangler, []);
+  const tall = kalenderTall(nå);
+  assert.ok(tall.GB.indeks <= 145);
 });

@@ -7,6 +7,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { parseCsv } from "./lib/csv.mjs";
 import { lagId, rensPerson, slug } from "../lib/pure.mjs";
+import { parseSkolekalender } from "../lib/skolekalender.mjs";
 
 const ROT = path.resolve(import.meta.dirname, "..");
 const KILDER = path.join(ROT, "data", "kilder");
@@ -139,57 +140,102 @@ function datoEllerNull(verdi) {
   return tekst;
 }
 
-function sommer(rad) {
-  const sisteSkole = datoEllerNull(rad.siste_skoledag_2027);
-  const forsteSkole = datoEllerNull(rad.forste_skoledag_2027);
-  if (!sisteSkole && !forsteSkole) return null;
-  return {
-    sisteSkole,
-    forsteSkole,
-    kildeUrl: sisteSkole ? tom(rad.sommer_kilde_url) : null,
-    forsteKildeUrl: forsteSkole ? tom(rad.forste_kilde_url) : null,
-  };
+/** ISO-uke «2026-W40» -> 40. */
+function ukeFraIso(verdi) {
+  const m = /^\d{4}-W(\d{2})$/.exec(String(verdi ?? "").trim());
+  return m ? Number(m[1]) : null;
 }
 
-function ferie(uke, fra, til) {
-  const datoFra = tom(fra);
-  const datoTil = tom(til);
-  if (!datoFra || !datoTil || datoFra > datoTil) return null;
-  return {
-    uke: heltall(uke),
-    datoFra,
-    datoTil,
-  };
-}
+const UAVKLART_ORD = {
+  host: "høstferie",
+  vinter: "vinterferie",
+  paske: "påskeferie",
+  siste_skoledag: "siste skoledag",
+  forste_skoledag: "første skoledag",
+  sommer: "sommerferie",
+};
 
+/**
+ * Skolerute 2026/27 fra data/kalender/no.csv (skjema v3, én rad per periode).
+ * no.csv er master fra 2026-12-14. Kilden er ikke lenger data/kilder/skolerute-2027-alle.csv.
+ * Datoer, uker og kilder tas bare fra rader med status «verifisert».
+ * Unntak: rader med status «uavklart» beholder datoene sine, og merknaden får «Uavklart avvik»
+ * først, slik at lib/pure.mjs (uavklartFor) holder dem ute av tall og lister som før.
+ * Fyller ikke inn manglende felt.
+ */
 function importerSkolerute() {
-  const rader = les("skolerute-2027-alle.csv")
-    .map((rad) => ({
-      skolear: "2026-2027",
-      rang: heltall(rad.rang),
-      kommune: tom(rad.kommune),
-      kommunenummer: tom(rad.kommunenummer),
-      fylke: tom(rad.fylke),
-      folketall: heltall(rad.folketall),
-      hostferie: ferie(rad.hostferie_uke, rad.hostferie_fra, rad.hostferie_til),
-      vinterferie: ferie(rad.vinterferie_uke, rad.vinterferie_fra, rad.vinterferie_til),
-      paske: ferie(null, rad.paske_fra, rad.paske_til),
-      sommer: sommer(rad),
-      kildeUrl: tom(rad.kilde_url),
-      kildeType: tom(rad.kilde_type),
-      merknad: rad.merknad?.trim() ? rad.merknad.trim() : null,
-    }))
-    .filter((rad) => {
-      if (String(rad.kildeType || "").toLowerCase() === "ikke funnet") return false;
-      const har = [rad.hostferie, rad.vinterferie, rad.paske].some((f) => f?.datoFra && f?.datoTil);
-      return har && rad.kildeUrl && rad.kommune;
-    });
-  const tell = new Map();
+  const { rader, feil } = parseSkolekalender(readFileSync(path.join(ROT, "data", "kalender", "no.csv"), "utf8"));
+  if (feil.length) throw new Error(`no.csv: ${feil.join("; ")}`);
+  const perKommune = new Map();
   for (const rad of rader) {
+    if (rad.region_niva !== "kommune") continue;
+    if (!perKommune.has(rad.region_kode)) perKommune.set(rad.region_kode, []);
+    perKommune.get(rad.region_kode).push(rad);
+  }
+  const brukbar = (rad) => rad && (rad.status === "verifisert" || rad.status === "uavklart") && datoEllerNull(rad.fra) && datoEllerNull(rad.til);
+  const finn = (liste, skolear, type) => liste.find((r) => r.skolear === skolear && r.ferie_type === type && brukbar(r)) || null;
+  const ferie = (rad, medUke) => (rad ? { uke: medUke ? ukeFraIso(rad.iso_uke_fra) : null, datoFra: datoEllerNull(rad.fra), datoTil: datoEllerNull(rad.til) } : null);
+  let rang = 0;
+  const rader2 = [];
+  for (const [kode, liste] of perKommune) {
+    rang += 1;
+    const host = finn(liste, "2026/27", "host");
+    const vinter = finn(liste, "2026/27", "vinter");
+    const paske = finn(liste, "2026/27", "paske");
+    const siste = finn(liste, "2026/27", "siste_skoledag");
+    const forste = finn(liste, "2027/28", "forste_skoledag");
+    const ferier = [host, vinter, paske].filter(Boolean);
+    const kilde = ferier.map((r) => tom(r.kilde_url)).find(Boolean) || null;
+    if (!ferier.length || !kilde) continue;
+    const alle = [host, vinter, paske, siste, forste, ...liste.filter((r) => r.skolear === "2026/27" && r.ferie_type === "sommer")].filter(Boolean);
+    const uavklarte = alle.filter((r) => r.status === "uavklart");
+    const deler = [];
+    for (const r of uavklarte) {
+      const m = tom(r.merknad) || "";
+      deler.push(/^Uavklart avvik/i.test(m) ? m : `Uavklart avvik (${UAVKLART_ORD[r.ferie_type]}): ${m}`.trim());
+    }
+    for (const r of [host, vinter, paske]) {
+      const m = r && r.status === "verifisert" ? tom(r.merknad) : null;
+      if (m && !deler.includes(m)) deler.push(m);
+    }
+    // Sommer: bare merknadene til siste/første skoledag. Den utledede sommerferie-raden har ingen egen kilde.
+    const sommerDeler = [];
+    for (const r of [siste, forste]) {
+      const m = r && r.status === "verifisert" ? tom(r.merknad) : null;
+      if (m && !sommerDeler.some((d) => d.includes(m))) sommerDeler.push(m);
+    }
+    if (sommerDeler.length) deler.push(`sommer: ${sommerDeler.join(" ")}`);
+    const sisteSkole = siste ? datoEllerNull(siste.fra) : null;
+    const forsteSkole = forste ? datoEllerNull(forste.fra) : null;
+    rader2.push({
+      skolear: "2026-2027",
+      rang,
+      kommune: tom(ferier[0].region),
+      kommunenummer: tom(kode),
+      fylke: tom(ferier[0].overordnet_region),
+      hostferie: ferie(host, true),
+      vinterferie: ferie(vinter, true),
+      paske: ferie(paske, false),
+      sommer:
+        sisteSkole || forsteSkole
+          ? {
+              sisteSkole,
+              forsteSkole,
+              kildeUrl: sisteSkole ? tom(siste.kilde_url) : null,
+              forsteKildeUrl: forsteSkole ? tom(forste.kilde_url) : null,
+            }
+          : null,
+      kildeUrl: kilde,
+      kildeType: tom(ferier.find((r) => tom(r.kilde_url) === kilde)?.kilde_type),
+      merknad: deler.length ? deler.join(" | ") : null,
+    });
+  }
+  const tell = new Map();
+  for (const rad of rader2) {
     const base = slug(rad.kommune);
     tell.set(base, (tell.get(base) || 0) + 1);
   }
-  const ut = rader.map((rad) => {
+  const ut = rader2.map((rad) => {
     const base = slug(rad.kommune);
     const unik = tell.get(base) > 1 ? slug(`${rad.kommune} ${rad.fylke || ""}`) : base;
     return { ...rad, slug: unik };
