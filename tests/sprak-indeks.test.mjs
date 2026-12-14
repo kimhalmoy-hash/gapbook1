@@ -15,6 +15,7 @@ const HUBER_SV = [
   "/sv/type/gaming-kodekurs/",
   "/sv/type/kodekurs/",
   "/sv/type/multiaktivitet/",
+  "/sv/type/musikk/",
   "/sv/type/naturleir/",
   "/sv/type/ridning/",
   "/sv/type/vannsport-seilleir/",
