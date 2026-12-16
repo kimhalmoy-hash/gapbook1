@@ -16,7 +16,7 @@ const ROT = path.resolve(import.meta.dirname, "..");
 /**
  * Hubber som skal være indekserbare: robots «index, follow» i bygget og med i sitemap.xml.
  * Skal speile HUBB_PLAN i lib/kalender-land.mjs nøyaktig (Idees beslutning 16.12.2026 kl. 21:09, gruppe B og C).
- * Når PR #69 er merget, kommer /se/vastra-gotaland/ og /se/sodermanland/ inn her (Idees GO 16.12.2026 kl. 21:03).
+ * #69 (etter Idees beslutning 16.12.2026 kl. 21:22) legger bare inn regelkommentaren, så lista er lik før og etter #69.
  */
 export const INDEKSERBARE_HUBBER = [
   "/se/",
@@ -34,6 +34,7 @@ export const INDEKSERBARE_HUBBER = [
  * Tilbakeholdte hubber: står som indeks i tilbudSider (forventet-lista i tests/bolge.test.mjs),
  * men er ikke i HUBB_PLAN og skal være «noindex, follow» og ikke i sitemap.
  * Idees beslutning 16.12.2026 kl. 21:09: disse 17 forblir noindex live.
+ * /se/vastra-gotaland/ og /se/sodermanland/ er lagt til etter Idees beslutning 16.12.2026 kl. 21:22 (under terskel).
  */
 export const TILBAKEHOLDTE_HUBBER = [
   "/se/stockholm/", // #28, case (b): hubberSomSlippes slipper bare landshubber og GB-nasjoner
@@ -53,13 +54,9 @@ export const TILBAKEHOLDTE_HUBBER = [
   "/at/tirol/", // #55, case b
   "/de/rheinland-pfalz/", // #60, case b, Idee GO 13.12
   "/at/wien/", // #61, case b, GO Idee 14.12; for tynn ennå, vurderes på nytt
+  "/se/vastra-gotaland/", // under terskel (Idee 16.12): 6 arrangører, 31 rader, 16 verifiserte; regel 21:22 krever >= 8, >= 30, >= 20
+  "/se/sodermanland/", // under terskel (Idee 16.12): 4 arrangører, 15 rader, 12 verifiserte
 ];
-
-/**
- * Hubber som venter på HUBB_PLAN-endringen i PR #69 (Idees GO 16.12.2026 kl. 11:41 og 21:03).
- * På main er de noindex. Etter at #69 er merget, flyttes de til INDEKSERBARE_HUBBER.
- */
-export const VENTER_PA_HUBB_PLAN = ["/se/vastra-gotaland/", "/se/sodermanland/"];
 
 function robots(fil) {
   const m = readFileSync(fil, "utf8").match(/<meta name="robots" content="([^"]*)"/);
@@ -80,11 +77,8 @@ export function sjekkHubber(mappe = path.join(ROT, "out"), leirer = null) {
   const indeks = new Set(INDEKSERBARE_HUBBER);
   const tilbakeholdt = new Set(TILBAKEHOLDTE_HUBBER);
   for (const p of indeks) if (tilbakeholdt.has(p)) feil.push(`${p}: står både som indekserbar og tilbakeholdt`);
-  for (const p of [...indeks, ...tilbakeholdt, ...VENTER_PA_HUBB_PLAN]) {
+  for (const p of [...indeks, ...tilbakeholdt]) {
     if (!hubber.includes(p)) feil.push(`${p}: ikke en hub i tilbudSider`);
-  }
-  for (const p of VENTER_PA_HUBB_PLAN) {
-    if (indeks.has(p) || tilbakeholdt.has(p)) feil.push(`${p}: står i to lister`);
   }
 
   const sjekk = (p, skalVaereIndeks) => {
@@ -104,7 +98,6 @@ export function sjekkHubber(mappe = path.join(ROT, "out"), leirer = null) {
 
   for (const p of INDEKSERBARE_HUBBER) sjekk(p, true);
   for (const p of TILBAKEHOLDTE_HUBBER) sjekk(p, false);
-  for (const p of VENTER_PA_HUBB_PLAN) sjekk(p, false);
 
   // Alle andre hubber: de som faktisk er index i bygget må stå i INDEKSERBARE_HUBBER, og omvendt.
   for (const p of hubber) {
