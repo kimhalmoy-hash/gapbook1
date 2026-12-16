@@ -14,6 +14,7 @@ import path from "node:path";
 import { adsenseAktiv, MAKS_PLASSER } from "../lib/annonser.mjs";
 import { CONSENT_DEFAULT_SCRIPT } from "../lib/samtykke.mjs";
 import site from "../config/site.json" with { type: "json" };
+import { sjekkHubber } from "./sjekk-hubber.mjs";
 
 const ROT = path.resolve(import.meta.dirname, "..");
 const args = process.argv.slice(2);
@@ -220,6 +221,9 @@ for (const f of alle) {
   const treff = t.match(APEX);
   krev(!treff, `${rel(f)}: apex-URL uten www (${treff?.[0]})`);
 }
+// Hub-robots i bygget og sitemap mot forventede indekserbare/tilbakeholdte hubber (Idees beslutning 16.12.2026 kl. 21:09).
+for (const f of sjekkHubber(mappe)) krev(false, `hubber: ${f}`);
+
 const robotsTxt = readFileSync(path.join(mappe, "robots.txt"), "utf8");
 krev(!/^Host:/m.test(robotsTxt), "robots.txt: Host-linja skal være borte");
 krev(robotsTxt.includes(`Sitemap: ${site.url}/sitemap.xml`), `robots.txt: Sitemap skal peke på ${site.url}/sitemap.xml`);
