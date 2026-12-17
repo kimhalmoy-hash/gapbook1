@@ -34,7 +34,8 @@ test("norske URL-er fra main finnes fortsatt", () => {
   assert.equal(naa.has("/sv/sommerleir/"), true);
   assert.equal(naa.has("/en/sommerleir/"), true);
   assert.equal(naa.has("/no/oslo/school-holidays/"), false);
-  assert.equal(naa.has("/ie/dublin/"), false);
+  // /ie/dublin/ er sluppet som indekserbar hub etter Idees GO 17.12.2026 kl. 11:48 (PR #73) og skal stå i sitemap.
+  assert.equal(naa.has("/ie/dublin/"), true);
   assert.equal(naa.has("/ie/school-holidays/"), true);
   assert.equal(naa.has("/no/vestland/school-holidays/"), true);
 });
