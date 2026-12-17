@@ -28,6 +28,14 @@ export const INDEKSERBARE_HUBBER = [
   "/gb/scotland/",
   "/gb/wales/",
   "/gb/northern-ireland/",
+  // Sluppet etter Idees beslutning 16.12.2026 kl. 21:22 (regel: arrangører >= 8, rader >= 30, verifiserte >= 20)
+  "/se/stockholm/", // 19 arrangører, 49 rader, 37 verifiserte
+  "/se/ostergotland/", // 8, 42, 35
+  "/de/nordrhein-westfalen/", // 15, 57, 45
+  "/de/baden-wuerttemberg/", // 12, 43, 31
+  "/at/niederoesterreich/", // 15, 71, 42
+  "/at/steiermark/", // 9, 30, 24
+  "/at/wien/", // 10, 38, 34
 ];
 
 /**
@@ -37,23 +45,16 @@ export const INDEKSERBARE_HUBBER = [
  * /se/vastra-gotaland/ og /se/sodermanland/ er lagt til etter Idees beslutning 16.12.2026 kl. 21:22 (under terskel).
  */
 export const TILBAKEHOLDTE_HUBBER = [
-  "/se/stockholm/", // #28, case (b): hubberSomSlippes slipper bare landshubber og GB-nasjoner
-  "/de/nordrhein-westfalen/", // #28, case (b)
-  "/at/niederoesterreich/", // #28, case (b)
-  "/se/ostergotland/", // #34, Idee GO 04.12, tilfelle b
   "/se/dalarna/", // #37, Idee GO 05.12, tilfelle b
   "/de/bayern/", // #37, Idee GO 05.12, tilfelle b
-  "/de/baden-wuerttemberg/", // #42, Idee GO 08.12, tilfelle b
   "/de/hessen/", // #42, Idee GO 08.12, tilfelle b
   "/se/jonkoping/", // #46, Idee GO, tilfelle b
   "/de/mecklenburg-vorpommern/", // #48, Idee GO 09.12, tilfelle b
   "/de/schleswig-holstein/", // #48, Idee GO 09.12, tilfelle b
   "/de/niedersachsen/", // #52, case b, Idee GO 10.12
-  "/at/steiermark/", // #52, case b, Idee GO 10.12
   "/at/salzburg/", // #55, case b
   "/at/tirol/", // #55, case b
   "/de/rheinland-pfalz/", // #60, case b, Idee GO 13.12
-  "/at/wien/", // #61, case b, GO Idee 14.12; for tynn ennå, vurderes på nytt
   "/se/vastra-gotaland/", // under terskel (Idee 16.12): 6 arrangører, 31 rader, 16 verifiserte; regel 21:22 krever >= 8, >= 30, >= 20
   "/se/sodermanland/", // under terskel (Idee 16.12): 4 arrangører, 15 rader, 12 verifiserte
 ];
