@@ -6,6 +6,8 @@ import { slugKollisjoner, tilbudSider } from "../lib/bolge-ruter.mjs";
 import { SEARCH_CONSOLE_VERIFISERT, UKES_KVOTE, gbUke1, slippKoe, tellGrupper } from "../lib/terskel.mjs";
 import { tyskErDu as du } from "../lib/sidetekst.mjs";
 import { stedSlug as sted } from "../lib/slug-tabell.mjs";
+import { existsSync } from "node:fs";
+import { sjekkHubber, INDEKSERBARE_HUBBER, TILBAKEHOLDTE_HUBBER } from "../scripts/sjekk-hubber.mjs";
 
 const leirer = JSON.parse(readFileSync(new URL("../data/leirer-global.json", import.meta.url), "utf8"));
 const puljer = JSON.parse(readFileSync(new URL("../data/gb-puljer.json", import.meta.url), "utf8"));
@@ -89,3 +91,16 @@ test("sommeruke 24 får side, men ukelisten for teksten er uendret", () => {
   assert.equal(sommerSideUker(oslo).includes(24), true);
   assert.ok(sommerSideUker(oslo).includes(25));
 });
+
+// Idees beslutning 16.12.2026 kl. 21:09: hub-robots i den bygde HTML-en og sitemapet skal sjekkes, ikke bare tilbudSider,
+// slik at et avvik som i #68 (hub i forventet-lista, men noindex i bygget) blir fanget.
+// Lista over indekserbare hubber speiler HUBB_PLAN; de 17 tilbakeholdte hubbene skal være noindex.
+// npm run build kjører samme sjekk i sjekk-eksport, så den kjøres alltid ved bygg.
+test(
+  "hub-robots i bygget og sitemap stemmer med indekserbare og tilbakeholdte hubber",
+  { skip: existsSync(new URL("../out/sitemap.xml", import.meta.url)) ? false : "out/ finnes ikke. Kjør `npm run build` først." },
+  () => {
+    assert.equal(INDEKSERBARE_HUBBER.filter((p) => TILBAKEHOLDTE_HUBBER.includes(p)).length, 0);
+    assert.deepEqual(sjekkHubber(), []);
+  },
+);
