@@ -36,6 +36,10 @@ export const INDEKSERBARE_HUBBER = [
   "/at/niederoesterreich/", // 15, 71, 42
   "/at/steiermark/", // 9, 30, 24
   "/at/wien/", // 10, 38, 34
+  // Sluppet etter Idees GO 17.12.2026 kl. 11:48 (samme regel)
+  "/at/oberoesterreich/", // 10 arrangører, 35 rader, 34 verifiserte
+  "/ie/dublin/", // 11, 90, 48
+  "/ie/galway/", // 8, 33, 20
 ];
 
 /**
