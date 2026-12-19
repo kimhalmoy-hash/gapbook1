@@ -78,6 +78,11 @@ export function PageView({ rute }: { rute: Rute }) {
         <footer className="mt-16 border-t border-line">
           <div className="mx-auto max-w-6xl px-4 py-8">
             <Landvelger valg={land} />
+            {adsenseAktiv() ? (
+              <p className="mt-6 text-sm">
+                <a id="samtykkeinnstillinger" className="text-pine hover:underline" href="#samtykkeinnstillinger">{ETIKETTER[side.spraakKode === "de" || side.spraakKode === "sv" ? side.spraakKode : "en"].samtykke}</a>
+              </p>
+            ) : null}
           </div>
         </footer>
       </div>
