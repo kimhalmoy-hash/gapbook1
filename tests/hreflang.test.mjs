@@ -41,7 +41,7 @@ test("landvelgeren lenker til de seks landene uten å bytte sti", () => {
     nb.land.flatMap((land) => land.lenker.map((lenke) => lenke.href)),
     ["/", "/sv/", "/en/", "/se/", "/de/", "/at/", "/gb/", "/ie/"],
   );
-  assert.equal(nb.land[0].lenker.find((lenke) => lenke.label === "Bokmål").aktiv, true);
+  assert.equal(nb.land[0].lenker.find((lenke) => lenke.label === "Norsk").aktiv, true);
   const se = landvelger("sv-SE", "SE", "sv");
   assert.equal(se.lukket, "Land: Sverige");
   assert.equal(se.overskrift, "Välj land");

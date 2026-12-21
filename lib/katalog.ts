@@ -169,6 +169,7 @@ export type Rute =
   | { kind: "fylke"; locale: Locale; slug: string[]; navn: SesongNavn; aar: number; fylkeSlug: string }
   | { kind: "skoleruta"; locale: Locale; slug: string[]; kommuneSlug: string }
   | { kind: "skolerutaHub"; locale: Locale; slug: string[] }
+  | { kind: "kommuner"; locale: Locale; slug: string[] }
   | { kind: "type"; locale: Locale; slug: string[]; typeSlug: string; offentlig: boolean }
   | { kind: "typeKommune"; locale: Locale; slug: string[]; typeSti: string; kommuneSlug: string }
   | { kind: "leir"; locale: Locale; slug: string[]; id: string }
@@ -219,8 +220,10 @@ export type CampView = {
   alderLabel: string | null;
   alderFra: number | null;
   alderTil: number | null;
+  prisNok: number | null;
   prisLabel: string | null;
   prisNotat: string | null;
+  pameldingStatus: Leir["pameldingStatus"];
   status: Leir["status"];
   statusLabel: string | null;
   notat: string | null;
@@ -291,7 +294,8 @@ export type SideModell = {
   flereTilbud: { rubrikk: string; leirer: CampView[] }[];
   filter: boolean;
   crumbs: { name: string; href: string }[];
-  sesongLenker: { href: string; label: string; blurb: string }[];
+  sesongLenker: { href: string; label: string; blurb: string; navn: SesongNavn; antall: number }[];
+  skoleaarKommuner: { slug: string; navn: string; href: string; host: string | null; vinter: string | null; paske: string | null; sommer: string | null; antallTilbud: number }[];
   spraakKode: string | null;
   dokumentTittel: string | null;
   dokumentBeskrivelse: string | null;
@@ -427,6 +431,9 @@ function leirerFor(rute: Rute): Leir[] {
     const nokkel = ukeNokkel(rute.aar, rute.uke);
     return alle.filter((e) => sesongDeler(e.sesong)?.navn === rute.navn && !erFjoraarsSommer(e) && campUker(e).includes(nokkel));
   }
+  if (rute.kind === "kommuner") {
+    return [];
+  }
   if (rute.kind === "skoleruta") {
     return alle.filter((e) => slug(e.kommune) === rute.kommuneSlug);
   }
@@ -456,7 +463,7 @@ function leirerFor(rute: Rute): Leir[] {
 export function indekserbar(rute: Rute): boolean {
   let ok = false;
   if (rute.kind === "skoleruta" || rute.kind === "skolerutaHub") ok = skolerutaIndeks(rute.kind, rute.locale) === true;
-  else if (rute.kind === "fremhevet" || rute.kind === "personvern") ok = true;
+  else if (rute.kind === "fremhevet" || rute.kind === "personvern" || rute.kind === "kommuner") ok = true;
   else if (rute.kind === "global") ok = rute.indeks === true;
   else if (rute.kind === "leir") ok = gruppeTellerMotTerskel(GRUPPE_SLUG.get(rute.id) || [], I_DAG);
   else ok = antallIndeks(leirerFor(rute)) >= TEMA_MIN;
@@ -493,16 +500,19 @@ function sesongAar(navn: SesongNavn): number | null {
   return starter[0].aar;
 }
 
-function sesongLenker(locale: Locale): { href: string; label: string; blurb: string }[] {
+function sesongLenker(locale: Locale): { href: string; label: string; blurb: string; navn: SesongNavn; antall: number }[] {
   const tekst = copy(locale);
-  const ut: { href: string; label: string; blurb: string }[] = [];
+  const ut: { href: string; label: string; blurb: string; navn: SesongNavn; antall: number }[] = [];
   for (const navn of ["vinter", "paske", "sommer", "host"] as SesongNavn[]) {
     const year = sesongAar(navn);
     if (year == null || !harSesong(navn, year)) continue;
+    const antall = synlige().filter((e) => e.sesong === `${navn}${year}`).length;
     ut.push({
       href: sti(locale, [SESONG_STI[navn]]),
       label: sesongTittel(tekst, navn, year),
       blurb: tekst.seasonBlurb[navn],
+      navn,
+      antall,
     });
   }
   return ut;
@@ -614,6 +624,7 @@ function byggRuter(): Rute[] {
   for (const locale of LOCALES) {
     legg(ruter, locale, [], { kind: "hjem" });
     legg(ruter, locale, ["skoleruta"], { kind: "skolerutaHub" });
+    legg(ruter, locale, ["kommuner"], { kind: "kommuner" });
     legg(ruter, locale, ["arrangor"], { kind: "fremhevet" });
     legg(ruter, locale, [PERSONVERN_STI[locale]], { kind: "personvern" });
     for (const rad of skolerute) {
@@ -818,7 +829,9 @@ function groupView(slugId: string, medlemmer: Leir[], locale: Locale, ferieBadge
     alderLabel: unikeAlder.filter(Boolean).join(", ") || null,
     alderFra: aldre.reduce<number | null>((min, a) => (a.fra == null ? min : min == null ? a.fra : Math.min(min, a.fra)), null),
     alderTil: aldre.reduce<number | null>((max, a) => (a.til == null ? max : max == null ? a.til : Math.max(max, a.til)), null),
+    prisNok: (() => { const priser = sortert.map((e) => e.prisNok).filter((p): p is number => p != null); return priser.length ? Math.min(...priser) : null; })(),
     prisLabel: prisForGruppe(sortert, locale, tekst),
+    pameldingStatus: sortert.some((e) => e.pameldingStatus === "apen") ? "apen" : (rep.pameldingStatus ?? null),
     prisNotat: prisNotater.length === 1 ? prisNotater[0] || null : null,
     status: best,
     statusLabel,
@@ -937,6 +950,44 @@ export function modell(rute: Rute): SideModell {
   const tekst = copy(rute.locale);
   const home = sti(rute.locale, []);
   const sesonger = sesongLenker(rute.locale);
+  const byggSkoleaarKommuner = () => {
+    const antallPerKommune = new Map<string, number>();
+    for (const e of synlige()) {
+      const k = slug(e.kommune);
+      antallPerKommune.set(k, (antallPerKommune.get(k) || 0) + 1);
+    }
+    const sett = new Map<string, SideModell["skoleaarKommuner"][number]>();
+    for (const rad of skolerute) {
+      const kSlug = rad.slug || slug(rad.kommune);
+      const sp = sommerPeriode(rad);
+      const sommerUker = sp?.uker?.length ? formaterUkeTall(sp.uker) : null;
+      sett.set(kSlug, {
+        slug: kSlug,
+        navn: rad.kommune,
+        href: sti(rute.locale, ["skoleruta", kSlug]),
+        host: rad.hostferie && !uavklartFor(rad, "host") ? ukeVisning(rad.hostferie.datoFra, rad.hostferie.datoTil, rute.locale) || (rad.hostferie.uke ? String(rad.hostferie.uke) : null) : null,
+        vinter: rad.vinterferie && !uavklartFor(rad, "vinter") ? ukeVisning(rad.vinterferie.datoFra, rad.vinterferie.datoTil, rute.locale) || (rad.vinterferie.uke ? String(rad.vinterferie.uke) : null) : null,
+        paske: rad.paske && !uavklartFor(rad, "paske") ? ukeVisning(rad.paske.datoFra, rad.paske.datoTil, rute.locale) || (rad.paske.uke ? String(rad.paske.uke) : null) : null,
+        sommer: sommerUker,
+        antallTilbud: antallPerKommune.get(kSlug) || 0,
+      });
+    }
+    for (const [kSlug, navn] of kommuneNavn) {
+      if (sett.has(kSlug)) continue;
+      sett.set(kSlug, {
+        slug: kSlug,
+        navn,
+        href: sti(rute.locale, ["skoleruta", kSlug]),
+        host: null,
+        vinter: null,
+        paske: null,
+        sommer: null,
+        antallTilbud: antallPerKommune.get(kSlug) || 0,
+      });
+    }
+    return [...sett.values()].sort((a, b) => a.navn.localeCompare(b.navn, tekst.htmlLang));
+  };
+  const skoleaarKommuner = rute.kind === "hjem" || rute.kind === "kommuner" ? byggSkoleaarKommuner() : [];
   let h1 = tekst.heroTitle;
   let ingress = tekst.heroSub;
   let kalenderUke: string | null = null;
@@ -961,6 +1012,13 @@ export function modell(rute: Rute): SideModell {
   } else if (rute.kind === "personvern") {
     h1 = tekst.privacyH1;
     ingress = "";
+  } else if (rute.kind === "kommuner") {
+    h1 = rute.locale === "sv" ? "Alla kommuner" : rute.locale === "en" ? "All municipalities" : "Alle kommuner";
+    ingress = rute.locale === "sv"
+      ? "Hitta skollov, lovveckor och aktiviteter för barn i din kommun."
+      : rute.locale === "en"
+        ? "Find school holiday weeks and activities for kids in your municipality."
+        : "Finn skolerute, ferieuker og ferieaktiviteter for barn i din kommune.";
   } else if (rute.kind !== "hjem" && rute.kind !== "leir") {
     h1 = overskrift(rute);
   }
@@ -1213,6 +1271,7 @@ export function modell(rute: Rute): SideModell {
     filter: rute.kind === "hjem",
     crumbs,
     sesongLenker: sesongLenkerTom ? [] : sesonger,
+    skoleaarKommuner,
     spraakKode,
     dokumentTittel,
     dokumentBeskrivelse,
@@ -1225,6 +1284,7 @@ function beskrivelse(rute: Rute, side: SideModell): string {
   const tekst = side.tekst;
   if (rute.kind === "fremhevet") return tekst.featuredPageDescription;
   if (rute.kind === "personvern") return personvernBeskrivelse(rute.locale);
+  if (rute.kind === "kommuner") return side.ingress;
   if (rute.kind === "hjem") return tekst.homeDescription;
   if (side.dokumentBeskrivelse) return side.dokumentBeskrivelse;
   if (rute.kind === "global" && rute.globalKind === "school-holidays") return side.ingress;
@@ -1252,6 +1312,7 @@ function tittel(rute: Rute, side: SideModell): string {
   const tekst = side.tekst;
   if (rute.kind === "fremhevet") return tekst.featuredPageTitle;
   if (rute.kind === "personvern") return tekst.privacyTitle;
+  if (rute.kind === "kommuner") return `${side.h1} | ${site.name}`;
   if (rute.kind === "hjem") return tekst.homeTitle;
   if (side.dokumentTittel) return side.dokumentTittel;
   const guide = guideFor(rute);

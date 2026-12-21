@@ -1,22 +1,28 @@
 import { AnnonsePlass } from "@/components/AnnonsePlass";
 import { CampGrid } from "@/components/CampCard";
+import { CampDetail } from "@/components/CampDetail";
 import { FremhevetSide } from "@/components/FremhevetSide";
-import { FilterBar } from "@/components/FilterBar";
-import { Footer, Header, Landvelger } from "@/components/Chrome";
-import { landvelger } from "@/lib/landvelger.mjs";
+import { HeroSearch } from "@/components/HeroSearch";
+import { HolidayFilterView } from "@/components/HolidayFilterView";
+import { Footer, Header, Landvelger, SetLang } from "@/components/Chrome";
+import { LogoMark } from "@/components/Icons";
 import { JsonLd } from "@/components/JsonLd";
 import { SesongGuide } from "@/components/SesongGuide";
-import { fyll, type Copy, type Locale } from "@/lib/i18n";
-import { formaterUkeTall, prisVisning } from "@/lib/pure.mjs";
-import { indekserbar, jsonLd, mailto, modell, sammeSti, site, type CampView, type Rute } from "@/lib/katalog";
 import { ETIKETTER, adsenseAktiv, annonsePlasser } from "@/lib/annonser.mjs";
+import { typeFarge, typeGruppeNokkel, typeVisningsNavn, utgiverTekst } from "@/lib/design";
+import { fyll, type Copy, type Locale } from "@/lib/i18n";
+import { indekserbar, jsonLd, mailto, modell, sammeSti, type CampView, type Rute } from "@/lib/katalog";
+import { landvelger } from "@/lib/landvelger.mjs";
 import { lesPersonvernMd, parsePersonvern, type Inline, type PersonvernBlokk } from "@/lib/personvern.mjs";
-import { SetLang } from "@/components/Chrome";
 
 export function PageView({ rute }: { rute: Rute }) {
   const side = modell(rute);
   const tekst = side.tekst;
-  const land = landvelger(side.spraakKode || rute.locale, rute.kind === "global" && rute.landKode ? rute.landKode : "NO", rute.locale);
+  const land = landvelger(
+    side.spraakKode || rute.locale,
+    rute.kind === "global" && rute.landKode ? rute.landKode : "NO",
+    rute.locale,
+  );
   const plasser = annonsePlasser({
     kind: rute.kind,
     indekserbar: indekserbar(rute),
@@ -25,27 +31,29 @@ export function PageView({ rute }: { rute: Rute }) {
     ukerader: rute.kind === "leir" ? side.leirer[0]?.ukerader.length || 0 : 0,
     innholdsseksjoner: side.flereTilbud.length,
   });
-  const spraak = (["nb", "sv", "en"] as Locale[]).map((locale) => ({
-    locale,
-    href: sammeSti(rute, locale),
-    label: tekst.localeName[locale],
-    current: locale === rute.locale,
-  }));
 
   if (side.utenlandsk && side.spraakKode) {
+    const utgiverLocale = side.spraakKode.startsWith("de")
+      ? "de"
+      : side.spraakKode.startsWith("sv")
+        ? "sv"
+        : "en";
     return (
       <div lang={side.spraakKode}>
         <SetLang locale={side.spraakKode} />
         {jsonLd(rute, side).map((blokk, i) => (
           <JsonLd key={i} data={blokk} />
         ))}
-        <header className="border-b border-line bg-paper/90">
-          <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
-            <a href={side.crumbs[0]?.href || "/"} className="font-serif text-2xl text-pine">WeekSlot</a>
+        <header className="bg-paper">
+          <div className="mx-auto flex max-w-[1120px] items-center justify-between gap-4 px-4 py-4 sm:px-6">
+            <a href={side.crumbs[0]?.href || "/"} className="inline-flex min-h-[44px] items-center gap-2.5 text-ink no-underline">
+              <LogoMark size={38} />
+              <span className="font-display text-[26px] font-bold leading-none text-ink">WeekSlot</span>
+            </a>
             <Landvelger valg={land} kompakt />
           </div>
         </header>
-        <main className="mx-auto min-w-0 max-w-6xl px-4 py-10">
+        <main className="mx-auto min-w-0 max-w-[1120px] px-4 py-8 sm:px-6 sm:py-10">
           <nav aria-label="Breadcrumb" className="text-sm text-muted">
             {side.crumbs.map((c, i) => (
               <span key={`${c.href}-${i}`}>
@@ -54,161 +62,276 @@ export function PageView({ rute }: { rute: Rute }) {
               </span>
             ))}
           </nav>
-          <h1 className="mt-4 max-w-4xl font-serif text-4xl leading-tight sm:text-5xl">{side.h1}</h1>
+          <h1 className="mt-4 max-w-4xl font-display text-[34px] font-bold leading-tight text-ink sm:text-[48px]">{side.h1}</h1>
           {side.ingress ? <p className="mt-4 max-w-2xl text-lg text-muted">{side.ingress}</p> : null}
-          {side.kalender ? <KalenderLand kalender={side.kalender} kildeEtikett={kildeEtikett(side.spraakKode)} delomradeOverskrift={delomradeOverskrift(side.spraakKode)} /> : null}
+          {side.kalender ? (
+            <KalenderLand
+              kalender={side.kalender}
+              kildeEtikett={kildeEtikett(side.spraakKode)}
+              delomradeOverskrift={delomradeOverskrift(side.spraakKode)}
+            />
+          ) : null}
           {side.utenlandsk.lenker.length ? (
             <ul className="mt-6 flex flex-wrap gap-2 text-sm">
               {side.utenlandsk.lenker.map((lenke) => (
-                <li key={lenke.href}><a className="text-pine hover:underline" href={lenke.href}>{lenke.label}</a></li>
+                <li key={lenke.href}>
+                  <a className="inline-flex min-h-[40px] items-center rounded-full border-2 border-ink bg-card px-4 py-1 font-display font-semibold text-ink hover:bg-paper-2" href={lenke.href}>
+                    {lenke.label}
+                  </a>
+                </li>
               ))}
             </ul>
           ) : null}
           {side.utenlandsk.tilbud.length ? (
-            <ul className="mt-8 grid gap-3">
+            <ul className="mt-8 grid gap-3 sm:grid-cols-2">
               {side.utenlandsk.tilbud.map((tilbud) => (
-                <li key={tilbud.href + tilbud.tittel} className="rounded-xl border border-line bg-card px-4 py-3">
-                  <a className="font-medium text-pine hover:underline" href={tilbud.href} rel="noopener noreferrer">{tilbud.tittel}</a>
-                  <p className="text-sm text-muted">{tilbud.tilbyder}{tilbud.meta ? ` · ${tilbud.meta}` : ""}</p>
+                <li key={tilbud.href + tilbud.tittel} className="rounded-[20px] border-2 border-ink bg-card px-5 py-4">
+                  <a className="font-display text-lg font-bold text-ink hover:underline" href={tilbud.href} rel="noopener noreferrer">
+                    {tilbud.tittel}
+                  </a>
+                  <p className="mt-1 text-sm text-muted">
+                    {tilbud.tilbyder}
+                    {tilbud.meta ? ` · ${tilbud.meta}` : ""}
+                  </p>
                 </li>
               ))}
             </ul>
           ) : null}
         </main>
-        <footer className="mt-16 border-t border-line">
-          <div className="mx-auto max-w-6xl px-4 py-8">
-            <Landvelger valg={land} />
+        <footer className="mt-20 bg-ink text-white">
+          <div className="mx-auto max-w-[1120px] px-4 py-10 sm:px-6">
+            <Landvelger valg={land} mork />
             {adsenseAktiv() ? (
               <p className="mt-6 text-sm">
-                <a id="samtykkeinnstillinger" className="text-pine hover:underline" href="#samtykkeinnstillinger">{ETIKETTER[side.spraakKode?.startsWith("de") ? "de" : side.spraakKode?.startsWith("sv") ? "sv" : "en"].samtykke}</a>
+                <a id="samtykkeinnstillinger" className="text-white underline hover:no-underline" href="#samtykkeinnstillinger">{ETIKETTER[side.spraakKode?.startsWith("de") ? "de" : side.spraakKode?.startsWith("sv") ? "sv" : "en"].samtykke}</a>
               </p>
             ) : null}
+            <p className="mt-6 border-t border-white/15 pt-5 text-xs text-white/75">
+              {utgiverTekst(utgiverLocale)} · <a className="text-white underline hover:no-underline" href="mailto:kontakt@weekslot.com">kontakt@weekslot.com</a>
+            </p>
           </div>
         </footer>
       </div>
     );
   }
 
+  const prefix = rute.locale === "nb" ? "" : `/${rute.locale}`;
+  const aktivSesong =
+    rute.kind === "sesong" || rute.kind === "ferieUke" || rute.kind === "ferieKommune" || rute.kind === "fylke"
+      ? rute.navn
+      : null;
+
   return (
-    <div lang={tekst.htmlLang}>
+    <div lang={tekst.htmlLang} className={rute.kind === "leir" ? "pb-20 sm:pb-0" : undefined}>
       <SetLang locale={tekst.htmlLang} />
       {jsonLd(rute, side).map((blokk, i) => (
         <JsonLd key={i} data={blokk} />
       ))}
       <Header
         tekst={tekst}
+        locale={rute.locale}
         home={side.crumbs[0]?.href || "/"}
         sesongLenker={side.sesongLenker}
-        spraak={spraak}
-        land={land}
+        aktivSesong={aktivSesong}
+        arrangorHref={`${prefix}/arrangor/`}
       />
-      <main className="mx-auto min-w-0 max-w-6xl px-4 py-10">
-        {rute.kind === "hjem" ? <Hjem side={side} plasser={plasser} /> : rute.kind === "fremhevet" ? <FremhevetSide tekst={tekst} /> : rute.kind === "personvern" ? <Personvern locale={rute.locale} /> : <Innhold side={side} plasser={plasser} />}
+      <main className="mx-auto min-w-0 max-w-[1120px] px-4 py-8 sm:px-6 sm:py-10">
+        {rute.kind === "hjem" ? (
+          <Hjem side={side} plasser={plasser} />
+        ) : rute.kind === "fremhevet" ? (
+          <FremhevetSide tekst={tekst} />
+        ) : rute.kind === "personvern" ? (
+          <Personvern locale={rute.locale} />
+        ) : rute.kind === "kommuner" ? (
+          <KommunerSide side={side} />
+        ) : (
+          <Innhold side={side} plasser={plasser} />
+        )}
       </main>
-      <Footer tekst={tekst} tipHref={mailto(tekst.tipSubject)} privacyHref={rute.locale === "sv" ? "/sv/integritet/" : rute.locale === "en" ? "/en/privacy/" : "/personvern/"} land={land} samtykkeTekst={adsenseAktiv() ? ETIKETTER[rute.locale].samtykke : undefined} />
+      <Footer
+        tekst={tekst}
+        locale={rute.locale}
+        tipHref={mailto(tekst.tipSubject)}
+        privacyHref={rute.locale === "sv" ? "/sv/integritet/" : rute.locale === "en" ? "/en/privacy/" : "/personvern/"}
+        kommunerHref={`${prefix}/kommuner/`}
+        arrangorHref={`${prefix}/arrangor/`}
+        land={land}
+        samtykkeTekst={adsenseAktiv() ? ETIKETTER[rute.locale].samtykke : undefined}
+      />
     </div>
+  );
+}
+
+function heroTittelMedKorall(tittel: string) {
+  const m = tittel.match(/(uke for uke|vecka för vecka|week by week)/i);
+  if (!m || m.index == null) return tittel;
+  const foran = tittel.slice(0, m.index);
+  const aksent = m[0];
+  const etter = tittel.slice(m.index + aksent.length);
+  return (
+    <>
+      {foran}
+      <span className="text-coral">{aksent}</span>
+      {etter}
+    </>
   );
 }
 
 function Hjem({ side, plasser }: { side: ReturnType<typeof modell>; plasser: string[] }) {
   const tekst = side.tekst;
-  const prefix = side.rute.locale === "nb" ? "" : `/${side.rute.locale}`;
-  const kommuner = [...new Map(side.leirer.map((c) => [c.kommuneSlug, c.kommune])).entries()].sort((a, b) =>
-    a[1].localeCompare(b[1], tekst.htmlLang),
-  );
-  const typer = [...new Map(side.leirer.map((c) => [c.typeSlug, c.typeLabel])).entries()].sort((a, b) =>
-    a[1].localeCompare(b[1], tekst.htmlLang),
-  );
+  const locale = side.rute.locale;
+  const prefix = locale === "nb" ? "" : `/${locale}`;
+
+  // Aktivitetstyper til «Hva liker barnet ditt?» — sammenslått i UI, peker på eksisterende URL-er
+  const typeKnapper = (() => {
+    const sett = new Map<string, { nokkel: string; label: string; href: string; farge: string }>();
+    for (const c of side.leirer) {
+      const nokkel = typeGruppeNokkel(c.typeSlug);
+      if (sett.has(nokkel)) continue;
+      const slug = c.typeSlug;
+      const erOffentlig = slug === "fotballskole" || slug === "rideleir" || slug === "seilleir" || slug === "idrettsleir";
+      const href =
+        nokkel === "ridning"
+          ? `${prefix}/rideleir/`
+          : nokkel === "vannsport"
+            ? `${prefix}/seilleir/`
+            : `${prefix}/${erOffentlig ? slug : `type/${slug}`}/`;
+      sett.set(nokkel, {
+        nokkel,
+        label: typeVisningsNavn(slug, c.typeLabel, locale),
+        href,
+        farge: typeFarge(slug),
+      });
+    }
+    return [...sett.values()].sort((a, b) => a.label.localeCompare(b.label, tekst.htmlLang));
+  })();
+
+  const hvaLikerTittel =
+    locale === "sv" ? "Vad gillar ditt barn?" : locale === "en" ? "What does your child enjoy?" : "Hva liker barnet ditt?";
+  const stegFarger = ["#FFC93C", "#8ED6F7", "#7EDFA5"];
+
   return (
     <>
-      <p className="text-xs uppercase tracking-[0.22em] text-clay">{tekst.tagline}</p>
-      <h1 className="mt-4 max-w-4xl font-serif text-5xl leading-[1.05] sm:text-6xl">{tekst.heroTitle}</h1>
-      <p className="mt-5 max-w-2xl text-lg text-muted">{tekst.heroSub}</p>
-      <div className="mt-8 flex flex-wrap gap-3">
-        <a href="#sok" className="rounded-full bg-clay px-6 py-3 text-white hover:bg-clay-dark">{tekst.ctaFind}</a>
-        <a href={mailto(tekst.providerSubject)} className="rounded-full border border-pine px-6 py-3 text-pine hover:bg-pine hover:text-white">{tekst.ctaProviderNav}</a>
-      </div>
-      <section className="mt-12">
-        <FilterBar leirer={side.leirer} tekst={tekst} sesonger={side.sesongLenker} />
+      {/* Hero med dekor (kun forside) */}
+      <section className="hero-dekor pt-2 sm:pt-4">
+        <div className="hero-form hero-form-gul" aria-hidden="true" />
+        <div className="hero-form hero-form-bla" aria-hidden="true" />
+        <div className="hero-form hero-form-gronn" aria-hidden="true" />
+        <div className="hero-form hero-form-korall" aria-hidden="true" />
+
+        <div className="relative z-10 max-w-3xl">
+          <p className="inline-block -rotate-2 rounded-full bg-ink px-4 py-1.5 font-display text-sm font-semibold text-white">
+            {tekst.tagline.replace(/\.$/, "")}
+          </p>
+          <h1 className="mt-4 font-display text-[34px] font-bold leading-[1.06] text-ink sm:text-[54px] lg:text-[62px]">
+            {heroTittelMedKorall(tekst.heroTitle)}
+          </h1>
+          <p className="mt-4 max-w-2xl text-base text-muted sm:text-lg">{tekst.heroSub}</p>
+        </div>
+
+        <HeroSearch
+          leirer={side.leirer}
+          tekst={tekst}
+          locale={locale}
+          sesonger={side.sesongLenker}
+          skoleaarKommuner={side.skoleaarKommuner}
+        />
       </section>
-      <section className="mt-16">
-        <h2 className="font-serif text-3xl">{tekst.howTitle}</h2>
-        <ol className="mt-5 grid gap-4 sm:grid-cols-3">
+
+      {/* «Hva liker barnet ditt?»: fargede runde knapper */}
+      <section className="mt-[52px]">
+        <h2 className="font-display text-[24px] font-bold text-ink sm:text-[30px]">{hvaLikerTittel}</h2>
+        <ul className="mt-5 flex flex-wrap gap-2.5">
+          {typeKnapper.map((t) => (
+            <li key={t.nokkel}>
+              <a
+                href={t.href}
+                className="inline-flex min-h-[44px] items-center rounded-full border-2 border-ink px-4 py-2 font-display text-sm font-semibold text-ink transition-transform hover:-translate-y-0.5 sm:text-base"
+                style={{ backgroundColor: t.farge }}
+              >
+                {t.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <AnnonsePlass navn="H-1" plasser={plasser} tekst={tekst} />
+
+      {/* «Slik funker det»: tre steg med tall i fargede sirkler (gul, blå, grønn) */}
+      <section className="mt-[52px]">
+        <h2 className="font-display text-[24px] font-bold text-ink sm:text-[30px]">{tekst.howTitle}</h2>
+        <ol className="mt-5 grid gap-5 sm:grid-cols-3">
           {tekst.steps.map((steg, i) => (
-            <li key={steg.t} className="ticket p-5">
-              <p className="text-sm text-clay">0{i + 1}</p>
-              <p className="mt-2 font-serif text-2xl">{steg.t}</p>
+            <li key={steg.t} className="rounded-[22px] border-[2.5px] border-ink bg-card p-6">
+              <span
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full border-2 border-ink font-display text-xl font-bold text-ink"
+                style={{ backgroundColor: stegFarger[i % stegFarger.length] }}
+              >
+                {i + 1}
+              </span>
+              <p className="mt-4 font-display text-xl font-bold text-ink">{steg.t}</p>
               <p className="mt-2 text-sm text-muted">{steg.d}</p>
             </li>
           ))}
         </ol>
       </section>
-      <AnnonsePlass navn="H-1" plasser={plasser} tekst={tekst} />
-      <section className="mt-16">
-        <h2 className="font-serif text-3xl">{tekst.explore}</h2>
-        <h3 className="mt-6 font-serif text-2xl">{tekst.seasonsTitle}</h3>
-        <div className="mt-5 grid gap-4 sm:grid-cols-2">
-          {side.sesongLenker.map((s) => (
-            <a key={s.href} href={s.href} className="ticket p-5 hover:border-pine">
-              <p className="font-serif text-2xl">{s.label}</p>
-              <p className="mt-2 text-sm text-muted">{s.blurb}</p>
-            </a>
-          ))}
-        </div>
-        <h3 className="mt-8 font-serif text-2xl">{tekst.filters.place}</h3>
-        <ul className="mt-3 flex flex-wrap gap-2 text-sm">
-          {kommuner.map(([slug, navn]) => (
-            <li key={slug}>
-              <a className="rounded-full border border-line bg-card px-3 py-1 hover:border-pine" href={`${prefix}/skoleruta/${slug}/`}>
-                {navn}
-              </a>
-            </li>
-          ))}
-        </ul>
-        <h3 className="mt-8 font-serif text-2xl">{tekst.filters.type}</h3>
-        <ul className="mt-3 flex flex-wrap gap-2 text-sm">
-          {typer.map(([slug, navn]) => (
-            <li key={slug}>
-              <a className="rounded-full border border-line bg-card px-3 py-1 hover:border-pine" href={`${prefix}/${slug === "fotballskole" || slug === "rideleir" || slug === "seilleir" || slug === "idrettsleir" ? slug : `type/${slug}`}/`}>
-                {navn}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </section>
+
       <AnnonsePlass navn="R-2" plasser={plasser} tekst={tekst} />
+
+      {/* Arrangørbånd i marine med hvit tekst og gul knapp */}
       <Arrangor tekst={tekst} />
       <Tips tekst={tekst} />
     </>
   );
 }
 
-function SommerHub({ leirer, tekst }: { leirer: CampView[]; tekst: Copy }) {
-  const bekreftet = leirer.filter((camp) => !camp.fjoraarsUker?.length);
-  const grupper = new Map<string, { sort: number; heading: string; leirer: CampView[] }>();
-  for (const camp of leirer) {
-    if (!camp.fjoraarsUker?.length) continue;
-    const uker = formaterUkeTall(camp.fjoraarsUker);
-    const match = camp.sesong.match(/(\d{4})$/);
-    const fjor = match ? Number(match[1]) - 1 : 2026;
-    const key = `${fjor}:${uker}`;
-    const heading = fyll(tekst.expectedSummerWeek, { fjor, uker });
-    const eksisterende = grupper.get(key);
-    if (eksisterende) eksisterende.leirer.push(camp);
-    else grupper.set(key, { sort: camp.fjoraarsUker[0], heading, leirer: [camp] });
-  }
-  const sortert = [...grupper.values()].sort((a, b) => a.sort - b.sort || a.heading.localeCompare(b.heading, tekst.htmlLang));
+function KommunerSide({ side }: { side: ReturnType<typeof modell> }) {
+  const locale = side.rute.locale;
+  const ukeOrd = locale === "sv" ? "v." : locale === "en" ? "w." : "uke";
+  const tilbudOrd = locale === "sv" ? "erbjudanden" : locale === "en" ? "camps" : "tilbud";
+
   return (
     <>
-      {bekreftet.length ? <CampGrid leirer={bekreftet} tekst={tekst} /> : null}
-      {sortert.map((gruppe) => (
-        <div key={gruppe.heading} className="mt-10">
-          <h2 className="font-serif text-2xl">{gruppe.heading}</h2>
-          <div className="mt-4">
-            <CampGrid leirer={gruppe.leirer} tekst={tekst} />
-          </div>
-        </div>
-      ))}
+      <nav aria-label="Breadcrumb" className="text-sm text-muted">
+        {side.crumbs.map((c, i) => (
+          <span key={`${c.href}-${i}`}>
+            {i > 0 ? <span className="mx-2">/</span> : null}
+            {i === side.crumbs.length - 1 ? <span className="text-ink">{c.name}</span> : <a className="hover:underline" href={c.href}>{c.name}</a>}
+          </span>
+        ))}
+      </nav>
+      <h1 className="mt-4 font-display text-[34px] font-bold leading-tight text-ink sm:text-[48px]">{side.h1}</h1>
+      <p className="mt-3 max-w-2xl text-base text-muted sm:text-lg">{side.ingress}</p>
+
+      <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {side.skoleaarKommuner.map((k) => {
+          const uker = [
+            k.vinter ? `Vinter: ${ukeOrd} ${k.vinter}` : null,
+            k.sommer ? `Sommer: ${ukeOrd} ${k.sommer}` : null,
+          ]
+            .filter(Boolean)
+            .join(" · ");
+          return (
+            <li key={k.slug}>
+              <a
+                href={k.href}
+                className="flex min-h-[72px] flex-col justify-between rounded-[18px] border-2 border-ink bg-card px-4 py-3 text-ink no-underline hover:bg-paper-2"
+              >
+                <div className="flex items-baseline justify-between gap-2">
+                  <span className="font-display text-lg font-bold">{k.navn}</span>
+                  {k.antallTilbud > 0 ? (
+                    <span className="rounded-full bg-paper-2 px-2.5 py-0.5 text-xs font-semibold text-ink">
+                      {k.antallTilbud} {tilbudOrd}
+                    </span>
+                  ) : null}
+                </div>
+                {uker ? <span className="mt-1 text-xs text-muted">{uker}</span> : null}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
     </>
   );
 }
@@ -222,7 +345,7 @@ function InlineVisning({ inline }: { inline: Inline[] }) {
         if (del.type === "a") {
           const ekstern = /^https?:/.test(del.href);
           return (
-            <a key={i} className="text-pine underline hover:text-pine-mid" href={del.href} {...(ekstern ? { rel: "noopener noreferrer" } : {})}>
+            <a key={i} className="font-medium text-ink underline hover:no-underline" href={del.href} {...(ekstern ? { rel: "noopener noreferrer" } : {})}>
               {del.text}
             </a>
           );
@@ -236,19 +359,19 @@ function InlineVisning({ inline }: { inline: Inline[] }) {
 function PersonvernBlokkVisning({ blokk }: { blokk: PersonvernBlokk }) {
   if (blokk.type === "h1")
     return (
-      <h1 className="max-w-4xl font-serif text-4xl leading-tight sm:text-5xl">
+      <h1 className="max-w-4xl font-display text-[34px] font-bold leading-tight text-ink sm:text-[48px]">
         <InlineVisning inline={blokk.inline} />
       </h1>
     );
   if (blokk.type === "h2")
     return (
-      <h2 className="mt-10 font-serif text-2xl sm:text-3xl">
+      <h2 className="mt-10 font-display text-2xl font-bold text-ink sm:text-3xl">
         <InlineVisning inline={blokk.inline} />
       </h2>
     );
   if (blokk.type === "h3")
     return (
-      <h3 className="mt-6 font-serif text-xl">
+      <h3 className="mt-6 font-display text-xl font-bold text-ink">
         <InlineVisning inline={blokk.inline} />
       </h3>
     );
@@ -272,7 +395,7 @@ function PersonvernBlokkVisning({ blokk }: { blokk: PersonvernBlokk }) {
 function Personvern({ locale }: { locale: Locale }) {
   const blokker = parsePersonvern(lesPersonvernMd(locale));
   return (
-    <div className="max-w-2xl text-lg">
+    <div className="max-w-2xl text-base sm:text-lg">
       {blokker.map((blokk, i) => (
         <PersonvernBlokkVisning key={i} blokk={blokk} />
       ))}
@@ -285,7 +408,7 @@ function SommerKilder({ kilder }: { kilder: { href: string; label: string }[] })
   return (
     <>
       {kilder.map((kilde) => (
-        <a key={kilde.href + kilde.label} className="ml-2 text-pine hover:underline" href={kilde.href} rel="noopener noreferrer">
+        <a key={kilde.href + kilde.label} className="ml-2 font-medium text-ink underline" href={kilde.href} rel="noopener noreferrer">
           {kilde.label}
         </a>
       ))}
@@ -296,32 +419,70 @@ function SommerKilder({ kilder }: { kilder: { href: string; label: string }[] })
 function Innhold({ side, plasser }: { side: ReturnType<typeof modell>; plasser: string[] }) {
   const tekst = side.tekst;
   const erDetalj = side.rute.kind === "leir";
+  const brukFilterPanel =
+    !erDetalj &&
+    (side.rute.kind === "sesong" ||
+      side.rute.kind === "ferieUke" ||
+      side.rute.kind === "fylke" ||
+      side.rute.kind === "type" ||
+      side.rute.kind === "ferieKommune" ||
+      side.rute.kind === "skoleruta") &&
+    side.leirer.length >= 2;
+
+  if (erDetalj && side.leirer[0]) {
+    const camp = side.leirer[0];
+    // Sorter «Flere tilbud» så samme type i samme uke kommer først, så samme kommune
+    const sorterFlere = (liste: CampView[]) => {
+      const ukeSett = new Set(camp.uker);
+      const gruppe = typeGruppeNokkel(camp.typeSlug);
+      return [...liste].sort((a, b) => {
+        const aSammeType = typeGruppeNokkel(a.typeSlug) === gruppe ? 1 : 0;
+        const bSammeType = typeGruppeNokkel(b.typeSlug) === gruppe ? 1 : 0;
+        const aSammeUke = a.uker.some((u) => ukeSett.has(u)) ? 1 : 0;
+        const bSammeUke = b.uker.some((u) => ukeSett.has(u)) ? 1 : 0;
+        const aScore = (aSammeType && aSammeUke ? 4 : 0) + (aSammeType ? 2 : 0) + (aSammeUke ? 1 : 0);
+        const bScore = (bSammeType && bSammeUke ? 4 : 0) + (bSammeType ? 2 : 0) + (bSammeUke ? 1 : 0);
+        return bScore - aScore;
+      });
+    };
+
+    return (
+      <>
+        <CampDetail camp={camp} crumbs={side.crumbs} tekst={tekst} locale={side.rute.locale} />
+        {side.flereTilbud[0] ? <FlereTilbud seksjon={{ ...side.flereTilbud[0], leirer: sorterFlere(side.flereTilbud[0].leirer) }} /> : null}
+        <AnnonsePlass navn="R-1" plasser={plasser} tekst={tekst} />
+        {side.flereTilbud[1] ? <FlereTilbud seksjon={{ ...side.flereTilbud[1], leirer: sorterFlere(side.flereTilbud[1].leirer) }} /> : null}
+        <AnnonsePlass navn="H-2" plasser={plasser} tekst={tekst} />
+      </>
+    );
+  }
+
   return (
     <>
       <nav aria-label="Breadcrumb" className="text-sm text-muted">
         {side.crumbs.map((c, i) => (
           <span key={`${c.href}-${i}`}>
             {i > 0 ? <span className="mx-2">/</span> : null}
-            {i === side.crumbs.length - 1 ? <span>{c.name}</span> : <a className="hover:underline" href={c.href}>{c.name}</a>}
+            {i === side.crumbs.length - 1 ? <span className="text-ink">{c.name}</span> : <a className="hover:underline" href={c.href}>{c.name}</a>}
           </span>
         ))}
       </nav>
-      <h1 className="mt-4 max-w-4xl font-serif text-4xl leading-tight sm:text-5xl">{side.h1}</h1>
+      <h1 className="mt-4 max-w-4xl font-display text-[34px] font-bold leading-tight text-ink sm:text-[48px]">{side.h1}</h1>
       {side.rute.kind === "ferieKommune" && side.sommerLinje ? (
-        <p className="mt-4 max-w-3xl text-lg">
+        <p className="mt-4 max-w-3xl text-base sm:text-lg">
           {side.sommerLinje}
           <SommerKilder kilder={side.sommerKilder} />
         </p>
       ) : null}
       {side.kalenderUke || side.skoleruteKort ? (
-        <p className="mt-4 max-w-3xl text-lg">
+        <p className="mt-4 max-w-3xl text-base sm:text-lg">
           {side.kalenderUke
             ? side.kalenderUke
             : side.skoleruteKort?.ferier
                 .map((f) => `${f.label}: ${f.dato}${f.uker ? ` (${fyll(tekst.week, { nr: f.uker })})` : ""}`)
                 .join(" · ")}{" "}
           {side.skoleruteKort ? (
-            <a className="text-pine hover:underline" href={side.skoleruteKort.kildeUrl} rel="noopener noreferrer">
+            <a className="font-medium text-ink underline" href={side.skoleruteKort.kildeUrl} rel="noopener noreferrer">
               {tekst.source}
             </a>
           ) : null}
@@ -329,20 +490,20 @@ function Innhold({ side, plasser }: { side: ReturnType<typeof modell>; plasser: 
       ) : null}
       {side.rute.kind === "skoleruta" && side.rute.locale !== "nb" ? (
         <p className="mt-4 text-sm">
-          <a className="text-pine hover:underline" href={sammeSti(side.rute, "nb")}>{tekst.schoolCalendarNb}</a>
+          <a className="font-medium text-ink underline" href={sammeSti(side.rute, "nb")}>{tekst.schoolCalendarNb}</a>
         </p>
       ) : null}
-      {side.ingress ? <p className="mt-4 max-w-2xl text-lg text-muted">{side.ingress}</p> : null}
+      {side.ingress ? <p className="mt-4 max-w-2xl text-base text-muted sm:text-lg">{side.ingress}</p> : null}
       {side.regionKalender ? <RegionKalender kalender={side.regionKalender} kilde={tekst.source} /> : null}
       {side.skoleruteKort ? (
-        <section className="ticket mt-8 p-5">
-          <h2 className="font-serif text-2xl">{tekst.holidayHeading}</h2>
+        <section className="ticket mt-8 p-6">
+          <h2 className="font-display text-2xl font-bold text-ink">{tekst.holidayHeading}</h2>
           <p className="mt-1 text-sm text-muted">{side.skoleruteKort.skolear}</p>
-          <ul className="mt-4 grid gap-2 sm:grid-cols-3">
+          <ul className="mt-4 grid gap-3 sm:grid-cols-3">
             {side.skoleruteKort.ferier.map((f) => (
-              <li key={f.label}>
-                <p className="font-medium">{f.href ? <a className="hover:underline" href={f.href}>{f.label}</a> : f.label}</p>
-                <p className="text-sm">
+              <li key={f.label} className="rounded-[14px] border border-line bg-paper p-3">
+                <p className="font-display font-bold text-ink">{f.href ? <a className="hover:underline" href={f.href}>{f.label}</a> : f.label}</p>
+                <p className="mt-0.5 text-sm text-muted">
                   {f.dato}
                   {f.uker ? ` (${fyll(tekst.week, { nr: f.uker })})` : ""}
                 </p>
@@ -366,23 +527,23 @@ function Innhold({ side, plasser }: { side: ReturnType<typeof modell>; plasser: 
             </>
           ) : null}
           <p className="mt-3 text-sm">
-            <a className="text-pine hover:underline" href={side.skoleruteKort.kildeUrl} rel="noopener noreferrer">{tekst.source}</a>
+            <a className="font-medium text-ink underline" href={side.skoleruteKort.kildeUrl} rel="noopener noreferrer">{tekst.source}</a>
           </p>
         </section>
       ) : null}
       {side.ferieListe.length ? (
         <section className="mt-8">
-          <h2 className="font-serif text-2xl">{side.ferieOverskrift}</h2>
-          <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+          <h2 className="font-display text-2xl font-bold text-ink">{side.ferieOverskrift}</h2>
+          <ul className="mt-4 grid gap-2.5 sm:grid-cols-2">
             {side.ferieListe.map((f) => (
-              <li key={`${f.href || f.kommune}-${f.label}`} className="rounded-xl border border-line bg-card px-4 py-3 text-sm">
+              <li key={`${f.href || f.kommune}-${f.label}`} className="rounded-[16px] border-2 border-ink bg-card px-4 py-3 text-sm">
                 {f.href ? (
-                  <a className="font-medium text-pine hover:underline" href={f.href}>{f.kommune}</a>
+                  <a className="font-display font-bold text-ink hover:underline" href={f.href}>{f.kommune}</a>
                 ) : (
-                  <span className="font-medium">{f.kommune}</span>
+                  <span className="font-display font-bold text-ink">{f.kommune}</span>
                 )}
                 <span className="text-muted">
-                  {" "}· {f.label}:                   {f.dato}
+                  {" "}· {f.label}: {f.dato}
                   {f.uker ? ` (${fyll(tekst.week, { nr: f.uker })})` : ""}
                 </span>
               </li>
@@ -390,75 +551,39 @@ function Innhold({ side, plasser }: { side: ReturnType<typeof modell>; plasser: 
           </ul>
         </section>
       ) : null}
+
       <AnnonsePlass navn="H-1" plasser={plasser} tekst={tekst} />
+
       <section className="mt-10">
         {side.leirer.length ? (
-          <>
-            {side.rute.kind === "sesong" && side.rute.navn === "sommer" && !erDetalj ? (
-              <SommerHub leirer={side.leirer} tekst={tekst} />
-            ) : (
-              <CampGrid
-                leirer={side.leirer}
-                tekst={tekst}
-                visNotat={erDetalj}
-                midtISlot={<AnnonsePlass navn="H-3" plasser={plasser} tekst={tekst} />}
-              />
-            )}
-            {erDetalj && (side.leirer[0]?.ukerader.length || 0) > 1 ? (
-              <div className="mt-8">
-                <h2 className="font-serif text-2xl">{tekst.weeksHeading}</h2>
-                <ul className="mt-4 grid gap-3">
-                  {side.leirer[0].ukerader.map((uke) => (
-                    <li key={uke.id} className="ticket min-w-0 p-4 text-sm">
-                      <p className="font-medium">
-                        {uke.ukeLabel}
-                        {uke.datoLabel ? ` · ${uke.datoLabel}` : ""}
-                      </p>
-                      <p className="mt-1">
-                        {(() => {
-                          const pris = prisVisning(uke.prisLabel, uke.prisNotat, tekst.priceMissing);
-                          return (
-                            <>
-                              {pris.linje}
-                              {pris.notat ? <span className="mt-0.5 block text-muted">{pris.notat}</span> : null}
-                            </>
-                          );
-                        })()}
-                      </p>
-                      <p className="mt-1">{uke.pameldingLabel}</p>
-                      {uke.apnerLabel ? <p>{uke.apnerLabel}</p> : null}
-                      {uke.sjekketLabel ? <p className="text-muted">{uke.sjekketLabel}</p> : null}
-                      <a className="mt-2 inline-block text-pine hover:underline" href={uke.url} rel="noopener noreferrer">{tekst.sourceLink}</a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ) : null}
-          </>
+          brukFilterPanel ? (
+            <HolidayFilterView
+              leirer={side.leirer}
+              tekst={tekst}
+              locale={side.rute.locale}
+              midtISlot={<AnnonsePlass navn="H-3" plasser={plasser} tekst={tekst} />}
+            />
+          ) : (
+            <CampGrid
+              leirer={side.leirer}
+              tekst={tekst}
+              midtISlot={<AnnonsePlass navn="H-3" plasser={plasser} tekst={tekst} />}
+            />
+          )
         ) : side.regionKalender ? null : (
-          <p className="text-lg">
-            {tekst.empty}{" "}
-            <a className="text-clay hover:underline" href={mailto(tekst.tipSubject)}>{tekst.tipCta}</a>
-          </p>
+          <div className="rounded-[22px] border-2 border-ink bg-paper-2 p-6">
+            <p className="text-lg text-ink">
+              {tekst.empty}{" "}
+              <a className="font-display font-bold text-ink underline" href={mailto(tekst.tipSubject)}>{tekst.tipCta}</a>
+            </p>
+          </div>
         )}
       </section>
-      {erDetalj ? (
-        <>
-          {side.flereTilbud[0] ? <FlereTilbud seksjon={side.flereTilbud[0]} /> : null}
-          <AnnonsePlass navn="R-1" plasser={plasser} tekst={tekst} />
-          {side.flereTilbud[1] ? <FlereTilbud seksjon={side.flereTilbud[1]} /> : null}
-          <AnnonsePlass navn="H-2" plasser={plasser} tekst={tekst} />
-        </>
-      ) : (
-        <AnnonsePlass navn="R-2" plasser={plasser} tekst={tekst} />
-      )}
+
+      <AnnonsePlass navn="R-2" plasser={plasser} tekst={tekst} />
       {side.rute.kind === "sesong" ? <SesongGuide rute={side.rute} /> : null}
-      {erDetalj ? null : (
-        <>
-          <Arrangor tekst={tekst} />
-          <Tips tekst={tekst} />
-        </>
-      )}
+      <Tips tekst={tekst} />
+      <Arrangor tekst={tekst} />
     </>
   );
 }
@@ -489,13 +614,13 @@ function KalenderLand({
   return (
     <div className="mt-8 grid gap-8">
       {kalender.perioder.length ? (
-        <ul className="grid gap-2">
+        <ul className="grid gap-3 sm:grid-cols-2">
           {kalender.perioder.map((rad) => (
-            <li key={`${rad.navn}-${rad.fra}`} className="rounded-xl border border-line bg-card px-4 py-3 text-sm">
-              <p className="font-medium">{rad.navn}</p>
-              <p>{rad.fra}–{rad.til} · {rad.uke}</p>
+            <li key={`${rad.navn}-${rad.fra}`} className="rounded-[18px] border-2 border-ink bg-card px-4 py-3 text-sm">
+              <p className="font-display text-base font-bold text-ink">{rad.navn}</p>
+              <p className="mt-0.5 text-muted">{rad.fra}–{rad.til} · {rad.uke}</p>
               {rad.kilder.map((url, indeks) => (
-                <a key={url} className="mr-3 text-pine hover:underline" href={url} rel="noopener noreferrer">
+                <a key={url} className="mr-3 mt-1 inline-block font-medium text-ink underline" href={url} rel="noopener noreferrer">
                   {rad.kilder.length > 1 ? `${kilde} ${indeks + 1}` : kilde}
                 </a>
               ))}
@@ -505,8 +630,8 @@ function KalenderLand({
       ) : null}
       {kalender.kommuner.map((kommune) => (
         <section key={kommune.navn}>
-          <h2 className="font-serif text-2xl">{kommune.navn}</h2>
-          <ul className="mt-2 text-sm">
+          <h2 className="font-display text-2xl font-bold text-ink">{kommune.navn}</h2>
+          <ul className="mt-2 grid gap-1 text-sm">
             {kommune.rader.map((rad) => (
               <li key={`${kommune.navn}-${rad.navn}-${rad.fra}`}>{rad.navn}: {rad.fra}–{rad.til} · {rad.uke}</li>
             ))}
@@ -515,8 +640,8 @@ function KalenderLand({
       ))}
       {kalender.delomrade.length ? (
         <section>
-          <h2 className="font-serif text-2xl">{delomradeOverskrift}</h2>
-          <ul className="mt-2 text-sm">
+          <h2 className="font-display text-2xl font-bold text-ink">{delomradeOverskrift}</h2>
+          <ul className="mt-2 grid gap-1 text-sm">
             {kalender.delomrade.map((rad) => (
               <li key={`${rad.omrade}-${rad.navn}`}>{rad.omrade}: {rad.navn} {rad.fra}–{rad.til}</li>
             ))}
@@ -537,12 +662,12 @@ function RegionKalender({
   return (
     <div className="mt-8 grid gap-8">
       <section>
-        <h2 className="font-serif text-2xl">Helligdager</h2>
-        <ul className="mt-4 grid gap-2">
+        <h2 className="font-display text-2xl font-bold text-ink">Helligdager</h2>
+        <ul className="mt-4 grid gap-3 sm:grid-cols-2">
           {kalender.helligdager.map((dag) => (
-            <li key={dag.dato + dag.navn} className="rounded-xl border border-line bg-card px-4 py-3 text-sm">
-              <p className="font-medium">{dag.navn}</p>
-              <p>
+            <li key={dag.dato + dag.navn} className="rounded-[18px] border-2 border-ink bg-card px-4 py-3 text-sm">
+              <p className="font-display font-bold text-ink">{dag.navn}</p>
+              <p className="text-muted">
                 {dag.dato} · {dag.uke}
                 {dag.fridager === 1 ? " · 1 fridag" : dag.fridager > 1 ? ` · ${dag.fridager} fridager` : ""}
               </p>
@@ -553,14 +678,14 @@ function RegionKalender({
       </section>
       {kalender.kommuner.map((kommune) => (
         <section key={kommune.navn}>
-          <h2 className="font-serif text-2xl">
+          <h2 className="font-display text-2xl font-bold text-ink">
             {kommune.href ? <a className="hover:underline" href={kommune.href}>{kommune.navn}</a> : kommune.navn}
           </h2>
-          <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+          <ul className="mt-4 grid gap-3 sm:grid-cols-2">
             {kommune.rader.map((rad) => (
-              <li key={`${kommune.navn}-${rad.navn}-${rad.dato}`} className="rounded-xl border border-line bg-card px-4 py-3 text-sm">
-                <p className="font-medium">{rad.navn}</p>
-                <p>
+              <li key={`${kommune.navn}-${rad.navn}-${rad.dato}`} className="rounded-[18px] border-2 border-ink bg-card px-4 py-3 text-sm">
+                <p className="font-display font-bold text-ink">{rad.navn}</p>
+                <p className="text-muted">
                   {rad.dato} · {rad.uke}
                   {rad.skolear ? ` · ${rad.skolear}` : ""}
                 </p>
@@ -579,7 +704,7 @@ function Kilder({ urls, kilde }: { urls: string[]; kilde: string }) {
   return (
     <p className="mt-1">
       {urls.map((url, indeks) => (
-        <a key={url} className="mr-3 text-pine hover:underline" href={url} rel="noopener noreferrer">
+        <a key={url} className="mr-3 font-medium text-ink underline" href={url} rel="noopener noreferrer">
           {urls.length > 1 ? `${kilde} ${indeks + 1}` : kilde}
         </a>
       ))}
@@ -587,16 +712,18 @@ function Kilder({ urls, kilde }: { urls: string[]; kilde: string }) {
   );
 }
 
-/** «Flere tilbud i kommunen»: lenker bare til andre, indekserbare tilbud. Ikke leirkort, og ingen påmeldingslenker. */
+/** «Flere tilbud i kommunen»: lenker bare til andre, indekserbare tilbud. Kompakte avrundede rader uten påmeldingslenker. */
 function FlereTilbud({ seksjon }: { seksjon: { rubrikk: string; leirer: CampView[] } }) {
   return (
     <section className="mt-12" data-flere-tilbud>
       <h2 className="font-serif text-2xl">{seksjon.rubrikk}</h2>
-      <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+      <ul className="mt-4 grid gap-3 sm:grid-cols-2">
         {seksjon.leirer.map((camp) => (
-          <li key={camp.id} className="rounded-xl border border-line bg-card px-4 py-3 text-sm">
-            <a className="font-medium text-pine hover:underline" href={camp.href}>{camp.tittel}</a>
-            <span className="mt-0.5 block text-muted">
+          <li key={camp.id} className="rounded-[18px] border-2 border-ink bg-card px-4 py-3.5 text-sm">
+            <a className="font-display text-base font-bold text-ink hover:underline" href={camp.href}>
+              {camp.tittel}
+            </a>
+            <span className="mt-1 block text-muted">
               {camp.tilbyder} · {camp.sted} · {camp.ukeLabel}
             </span>
           </li>
@@ -606,28 +733,26 @@ function FlereTilbud({ seksjon }: { seksjon: { rubrikk: string; leirer: CampView
   );
 }
 
-function Arrangor({ tekst }: { tekst: ReturnType<typeof modell>["tekst"] }) {
+function Arrangor({ tekst }: { tekst: Copy }) {
   return (
-    <section id="arrangor" className="ticket mt-16 p-6 sm:p-8">
-      <h2 className="font-serif text-3xl">{tekst.providerTitle}</h2>
-      <p className="mt-3 max-w-2xl text-muted">{tekst.providerBody}</p>
-      <p className="mt-2 text-sm">
-        <a className="text-pine hover:underline" href={tekst.htmlLang === "nb" ? "/arrangor/" : `/${tekst.htmlLang}/arrangor/`}>{tekst.featuredLink}</a>
-      </p>
-      <a href={mailto(tekst.providerSubject)} className="mt-5 inline-block rounded-full bg-pine px-6 py-3 text-white hover:bg-pine-mid">
+    <section className="mt-[52px] rounded-[24px] border-[2.5px] border-ink bg-ink p-7 text-white sm:p-9">
+      <h2 className="font-display text-[26px] font-bold leading-tight text-white sm:text-[32px]">{tekst.providerTitle}</h2>
+      <p className="mt-3 max-w-2xl text-base text-white/85">{tekst.providerBody}</p>
+      <a href={mailto(tekst.providerSubject)} className="btn-primary mt-6 text-base">
         {tekst.providerCta}
       </a>
-      <p className="mt-3 text-sm text-muted">{tekst.emailLabel}: {site.kontaktEpost}</p>
     </section>
   );
 }
 
-function Tips({ tekst }: { tekst: ReturnType<typeof modell>["tekst"] }) {
+function Tips({ tekst }: { tekst: Copy }) {
   return (
-    <section className="mt-10">
-      <h2 className="font-serif text-3xl">{tekst.tipTitle}</h2>
-      <p className="mt-3 max-w-2xl text-muted">{tekst.tipBody}</p>
-      <a href={mailto(tekst.tipSubject)} className="mt-4 inline-block text-clay hover:underline">{tekst.tipCta}</a>
+    <section className="mt-[52px] rounded-[22px] border-2 border-ink bg-paper-2 p-6">
+      <h2 className="font-display text-xl font-bold text-ink sm:text-2xl">{tekst.tipTitle}</h2>
+      <p className="mt-2 max-w-2xl text-sm text-muted sm:text-base">{tekst.tipBody}</p>
+      <a href={mailto(tekst.tipSubject)} className="btn-outline mt-4 text-sm">
+        {tekst.tipCta}
+      </a>
     </section>
   );
 }

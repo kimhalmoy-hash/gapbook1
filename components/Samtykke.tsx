@@ -48,7 +48,7 @@ export function SamtykkeKlikk() {
  * Annonsestyring, bare med bryteren PÅ. Ingen annonseforespørsel før samtykke:
  *  1. venter på CONSENT_MODE_DATA_READY fra Googles CMP (grunnleggende modus)
  *  2. fyller plassene (annonseforespørsel) først når ad_storage er gitt (eller ikke gjelder)
- *  3. uten samtykke: ingen forespørsel, og de reserverte boksene blir stående tomme
+ *  3. uten samtykke: ingen forespørsel, og tomme/ufylte annonsefelt forblir skjult (display: none)
  * AdSense-taggen selv (som også leverer samtykkemeldingen) settes inn i <head> av layout, rett etter consent-standarden.
  */
 export function AnnonseStyring() {
@@ -66,11 +66,21 @@ export function AnnonseStyring() {
         const enhet = plass.dataset.annonseEnhet;
         const flate = plass.querySelector(".annonse-flate");
         if (!enhet || !flate) return; // ingen enhet-ID ennå: ingen forespørsel
+        plass.classList.add("annonse-fylt");
         const ins = document.createElement("ins");
         ins.className = "adsbygoogle";
         ins.setAttribute("data-ad-client", `ca-${UTGIVER_ID}`);
         ins.setAttribute("data-ad-slot", enhet);
         flate.appendChild(ins);
+        const obs = new MutationObserver(() => {
+          const status = ins.getAttribute("data-ad-status");
+          if (status === "unfilled") {
+            plass.classList.remove("annonse-fylt");
+          } else if (status === "filled") {
+            plass.classList.add("annonse-fylt");
+          }
+        });
+        obs.observe(ins, { attributes: true, attributeFilter: ["data-ad-status"] });
         annonser.push({});
       });
     }
