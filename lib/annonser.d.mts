@@ -16,4 +16,4 @@ export function annonsePlasser(side: {
   ukerader?: number;
   innholdsseksjoner?: number;
 }): string[];
-export const ETIKETTER: Record<"nb" | "sv" | "en", { annonse: string; samtykke: string }>;
+export const ETIKETTER: Record<"nb" | "sv" | "en" | "de", { annonse: string; samtykke: string }>;

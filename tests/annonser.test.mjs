@@ -34,11 +34,11 @@ const les = (...deler) => readFileSync(path.join(ROT, ...deler), "utf8");
 
 // ---------- Bryteren ----------
 
-test("AdSense-bryteren er AV som standard", () => {
-  assert.equal(ADSENSE_AKTIV, false);
-  assert.equal(adsenseAktiv({}), false);
-  assert.equal(adsenseAktiv({ WEEKSLOT_ADSENSE: "" }), false);
-  assert.equal(adsenseAktiv({ WEEKSLOT_ADSENSE: "annet" }), false);
+test("AdSense-bryteren er PÅ (slått på etter godkjenning i AdSense)", () => {
+  assert.equal(ADSENSE_AKTIV, true);
+  assert.equal(adsenseAktiv({}), true);
+  assert.equal(adsenseAktiv({ WEEKSLOT_ADSENSE: "" }), true);
+  assert.equal(adsenseAktiv({ WEEKSLOT_ADSENSE: "annet" }), true);
 });
 
 test("bryteren kan slås på lokalt med WEEKSLOT_ADSENSE=on, og av igjen med off", () => {
@@ -127,6 +127,9 @@ test("footeren har lenken Samtykkeinnstillinger på alle tre språk, men bare me
   assert.equal(ETIKETTER.nb.samtykke, "Samtykkeinnstillinger");
   assert.equal(ETIKETTER.sv.samtykke, "Samtyckesinställningar");
   assert.equal(ETIKETTER.en.samtykke, "Consent settings");
+  assert.equal(ETIKETTER.de.samtykke, "Datenschutz-Einstellungen");
+  // Landssidene utenfor Norden (/se/, /de/, /at/, /gb/, /ie/) har egen footer og må også ha lenken med bryteren PÅ.
+  assert.match(les("components", "PageView.tsx"), /\{adsenseAktiv\(\) \? \(\s*<p className="mt-6 text-sm">\s*<a id="samtykkeinnstillinger"/);
   assert.match(les("components", "Chrome.tsx"), /samtykkeTekst \? \(/);
   assert.match(les("components", "PageView.tsx"), /samtykkeTekst=\{adsenseAktiv\(\) \? ETIKETTER\[rute\.locale\]\.samtykke : undefined\}/);
 });
@@ -203,8 +206,9 @@ test("plassene er merket Annonse / Annons / Advertisement", () => {
   assert.equal(ETIKETTER.en.annonse, "Advertisement");
 });
 
-test("enhet-ID-ene er tomme til AdSense-enhetene finnes, og utgiver-ID-en stemmer med ads.txt", () => {
-  assert.deepEqual(ENHET_IDER, { H: "", R: "" });
+test("enhet-ID-ene er de opprettede AdSense-enhetene (H horisontal, R rektangel), og utgiver-ID-en stemmer med ads.txt", () => {
+  assert.deepEqual(ENHET_IDER, { H: "1884366532", R: "5245705669" });
+  for (const id of Object.values(ENHET_IDER)) assert.match(id, /^\d{10}$/);
   assert.equal(UTGIVER_ID, "pub-5902367729233688");
 });
 
