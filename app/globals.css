@@ -1,33 +1,57 @@
 @import "tailwindcss";
 
 :root {
-  --paper: #f3eadc;
-  --paper-2: #e8dcc8;
-  --ink: #14211d;
-  --muted: #4c5a54;
-  --pine: #1b3d36;
-  --pine-mid: #2a5c50;
-  --clay: #c24e24;
-  --clay-dark: #9a3c1b;
-  --line: #d5c8b3;
-  --ok: #215c43;
-  --card: #fffaf2;
+  --paper: #FFF8EC;
+  --paper-2: #EFE9DC;
+  --card: #FFFFFF;
+  --ink: #1F2A44;
+  --muted: #45506B;
+  --pine: #1F2A44;
+  --pine-mid: #2C3B5E;
+  --sun: #FFC93C;
+  --sun-dark: #F0B41A;
+  --coral: #E8472B;
+  --clay: #E8472B;
+  --clay-dark: #C8361C;
+  --line: #D9D2C3;
+  --ok: #C9F2D8;
+
+  /* Aktivitetstype-farger */
+  --type-natur: #7EDFA5;
+  --type-idrett: #FF9B7A;
+  --type-ridning: #FFB25C;
+  --type-gaming: #8ED6F7;
+  --type-kreativ: #FFE066;
+  --type-svomming: #9DE3E0;
+  --type-musikk: #C9B6FF;
+  --type-teater: #FFB3C7;
+  --type-default: #EFE9DC;
+
+  /* Feriefarger */
+  --ferie-host: #FFB25C;
+  --ferie-vinter: #8ED6F7;
+  --ferie-paske: #FFE066;
+  --ferie-sommer: #7EDFA5;
 }
 
 @theme inline {
   --color-paper: var(--paper);
   --color-paper-2: var(--paper-2);
+  --color-card: var(--card);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-pine: var(--pine);
   --color-pine-mid: var(--pine-mid);
+  --color-sun: var(--sun);
+  --color-sun-dark: var(--sun-dark);
+  --color-coral: var(--coral);
   --color-clay: var(--clay);
   --color-clay-dark: var(--clay-dark);
   --color-line: var(--line);
   --color-ok: var(--ok);
-  --color-card: var(--card);
   --font-sans: var(--font-body);
   --font-serif: var(--font-display);
+  --font-display: var(--font-display);
 }
 
 html {
@@ -37,12 +61,11 @@ html {
 }
 
 body {
-  background:
-    radial-gradient(1200px 500px at 10% -10%, #fbf6eb 0%, transparent 55%),
-    radial-gradient(900px 400px at 100% 0%, #eadcc4 0%, transparent 50%),
-    var(--paper);
+  background: var(--paper);
   color: var(--ink);
   font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
   overflow-x: clip;
   max-width: 100%;
 }
@@ -50,14 +73,20 @@ body {
 h1,
 h2,
 h3,
-.font-serif {
-  font-family: var(--font-display), ui-serif, Georgia, serif;
-  font-weight: 560;
-  letter-spacing: -0.03em;
+.font-serif,
+.font-display {
+  font-family: var(--font-display), ui-rounded, system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.015em;
 }
 
 a {
-  text-underline-offset: 3px;
+  text-underline-offset: 4px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
 }
 
 input,
@@ -85,17 +114,180 @@ h2 {
   overflow-wrap: anywhere;
 }
 
+/* Leken profil: kort, paneler og knapper */
 .ticket {
   background: var(--card);
-  border: 1px solid var(--line);
-  box-shadow: 4px 4px 0 var(--pine);
+  border: 2.5px solid var(--ink);
+  border-radius: 22px;
+  box-shadow: 6px 6px 0 var(--card-shadow, var(--ink));
   max-width: 100%;
   min-width: 0;
 }
 
-/* Annonseplasser. Fast høyde, så siden aldri hopper (CLS 0). Tegnes bare når AdSense-bryteren er PÅ. */
+.panel-marine {
+  background: var(--card);
+  border: 2.5px solid var(--ink);
+  border-radius: 22px;
+  box-shadow: 7px 7px 0 var(--ink);
+}
+
+.ferie-blokk {
+  border: 2.5px solid var(--ink);
+  border-radius: 22px;
+  box-shadow: 5px 5px 0 var(--ink);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.ferie-blokk:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.625rem 1.375rem;
+  border-radius: 9999px;
+  border: 2.5px solid var(--ink);
+  background: var(--sun);
+  color: var(--ink);
+  font-family: var(--font-display), ui-rounded, system-ui, sans-serif;
+  font-weight: 700;
+  box-shadow: 0 4px 0 var(--ink);
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.1s ease;
+  cursor: pointer;
+  text-decoration: none;
+}
+.btn-primary:hover {
+  background: var(--sun-dark);
+}
+.btn-primary:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--ink);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.625rem 1.25rem;
+  border-radius: 9999px;
+  border: 2px solid var(--ink);
+  background: var(--ink);
+  color: #FFFFFF;
+  font-family: var(--font-display), ui-rounded, system-ui, sans-serif;
+  font-weight: 600;
+  transition: background-color 0.12s ease;
+  cursor: pointer;
+  text-decoration: none;
+}
+.btn-secondary:hover {
+  background: var(--pine-mid);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.5rem 1.125rem;
+  border-radius: 9999px;
+  border: 2px solid var(--ink);
+  background: var(--card);
+  color: var(--ink);
+  font-family: var(--font-display), ui-rounded, system-ui, sans-serif;
+  font-weight: 600;
+  transition: background-color 0.12s ease;
+  cursor: pointer;
+  text-decoration: none;
+}
+.btn-outline:hover {
+  background: var(--paper-2);
+}
+
+.input-playful {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  border-radius: 14px;
+  border: 2px solid var(--ink);
+  background: var(--card);
+  color: var(--ink);
+  padding: 0.5rem 0.75rem;
+}
+
+.dashed-divider {
+  border-top: 2px dashed var(--line);
+}
+
+.camp-grid {
+  display: grid;
+  min-width: 0;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+}
+
+/* Hero-dekor (kun forside, rene CSS-former, skjules på mobil <= 640px) */
+.hero-dekor {
+  position: relative;
+  overflow: visible;
+}
+.hero-form {
+  pointer-events: none;
+  position: absolute;
+  z-index: 0;
+}
+.hero-form-gul {
+  top: -18px;
+  right: 12px;
+  width: 168px;
+  height: 168px;
+  border-radius: 9999px;
+  background: var(--sun);
+  border: 2.5px solid var(--ink);
+}
+.hero-form-bla {
+  top: 112px;
+  right: 152px;
+  width: 72px;
+  height: 72px;
+  border-radius: 9999px;
+  background: var(--ferie-vinter);
+  border: 2.5px solid var(--ink);
+}
+.hero-form-gronn {
+  top: 16px;
+  right: 210px;
+  width: 26px;
+  height: 26px;
+  border-radius: 9999px;
+  background: var(--ferie-sommer);
+  border: 2px solid var(--ink);
+}
+.hero-form-korall {
+  top: 156px;
+  right: 48px;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: var(--coral);
+  border: 2.5px solid var(--ink);
+  transform: rotate(16deg);
+}
+@media (max-width: 640px) {
+  .hero-form {
+    display: none;
+  }
+}
+
+/* Annonseplasser. Skjult (display: none) når tom/ufylt; fast høyde når fylt (CLS 0). */
 .annonse {
-  display: block;
+  display: none;
   box-sizing: border-box;
   width: 100%;
   margin: 2.5rem 0;
@@ -103,6 +295,9 @@ h2 {
   contain: layout paint;
   border-block: 1px solid var(--line);
   text-align: center;
+}
+.annonse.annonse-fylt {
+  display: block;
 }
 .annonse-h {
   height: 128px;

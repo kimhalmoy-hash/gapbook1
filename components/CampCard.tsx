@@ -1,77 +1,106 @@
+import type { CSSProperties } from "react";
+import { AgeIcon, CalendarIcon, PinIcon } from "@/components/Icons";
+import { rensTrinnITittel, statusMerke, typeFarge, typeVisningsNavn } from "@/lib/design";
+import type { Copy, Locale } from "@/lib/i18n";
 import type { CampView } from "@/lib/katalog";
-import type { Copy } from "@/lib/i18n";
 import { prisVisning } from "@/lib/pure.mjs";
 
-function kommentar(tekst: string) {
-  return `<!-- ${tekst.replace(/--/g, "–")} -->`;
+function localeFraCopy(tekst: Copy): Locale {
+  if (tekst.htmlLang === "sv") return "sv";
+  if (tekst.htmlLang === "en") return "en";
+  return "nb";
 }
 
 export function CampCard({ camp, tekst }: { camp: CampView; tekst: Copy; visNotat?: boolean }) {
+  const locale = localeFraCopy(tekst);
+  const farge = typeFarge(camp.typeSlug);
+  const typeNavn = typeVisningsNavn(camp.typeSlug, camp.typeLabel, locale);
+  const status = statusMerke(camp, locale);
+  const { tittel } = rensTrinnITittel(camp.tittel, camp.alderLabel);
   const pris = prisVisning(camp.prisLabel, camp.prisNotat, tekst.priceMissing);
+  const seTilbudet = locale === "sv" ? "Se erbjudandet" : locale === "en" ? "View camp" : "Se tilbudet";
+  const alderTekst = camp.alderLabel || tekst.ageMissing;
+  const erForventet = status.kode === "forventet";
+
   return (
-    <article id={camp.id} className="ticket flex h-full min-w-0 flex-col p-5">
-      <div className="flex flex-wrap gap-2">
-        {camp.demo ? (
-          <span className="rounded-full bg-ink px-2.5 py-0.5 text-xs font-semibold text-white">{tekst.example}</span>
-        ) : null}
-        {camp.ferieBadge ? (
-          <span className="rounded-full bg-pine px-2.5 py-0.5 text-xs font-semibold text-white">{camp.ferieBadge}</span>
-        ) : null}
-        {camp.gratis ? (
-          <span className="rounded-full bg-ok px-2.5 py-0.5 text-xs font-semibold text-white">{tekst.gratis}</span>
-        ) : null}
-        {camp.statusLabel ? (
-          <span className="rounded-full bg-paper-2 px-2.5 py-0.5 text-xs font-semibold text-ink">{camp.statusLabel}</span>
-        ) : null}
+    <article
+      id={camp.id}
+      className="ticket flex h-full min-w-0 flex-col p-5"
+      style={{ "--card-shadow": farge } as CSSProperties}
+    >
+      {/* Sone 1: Topp — type-merkelapp til venstre, statusmerkelapp til høyre */}
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span
+          className="inline-flex items-center rounded-full border-2 border-ink px-3 py-0.5 font-display text-xs font-semibold text-ink"
+          style={{ backgroundColor: farge }}
+        >
+          {typeNavn}
+        </span>
+        <span
+          className="inline-flex items-center rounded-full border-2 border-ink px-3 py-0.5 font-display text-xs font-semibold text-ink"
+          style={{ backgroundColor: status.bg }}
+        >
+          {status.label}
+        </span>
       </div>
-      <h2 className="mt-3 font-serif text-2xl leading-tight">
-        <a href={camp.href} className="hover:text-clay">
-          {camp.tittel}
+
+      {/* Sone 2: Tittel (Fredoka 23px desktop / 20px mobil) og arrangør (dempet) */}
+      <h2 className="mt-3.5 font-display text-[20px] font-bold leading-snug text-ink sm:text-[23px]">
+        <a href={camp.href} className="hover:underline">
+          {tittel}
         </a>
       </h2>
-      <p className="mt-1 text-sm text-muted">
-        {camp.tilbyderUrl && camp.tilbyderUrl !== camp.url ? (
-          <a className="text-pine hover:underline" href={camp.tilbyderUrl} rel="noopener noreferrer">{camp.tilbyder}</a>
-        ) : (
-          camp.tilbyder
-        )}
-      </p>
-      <dl className="mt-4 grid gap-1 text-sm">
-        <div>
+      <p className="mt-1 text-sm text-muted">{camp.tilbyder}</p>
+
+      {/* Sone 3: Tre faktalinjer med ikon på desktop; slått sammen til to linjer på mobil (<= 640px) */}
+      <dl className="mt-4 grid gap-2 text-sm text-ink">
+        <div className="flex items-start gap-2">
           <dt className="sr-only">Uke</dt>
-          <dd>{camp.ukeLabel}{camp.datoLabel ? ` · ${camp.datoLabel}` : ""}</dd>
-        </div>
-        <div>
-          <dt className="sr-only">Sted</dt>
-          <dd>{camp.sted}</dd>
-        </div>
-        <div>
-          <dt className="sr-only">Type</dt>
-          <dd>{camp.typeLabel}</dd>
-        </div>
-        <div>
-          <dt className="sr-only">Alder</dt>
-          <dd>{camp.alderLabel || tekst.ageMissing}</dd>
-        </div>
-        <div>
-          <dt className="sr-only">Pris</dt>
+          <CalendarIcon className="mt-0.5 h-4 w-4 shrink-0 text-ink" />
           <dd>
-            {pris.linje}
-            {pris.notat ? <span className="mt-0.5 block text-muted">{pris.notat}</span> : null}
+            <span className="font-medium">{camp.ukeLabel}</span>
+            {camp.datoLabel ? <span className="text-muted"> · {camp.datoLabel}</span> : null}
           </dd>
         </div>
+
+        {/* Mobil: sted og alder på én linje */}
+        <div className="flex items-start gap-2 sm:hidden">
+          <dt className="sr-only">Sted og alder</dt>
+          <PinIcon className="mt-0.5 h-4 w-4 shrink-0 text-ink" />
+          <dd>
+            {camp.sted} <span className="text-muted">· {alderTekst}</span>
+          </dd>
+        </div>
+
+        {/* Desktop: sted og alder på hver sin linje */}
+        <div className="hidden items-start gap-2 sm:flex">
+          <dt className="sr-only">Sted</dt>
+          <PinIcon className="mt-0.5 h-4 w-4 shrink-0 text-ink" />
+          <dd>{camp.sted}</dd>
+        </div>
+        <div className="hidden items-start gap-2 sm:flex">
+          <dt className="sr-only">Alder</dt>
+          <AgeIcon className="mt-0.5 h-4 w-4 shrink-0 text-ink" />
+          <dd>{alderTekst}</dd>
+        </div>
       </dl>
-      {camp.pameldingLabel ? <p className="mt-3 text-sm">{camp.pameldingLabel}</p> : null}
-      {camp.apnerLabel ? <p className="text-sm">{camp.apnerLabel}</p> : null}
-      {camp.sjekketLabel ? <p className="text-sm text-muted">{camp.sjekketLabel}</p> : null}
-      {camp.kortLinje ? <p className="mt-3 text-sm text-muted">{camp.kortLinje}</p> : null}
-      {camp.notat ? <span dangerouslySetInnerHTML={{ __html: kommentar(camp.notat) }} /> : null}
-      <div className="mt-auto flex flex-wrap gap-3 pt-4 text-sm">
-        <a href={camp.url} className="text-pine hover:underline" rel="noopener noreferrer">
-          {tekst.sourceLink}
-        </a>
-        <a href={camp.url} className="font-semibold text-clay hover:underline" rel="noopener noreferrer">
-          {camp.utenPamelding ? tekst.seeOrganiser : tekst.signup}
+
+      {/* Sone 4: Bunn over 2px stiplet linje — pris stor (eller liten for Forventet 2027) + marine knapp */}
+      <div className="dashed-divider mt-auto flex flex-wrap items-end justify-between gap-3 pt-4 mt-5">
+        <div className="min-w-0">
+          {erForventet ? (
+            <p className="text-sm font-semibold text-ink">{pris.linje}</p>
+          ) : (
+            <p className="font-display text-[26px] font-bold leading-none text-ink sm:text-[28px]">{pris.linje}</p>
+          )}
+          {pris.notat ? (
+            <p className="mt-1 text-xs text-muted">{pris.notat}</p>
+          ) : camp.sjekketLabel ? (
+            <p className="mt-1 text-xs text-muted">{camp.sjekketLabel}</p>
+          ) : null}
+        </div>
+        <a href={camp.href} className="btn-secondary shrink-0 text-sm">
+          {seTilbudet}
         </a>
       </div>
     </article>
@@ -94,7 +123,7 @@ export function CampGrid({
 }) {
   if (!leirer.length) return null;
   const grid = (liste: CampView[]) => (
-    <div className="grid min-w-0 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="camp-grid">
       {liste.map((camp) => (
         <CampCard key={camp.id} camp={camp} tekst={tekst} visNotat={visNotat} />
       ))}

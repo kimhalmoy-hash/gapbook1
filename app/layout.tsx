@@ -1,20 +1,23 @@
 import type { Metadata } from "next";
-import { Fraunces, Outfit } from "next/font/google";
+import { Fredoka, Outfit } from "next/font/google";
 import { AnnonseStyring, SamtykkeKlikk } from "@/components/Samtykke";
 import { UTGIVER_ID, adsenseAktiv } from "@/lib/annonser.mjs";
 import { site } from "@/lib/katalog";
 import { CONSENT_DEFAULT_SCRIPT } from "@/lib/samtykke.mjs";
 import "./globals.css";
 
-const display = Fraunces({
+const display = Fredoka({
   variable: "--font-display",
   subsets: ["latin"],
-  axes: ["SOFT", "WONK", "opsz"],
+  weight: ["600", "700"],
+  display: "swap",
 });
 
 const body = Outfit({
   variable: "--font-body",
   subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
