@@ -206,8 +206,9 @@ test("plassene er merket Annonse / Annons / Advertisement", () => {
   assert.equal(ETIKETTER.en.annonse, "Advertisement");
 });
 
-test("enhet-ID-ene er tomme til AdSense-enhetene finnes, og utgiver-ID-en stemmer med ads.txt", () => {
-  assert.deepEqual(ENHET_IDER, { H: "", R: "" });
+test("enhet-ID-ene er de opprettede AdSense-enhetene (H horisontal, R rektangel), og utgiver-ID-en stemmer med ads.txt", () => {
+  assert.deepEqual(ENHET_IDER, { H: "1884366532", R: "5245705669" });
+  for (const id of Object.values(ENHET_IDER)) assert.match(id, /^\d{10}$/);
   assert.equal(UTGIVER_ID, "pub-5902367729233688");
 });
 

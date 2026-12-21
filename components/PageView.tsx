@@ -80,7 +80,7 @@ export function PageView({ rute }: { rute: Rute }) {
             <Landvelger valg={land} />
             {adsenseAktiv() ? (
               <p className="mt-6 text-sm">
-                <a id="samtykkeinnstillinger" className="text-pine hover:underline" href="#samtykkeinnstillinger">{ETIKETTER[side.spraakKode === "de" || side.spraakKode === "sv" ? side.spraakKode : "en"].samtykke}</a>
+                <a id="samtykkeinnstillinger" className="text-pine hover:underline" href="#samtykkeinnstillinger">{ETIKETTER[side.spraakKode?.startsWith("de") ? "de" : side.spraakKode?.startsWith("sv") ? "sv" : "en"].samtykke}</a>
               </p>
             ) : null}
           </div>
