@@ -54313,5 +54313,43 @@
     "status": "verifisert",
     "kategori": "overnatting",
     "notat": "Overnattingsleir på skolens område (10–12 og 13–16 år). Datoer med 2027 og pris står på arrangørens egen side. Runde 69."
+  },
+  {
+    "id": "dltc-summer-junior-english-dun-laoghaire-sommer2027-u27",
+    "tittel": "Summer Junior English 2027 – Dún Laoghaire (engelsk for tenåringer)",
+    "tilbyder": "DLTC English Language School",
+    "tilbyderUrl": "https://dltc.ie/",
+    "url": "https://dltc.ie/summer-junior-english-course-ireland/",
+    "type": "språkleir",
+    "sesong": "sommer2027",
+    "uke": 26,
+    "datoFra": "2027-06-28",
+    "datoTil": "2027-08-07",
+    "alderFra": 12,
+    "alderTil": 17,
+    "prisNok": null,
+    "prisNotat": "Fra 635 EUR for to uker (kurs SJC uten innkvartering); 1115 EUR (SJB) og 1985 EUR (SJA med vertsfamilie) for to uker. Tre uker fra 945 EUR.",
+    "by": "Dún Laoghaire",
+    "kommune": "Dún Laoghaire-Rathdown",
+    "fylke": "Dublin",
+    "land": "IE",
+    "status": "verifisert",
+    "notat": "Engelskkurs for tenåringer 12–17 år i Dún Laoghaire, Dublin, med timer mandag–fredag 09.00–12.20 og aktiviteter i ulike pakker. Kan bookes i 2–5 uker innenfor perioden 28. juni–7. august 2027 (årstallet står ved datoene). Pris fra 635 EUR for to uker. Runde 72.",
+    "kildeSjekket": "2026-12-23",
+    "lenkestatus": "ok",
+    "dod": false,
+    "pameldingStatus": null,
+    "pameldingApner": null,
+    "fremhevet": false,
+    "demo": false,
+    "region": "IE-D",
+    "regionNavn": "Dublin",
+    "valuta": "EUR",
+    "prisBelop": 635,
+    "gratis": false,
+    "sprak": [
+      "en"
+    ],
+    "kategori": "språk"
   }
 ]
