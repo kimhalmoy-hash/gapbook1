@@ -57,7 +57,7 @@ function validerLeirer(leirer) {
     krev(erUrl(e.url), `${hvem}: url må være http(s)`);
     krev(e.tilbyderUrl == null || erUrl(e.tilbyderUrl), `${hvem}: tilbyderUrl må være URL eller null`);
     krev(!erHoopit(e.url) && !erHoopit(e.tilbyderUrl), `${hvem}: Hoopit-lenke er ikke tillatt`);
-    krev(sesongDeler(e.sesong), `${hvem}: sesong må være vinter|sommer|host|paske|halvterm + år`);
+    krev(sesongDeler(e.sesong), `${hvem}: sesong må være vinter|sommer|host|paske|halvterm|jul + år`);
     const uker = ukeListe(e.uke);
     krev(uker.length > 0, `${hvem}: uke kan ikke leses (${JSON.stringify(e.uke)})`);
     krev(e.datoFra == null || erDato(e.datoFra), `${hvem}: datoFra`);
