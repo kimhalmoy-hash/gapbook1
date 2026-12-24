@@ -37,6 +37,24 @@ test("halvterm2027 er en gyldig sesong", () => {
   }
 });
 
+test("jul2027 er en gyldig sesong", () => {
+  assert.deepEqual(sesongDeler("jul2027"), { navn: "jul", aar: 2027 });
+  assert.equal(sesongDeler("halvterm2027").navn, "halvterm");
+  const rader = leirer.filter((rad) => rad.sesong === "jul2027");
+  assert.ok(rader.length >= 1, `forventet minst 1 jul2027-rad, fikk ${rader.length}`);
+  for (const rad of rader) {
+    assert.equal(gyldigIsoDato(rad.datoFra), true, `${rad.id}: ugyldig datoFra`);
+    assert.equal(gyldigIsoDato(rad.datoTil), true, `${rad.id}: ugyldig datoTil`);
+    assert.ok(rad.datoFra <= rad.datoTil, `${rad.id}: datoFra er etter datoTil`);
+    assert.equal(rad.datoFra.startsWith("2027-"), true, `${rad.id}: datoFra er ikke i 2027`);
+    assert.equal(rad.datoTil.startsWith("2027-"), true, `${rad.id}: datoTil er ikke i 2027`);
+    const kilde = rad.url;
+    assert.equal(typeof kilde, "string", `${rad.id}: mangler kilde-URL`);
+    assert.ok(kilde.trim() !== "", `${rad.id}: tom kilde-URL`);
+    assert.ok(kilde.startsWith("https://") || kilde.startsWith("http://"), `${rad.id}: kilde-URL må starte med http:// eller https://`);
+  }
+});
+
 test("bølge 1-ruter har data, og Irland er over gruppeterskelen", () => {
   const sider = tilbudSider(leirer);
   assert.equal(slugKollisjoner(sider).length, 0);
@@ -59,7 +77,7 @@ test("bølge 1-ruter har data, og Irland er over gruppeterskelen", () => {
   assert.equal(SEARCH_CONSOLE_VERIFISERT, false);
   assert.deepEqual(
     sider.filter((side) => side.indeks).map((side) => side.path),
-    ["/se/stockholm/", "/se/vastra-gotaland/", "/se/sodermanland/", "/se/dalarna/", "/se/ostergotland/", "/se/jonkoping/", "/de/nordrhein-westfalen/", "/de/bayern/", "/de/baden-wuerttemberg/", "/de/hessen/", "/de/niedersachsen/", "/de/rheinland-pfalz/", "/de/mecklenburg-vorpommern/", "/de/schleswig-holstein/", "/at/wien/", "/at/salzburg/", "/at/steiermark/", "/at/tirol/", "/at/niederoesterreich/", "/gb/england/", "/gb/scotland/", "/gb/wales/"],
+    ["/se/stockholm/", "/se/vastra-gotaland/", "/se/sodermanland/", "/se/dalarna/", "/se/ostergotland/", "/se/jonkoping/", "/de/nordrhein-westfalen/", "/de/bayern/", "/de/baden-wuerttemberg/", "/de/hessen/", "/de/niedersachsen/", "/de/rheinland-pfalz/", "/de/mecklenburg-vorpommern/", "/de/schleswig-holstein/", "/at/wien/", "/at/salzburg/", "/at/steiermark/", "/at/tirol/", "/at/niederoesterreich/", "/gb/england/", "/gb/scotland/", "/gb/northern-ireland/", "/gb/wales/"],
   );
 });
 
