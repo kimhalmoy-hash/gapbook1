@@ -40,6 +40,8 @@ export const INDEKSERBARE_HUBBER = [
   "/at/oberoesterreich/", // 10 arrangører, 35 rader, 34 verifiserte
   "/ie/dublin/", // 11, 90, 48
   "/ie/galway/", // 8, 33, 20
+  // Sluppet etter GO fra Idee 25.12.2026 kl. 10:46 (samme regel)
+  "/at/salzburg/", // 8 arrangører, 31 rader, 24 verifiserte
 ];
 
 /**
@@ -56,7 +58,6 @@ export const TILBAKEHOLDTE_HUBBER = [
   "/de/mecklenburg-vorpommern/", // #48, Idee GO 09.12, tilfelle b
   "/de/schleswig-holstein/", // #48, Idee GO 09.12, tilfelle b
   "/de/niedersachsen/", // #52, case b, Idee GO 10.12
-  "/at/salzburg/", // #55, case b
   "/at/tirol/", // #55, case b
   "/de/rheinland-pfalz/", // #60, case b, Idee GO 13.12
   "/se/vastra-gotaland/", // under terskel (Idee 16.12): 6 arrangører, 31 rader, 16 verifiserte; regel 21:22 krever >= 8, >= 30, >= 20
