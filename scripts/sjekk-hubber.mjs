@@ -42,6 +42,8 @@ export const INDEKSERBARE_HUBBER = [
   "/ie/galway/", // 8, 33, 20
   // Sluppet etter GO fra Idee 25.12.2026 kl. 10:46 (samme regel)
   "/at/salzburg/", // 8 arrangører, 31 rader, 24 verifiserte
+  // Sluppet etter GO fra Idee 25.12.2026 kl. 20:46 (samme regel)
+  "/se/vastra-gotaland/", // 10 tilbydere, 52 rader, 33 verifiserte
 ];
 
 /**
@@ -60,7 +62,6 @@ export const TILBAKEHOLDTE_HUBBER = [
   "/de/niedersachsen/", // #52, case b, Idee GO 10.12
   "/at/tirol/", // #55, case b
   "/de/rheinland-pfalz/", // #60, case b, Idee GO 13.12
-  "/se/vastra-gotaland/", // under terskel (Idee 16.12): 6 arrangører, 31 rader, 16 verifiserte; regel 21:22 krever >= 8, >= 30, >= 20
   "/se/sodermanland/", // under terskel (Idee 16.12): 4 arrangører, 15 rader, 12 verifiserte
 ];
 
