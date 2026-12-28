@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { CampCard } from "@/components/CampCard";
 import { HolidayIcon } from "@/components/Icons";
 import { FERIE_FARGE } from "@/lib/design";
@@ -44,6 +44,42 @@ export function HeroSearch({
   const [ferieEllerUke, setFerieEllerUke] = useState("");
   const [alder, setAlder] = useState("");
   const [visSok, setVisSok] = useState(false);
+  const [hydrert, setHydrert] = useState(false);
+
+  // W-003: les ?kommune=...&uke=...&alder=... ved lasting og ved tilbake/fram, slik at delte lenker gjenoppretter søket.
+  useEffect(() => {
+    const les = () => {
+      const params = new URLSearchParams(window.location.search);
+      const k = params.get("kommune") || "";
+      const u = params.get("uke") || "";
+      const a = params.get("alder") || "";
+      setKommune(k);
+      setAlder(a);
+      setFerieEllerUke(u ? `uke:${Number(u)}` : "");
+      setVisSok(Boolean(k || u || a));
+    };
+    les();
+    setHydrert(true);
+    window.addEventListener("popstate", les);
+    return () => window.removeEventListener("popstate", les);
+  }, []);
+
+  // Når treff vises på forsiden, legg alle valgte filtre i adressen.
+  useEffect(() => {
+    if (!hydrert || !visSok) return;
+    const params = new URLSearchParams(window.location.search);
+    if (kommune) params.set("kommune", kommune);
+    else params.delete("kommune");
+    if (ferieEllerUke.startsWith("uke:")) params.set("uke", ferieEllerUke.slice(4));
+    else params.delete("uke");
+    if (alder) params.set("alder", alder);
+    else params.delete("alder");
+    const q = params.toString();
+    const neste = `${window.location.pathname}${q ? `?${q}` : ""}${window.location.hash}`;
+    if (neste !== `${window.location.pathname}${window.location.search}${window.location.hash}`) {
+      window.history.replaceState(window.history.state, "", neste);
+    }
+  }, [hydrert, visSok, kommune, ferieEllerUke, alder]);
 
   const prefix = locale === "nb" ? "" : `/${locale}`;
 
@@ -53,6 +89,18 @@ export function HeroSearch({
     for (const c of leirer) sett.set(c.kommuneSlug, c.kommune);
     return [...sett.entries()].sort((a, b) => a[1].localeCompare(b[1], tekst.htmlLang));
   }, [leirer, skoleaarKommuner, tekst.htmlLang]);
+
+  // W-002: antall tilbud per kommune, slik at kommuner med tilbud kan vises først med antall.
+  const antallPerKommune = useMemo(() => {
+    const m = new Map<string, number>();
+    for (const c of leirer) m.set(c.kommuneSlug, (m.get(c.kommuneSlug) || 0) + 1);
+    return m;
+  }, [leirer]);
+  const kommunerMedTilbud = kommuner.filter(([slug]) => (antallPerKommune.get(slug) || 0) > 0);
+  const kommunerUtenTilbud = kommuner.filter(([slug]) => !(antallPerKommune.get(slug) || 0));
+
+  // W-004: ferier uten tilbud (høstferien) tas ikke med i søkeboksen før siden har tilbud.
+  const ferieValg = sesonger.filter((s) => s.antall > 0);
 
   const uker = useMemo(() => {
     const sett = new Set<number>();
@@ -121,6 +169,15 @@ export function HeroSearch({
       window.location.href = `${prefix}/${SESONG_STI[f]}/${q ? `?${q}` : ""}`;
       return;
     }
+    if (!visSok) {
+      // Ny historikkoppføring, slik at tilbake-knappen går tilbake til forsiden uten søk.
+      const params = new URLSearchParams();
+      if (kommune) params.set("kommune", kommune);
+      if (ferieEllerUke.startsWith("uke:")) params.set("uke", ferieEllerUke.slice(4));
+      if (alder) params.set("alder", alder);
+      const q = params.toString();
+      window.history.pushState(null, "", `${window.location.pathname}${q ? `?${q}` : ""}`);
+    }
     setVisSok(true);
   }
 
@@ -132,12 +189,34 @@ export function HeroSearch({
   const nullstillLabel = locale === "sv" ? "Rensa sökning" : locale === "en" ? "Reset search" : "Nullstill søk";
 
   const antallKommuner = new Set(leirer.map((c) => c.kommuneSlug)).size;
-  const antallTekst =
+  const standardTekst =
     locale === "sv"
       ? `${leirer.length} erbjudanden i ${antallKommuner} kommuner`
       : locale === "en"
         ? `${leirer.length} camps across ${antallKommuner} municipalities`
         : `${leirer.length} tilbud i ${antallKommuner} kommuner`;
+
+  // W-003: telleren følger valgene live.
+  const antallTekst = (() => {
+    if (!kommune && !ferieEllerUke && !alder) return standardTekst;
+    const n = treff.length;
+    const kommuneNavn = kommune ? kommuner.find(([slug]) => slug === kommune)?.[1] || kommune : "";
+    const tilbudOrd =
+      locale === "sv" ? (n === 1 ? "erbjudande" : "erbjudanden") : locale === "en" ? (n === 1 ? "camp" : "camps") : "tilbud";
+    const deler: string[] = [];
+    if (kommuneNavn) deler.push(locale === "en" ? `in ${kommuneNavn}` : `i ${kommuneNavn}`);
+    if (ferieEllerUke.startsWith("ferie:")) {
+      const f = ferieEllerUke.slice(6) as "host" | "vinter" | "paske" | "sommer";
+      const navn = FERIE_STANDARD[f]?.[locale] || "";
+      if (f === "sommer") deler.push(locale === "sv" ? "på sommaren" : locale === "en" ? "in summer" : "i sommerferien");
+      else if (f === "paske") deler.push(locale === "sv" ? "i påsken" : locale === "en" ? "at Easter" : "i påsken");
+      else deler.push(locale === "en" ? `in the ${navn.toLowerCase()}` : `i ${navn.toLowerCase()}n`);
+    } else if (ferieEllerUke.startsWith("uke:")) {
+      deler.push(`${locale === "sv" ? "vecka" : locale === "en" ? "week" : "uke"} ${ferieEllerUke.slice(4)}`);
+    }
+    if (alder) deler.push(locale === "sv" ? `för ${alder} år` : locale === "en" ? `for age ${alder}` : `for ${alder} år`);
+    return `${n} ${tilbudOrd}${deler.length ? " " + deler.join(" ") : ""}`;
+  })();
 
   const ferieRekkefolge: ("host" | "vinter" | "paske" | "sommer")[] = ["host", "vinter", "paske", "sommer"];
 
@@ -160,11 +239,20 @@ export function HeroSearch({
             onChange={(e) => setKommune(e.target.value)}
           >
             <option value="">{tekst.filters.all}</option>
-            {kommuner.map(([slug, navn]) => (
-              <option key={slug} value={slug}>
-                {navn}
-              </option>
-            ))}
+            <optgroup label={locale === "sv" ? "Kommuner med erbjudanden" : locale === "en" ? "Municipalities with camps" : "Kommuner med tilbud"}>
+              {kommunerMedTilbud.map(([slug, navn]) => (
+                <option key={slug} value={slug}>
+                  {navn} ({antallPerKommune.get(slug)})
+                </option>
+              ))}
+            </optgroup>
+            <optgroup label={locale === "sv" ? "Inga erbjudanden än" : locale === "en" ? "No camps yet" : "Ingen tilbud ennå"}>
+              {kommunerUtenTilbud.map(([slug, navn]) => (
+                <option key={slug} value={slug}>
+                  {navn}
+                </option>
+              ))}
+            </optgroup>
           </select>
         </div>
 
@@ -180,7 +268,7 @@ export function HeroSearch({
           >
             <option value="">{tekst.filters.all}</option>
             <optgroup label={tekst.seasonsTitle}>
-              {sesonger.map((s) => (
+              {ferieValg.map((s) => (
                 <option key={s.href} value={`ferie:${s.navn}`}>
                   {s.label}
                 </option>
@@ -196,7 +284,7 @@ export function HeroSearch({
           </select>
         </div>
 
-        <div className="hidden gap-1.5 sm:grid">
+        <div className="grid gap-1.5">
           <label htmlFor="hero-alder" className="font-display text-sm font-semibold text-ink">
             {tekst.filters.age}
           </label>
@@ -234,6 +322,12 @@ export function HeroSearch({
                 setFerieEllerUke("");
                 setAlder("");
                 setVisSok(false);
+                const params = new URLSearchParams(window.location.search);
+                params.delete("kommune");
+                params.delete("uke");
+                params.delete("alder");
+                const q = params.toString();
+                window.history.replaceState(window.history.state, "", `${window.location.pathname}${q ? `?${q}` : ""}${window.location.hash}`);
               }}
               className="btn-outline text-sm"
             >
