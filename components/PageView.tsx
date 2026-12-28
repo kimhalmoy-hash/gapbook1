@@ -8,11 +8,13 @@ import { Footer, Header, Landvelger, SetLang } from "@/components/Chrome";
 import { LogoMark } from "@/components/Icons";
 import { JsonLd } from "@/components/JsonLd";
 import { SesongGuide } from "@/components/SesongGuide";
+import { StarlinkVerve } from "@/components/StarlinkVerve";
 import { ETIKETTER, adsenseAktiv, annonsePlasser } from "@/lib/annonser.mjs";
 import { typeFarge, typeGruppeNokkel, typeVisningsNavn, utgiverTekst } from "@/lib/design";
 import { fyll, type Copy, type Locale } from "@/lib/i18n";
 import { indekserbar, jsonLd, mailto, modell, sammeSti, type CampView, type Rute } from "@/lib/katalog";
 import { landvelger } from "@/lib/landvelger.mjs";
+import { visStarlinkVerve } from "@/lib/starlink-verve.mjs";
 import { lesPersonvernMd, parsePersonvern, type Inline, type PersonvernBlokk } from "@/lib/personvern.mjs";
 
 export function PageView({ rute }: { rute: Rute }) {
@@ -148,6 +150,7 @@ export function PageView({ rute }: { rute: Rute }) {
           <Innhold side={side} plasser={plasser} />
         )}
       </main>
+      {visStarlinkVerve(rute, side) ? <StarlinkVerve /> : null}
       <Footer
         tekst={tekst}
         locale={rute.locale}
