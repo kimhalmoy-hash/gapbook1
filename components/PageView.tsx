@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { AnnonsePlass } from "@/components/AnnonsePlass";
 import { CampGrid } from "@/components/CampCard";
 import { CampDetail } from "@/components/CampDetail";
@@ -14,7 +15,7 @@ import { typeFarge, typeGruppeNokkel, typeVisningsNavn, utgiverTekst } from "@/l
 import { fyll, type Copy, type Locale } from "@/lib/i18n";
 import { indekserbar, jsonLd, mailto, modell, sammeSti, type CampView, type Rute } from "@/lib/katalog";
 import { landvelger } from "@/lib/landvelger.mjs";
-import { visStarlinkVerve } from "@/lib/starlink-verve.mjs";
+import { starlinkVerveAntall } from "@/lib/starlink-verve.mjs";
 import { lesPersonvernMd, parsePersonvern, type Inline, type PersonvernBlokk } from "@/lib/personvern.mjs";
 
 export function PageView({ rute }: { rute: Rute }) {
@@ -118,6 +119,8 @@ export function PageView({ rute }: { rute: Rute }) {
   }
 
   const prefix = rute.locale === "nb" ? "" : `/${rute.locale}`;
+  // Starlink-vervebokser: 0 på ikke-norske sider, 1 på korte og 2–3 på lange norske sider.
+  const starlink = starlinkVerveAntall(rute, side);
   const aktivSesong =
     rute.kind === "sesong" || rute.kind === "ferieUke" || rute.kind === "ferieKommune" || rute.kind === "fylke"
       ? rute.navn
@@ -139,18 +142,17 @@ export function PageView({ rute }: { rute: Rute }) {
       />
       <main className="mx-auto min-w-0 max-w-[1120px] px-4 py-8 sm:px-6 sm:py-10">
         {rute.kind === "hjem" ? (
-          <Hjem side={side} plasser={plasser} />
+          <Hjem side={side} plasser={plasser} starlink={starlink} />
         ) : rute.kind === "fremhevet" ? (
-          <FremhevetSide tekst={tekst} />
+          <FremhevetSide tekst={tekst} starlink={starlink} />
         ) : rute.kind === "personvern" ? (
-          <Personvern locale={rute.locale} />
+          <Personvern locale={rute.locale} starlink={starlink} />
         ) : rute.kind === "kommuner" ? (
-          <KommunerSide side={side} />
+          <KommunerSide side={side} starlink={starlink} />
         ) : (
-          <Innhold side={side} plasser={plasser} />
+          <Innhold side={side} plasser={plasser} starlink={starlink} />
         )}
       </main>
-      {visStarlinkVerve(rute, side) ? <StarlinkVerve /> : null}
       <Footer
         tekst={tekst}
         locale={rute.locale}
@@ -180,7 +182,7 @@ function heroTittelMedKorall(tittel: string) {
   );
 }
 
-function Hjem({ side, plasser }: { side: ReturnType<typeof modell>; plasser: string[] }) {
+function Hjem({ side, plasser, starlink }: { side: ReturnType<typeof modell>; plasser: string[]; starlink: number }) {
   const tekst = side.tekst;
   const locale = side.rute.locale;
   const prefix = locale === "nb" ? "" : `/${locale}`;
@@ -238,6 +240,7 @@ function Hjem({ side, plasser }: { side: ReturnType<typeof modell>; plasser: str
           locale={locale}
           sesonger={side.sesongLenker}
           skoleaarKommuner={side.skoleaarKommuner}
+          etterSok={<StarlinkVerve antall={starlink} plass="topp" />}
         />
       </section>
 
@@ -284,15 +287,14 @@ function Hjem({ side, plasser }: { side: ReturnType<typeof modell>; plasser: str
 
       {/* Arrangørbånd i marine med hvit tekst og gul knapp */}
       <Arrangor tekst={tekst} />
+      <StarlinkVerve antall={starlink} plass="midt" />
       <Tips tekst={tekst} />
+      <StarlinkVerve antall={starlink} plass="bunn" />
     </>
   );
 }
 
-function KommunerSide({ side }: { side: ReturnType<typeof modell> }) {
-  const locale = side.rute.locale;
-  const ukeOrd = locale === "sv" ? "v." : locale === "en" ? "w." : "uke";
-  const tilbudOrd = locale === "sv" ? "erbjudanden" : locale === "en" ? "camps" : "tilbud";
+function KommunerSide({ side, starlink }: { side: ReturnType<typeof modell>; starlink: number }) {
 
   return (
     <>
@@ -307,8 +309,35 @@ function KommunerSide({ side }: { side: ReturnType<typeof modell> }) {
       <h1 className="mt-4 font-display text-[34px] font-bold leading-tight text-ink sm:text-[48px]">{side.h1}</h1>
       <p className="mt-3 max-w-2xl text-base text-muted sm:text-lg">{side.ingress}</p>
 
+      <StarlinkVerve antall={starlink} plass="topp" />
+
+      {starlink >= 3 && side.skoleaarKommuner.length > 12 ? (
+        <>
+          <KommuneListe side={side} kommuner={side.skoleaarKommuner.slice(0, Math.ceil(side.skoleaarKommuner.length / 2))} />
+          <StarlinkVerve antall={starlink} plass="midt" />
+          <KommuneListe side={side} kommuner={side.skoleaarKommuner.slice(Math.ceil(side.skoleaarKommuner.length / 2))} />
+        </>
+      ) : (
+        <KommuneListe side={side} kommuner={side.skoleaarKommuner} />
+      )}
+      <StarlinkVerve antall={starlink} plass="bunn" />
+    </>
+  );
+}
+
+function KommuneListe({
+  side,
+  kommuner,
+}: {
+  side: ReturnType<typeof modell>;
+  kommuner: ReturnType<typeof modell>["skoleaarKommuner"];
+}) {
+  const locale = side.rute.locale;
+  const ukeOrd = locale === "sv" ? "v." : locale === "en" ? "w." : "uke";
+  const tilbudOrd = locale === "sv" ? "erbjudanden" : locale === "en" ? "camps" : "tilbud";
+  return (
       <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {side.skoleaarKommuner.map((k) => {
+        {kommuner.map((k) => {
           const uker = [
             k.vinter ? `Vinter: ${ukeOrd} ${k.vinter}` : null,
             k.sommer ? `Sommer: ${ukeOrd} ${k.sommer}` : null,
@@ -335,7 +364,6 @@ function KommunerSide({ side }: { side: ReturnType<typeof modell> }) {
           );
         })}
       </ul>
-    </>
   );
 }
 
@@ -395,13 +423,23 @@ function PersonvernBlokkVisning({ blokk }: { blokk: PersonvernBlokk }) {
   );
 }
 
-function Personvern({ locale }: { locale: Locale }) {
+function Personvern({ locale, starlink = 0 }: { locale: Locale; starlink?: number }) {
   const blokker = parsePersonvern(lesPersonvernMd(locale));
+  // Boksene legges mellom avsnitt: etter innledningen, omtrent midtveis og etter siste avsnitt.
+  const forsteH2 = blokker.findIndex((b) => b.type === "h2");
+  const etterIntro = forsteH2 > 0 ? forsteH2 : Math.min(2, blokker.length);
+  const midt = etterIntro + Math.ceil((blokker.length - etterIntro) / 2);
   return (
     <div className="max-w-2xl text-base sm:text-lg">
       {blokker.map((blokk, i) => (
-        <PersonvernBlokkVisning key={i} blokk={blokk} />
+        <div key={i}>
+          {i === etterIntro ? <StarlinkVerve antall={starlink} plass="topp" /> : null}
+          {i === midt && midt !== etterIntro ? <StarlinkVerve antall={starlink} plass="midt" /> : null}
+          <PersonvernBlokkVisning blokk={blokk} />
+        </div>
       ))}
+      {etterIntro >= blokker.length ? <StarlinkVerve antall={starlink} plass="topp" /> : null}
+      <StarlinkVerve antall={starlink} plass="bunn" />
     </div>
   );
 }
@@ -419,7 +457,7 @@ function SommerKilder({ kilder }: { kilder: { href: string; label: string }[] })
   );
 }
 
-function Innhold({ side, plasser }: { side: ReturnType<typeof modell>; plasser: string[] }) {
+function Innhold({ side, plasser, starlink }: { side: ReturnType<typeof modell>; plasser: string[]; starlink: number }) {
   const tekst = side.tekst;
   const erDetalj = side.rute.kind === "leir";
   const brukFilterPanel =
@@ -452,6 +490,7 @@ function Innhold({ side, plasser }: { side: ReturnType<typeof modell>; plasser: 
     return (
       <>
         <CampDetail camp={camp} crumbs={side.crumbs} tekst={tekst} locale={side.rute.locale} />
+        <StarlinkVerve antall={starlink} plass="topp" />
         {side.flereTilbud[0] ? <FlereTilbud seksjon={{ ...side.flereTilbud[0], leirer: sorterFlere(side.flereTilbud[0].leirer) }} /> : null}
         <AnnonsePlass navn="R-1" plasser={plasser} tekst={tekst} />
         {side.flereTilbud[1] ? <FlereTilbud seksjon={{ ...side.flereTilbud[1], leirer: sorterFlere(side.flereTilbud[1].leirer) }} /> : null}
@@ -497,7 +536,8 @@ function Innhold({ side, plasser }: { side: ReturnType<typeof modell>; plasser: 
         </p>
       ) : null}
       {side.ingress ? <p className="mt-4 max-w-2xl text-base text-muted sm:text-lg">{side.ingress}</p> : null}
-      {side.regionKalender ? <RegionKalender kalender={side.regionKalender} kilde={tekst.source} /> : null}
+      <StarlinkVerve antall={starlink} plass="topp" />
+      {side.regionKalender ? <RegionKalender kalender={side.regionKalender} kilde={tekst.source} starlink={starlink} /> : null}
       {side.skoleruteKort ? (
         <section className="ticket mt-8 p-6">
           <h2 className="font-display text-2xl font-bold text-ink">{tekst.holidayHeading}</h2>
@@ -586,7 +626,10 @@ function Innhold({ side, plasser }: { side: ReturnType<typeof modell>; plasser: 
       <AnnonsePlass navn="R-2" plasser={plasser} tekst={tekst} />
       {side.rute.kind === "sesong" ? <SesongGuide rute={side.rute} /> : null}
       <Tips tekst={tekst} />
+      {/* Regionskalenderen har sin egen midterste boks inne i kalenderen. */}
+      {side.regionKalender ? null : <StarlinkVerve antall={starlink} plass="midt" />}
       <Arrangor tekst={tekst} />
+      <StarlinkVerve antall={starlink} plass="bunn" />
     </>
   );
 }
@@ -658,10 +701,14 @@ function KalenderLand({
 function RegionKalender({
   kalender,
   kilde,
+  starlink = 0,
 }: {
   kalender: NonNullable<ReturnType<typeof modell>["regionKalender"]>;
   kilde: string;
+  starlink?: number;
 }) {
+  // Midterste boks på lange regionskalendere: etter omtrent halvparten av kommunene.
+  const midtEtter = Math.ceil(kalender.kommuner.length / 2);
   return (
     <div className="mt-8 grid gap-8">
       <section>
@@ -679,8 +726,10 @@ function RegionKalender({
           ))}
         </ul>
       </section>
-      {kalender.kommuner.map((kommune) => (
-        <section key={kommune.navn}>
+      {kalender.kommuner.map((kommune, i) => (
+        <Fragment key={kommune.navn}>
+        {i === midtEtter && i > 0 ? <StarlinkVerve antall={starlink} plass="midt" /> : null}
+        <section>
           <h2 className="font-display text-2xl font-bold text-ink">
             {kommune.href ? <a className="hover:underline" href={kommune.href}>{kommune.navn}</a> : kommune.navn}
           </h2>
@@ -697,6 +746,7 @@ function RegionKalender({
             ))}
           </ul>
         </section>
+        </Fragment>
       ))}
     </div>
   );

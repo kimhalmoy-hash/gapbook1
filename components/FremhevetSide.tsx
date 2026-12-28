@@ -1,11 +1,14 @@
 import { mailto } from "@/lib/katalog";
+import { StarlinkVerve } from "@/components/StarlinkVerve";
 import type { Copy } from "@/lib/i18n";
 
-export function FremhevetSide({ tekst }: { tekst: Copy }) {
+export function FremhevetSide({ tekst, starlink = 0 }: { tekst: Copy; starlink?: number }) {
   return (
     <div className="max-w-3xl">
       <h1 className="font-display text-[34px] font-bold leading-tight text-ink sm:text-[48px]">{tekst.featuredH1}</h1>
       <p className="mt-4 text-lg text-muted">{tekst.featuredIntro}</p>
+
+      <StarlinkVerve antall={starlink} plass="topp" />
 
       <section className="mt-10 rounded-[22px] border-[2.5px] border-ink bg-card p-6">
         <h2 className="font-display text-2xl font-bold text-ink">{tekst.featuredGetTitle}</h2>

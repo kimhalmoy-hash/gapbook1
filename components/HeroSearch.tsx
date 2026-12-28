@@ -30,12 +30,15 @@ export function HeroSearch({
   locale,
   sesonger,
   skoleaarKommuner,
+  etterSok,
 }: {
   leirer: CampView[];
   tekst: Copy;
   locale: Locale;
   sesonger: SesongLenke[];
   skoleaarKommuner: KommuneInfo[];
+  /** Valgfritt innhold rett etter søket og før «Skoleåret» (Starlink-verveboksen på norsk forside). */
+  etterSok?: React.ReactNode;
 }) {
   const [kommune, setKommune] = useState("");
   const [ferieEllerUke, setFerieEllerUke] = useState("");
@@ -248,6 +251,8 @@ export function HeroSearch({
           )}
         </section>
       ) : null}
+
+      {etterSok}
 
       {/* «Skoleåret 2026/27»: fire ferieblokker i hver sin farge */}
       <section className="mt-[52px]">
