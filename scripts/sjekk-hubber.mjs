@@ -44,6 +44,8 @@ export const INDEKSERBARE_HUBBER = [
   "/at/salzburg/", // 8 arrangører, 31 rader, 24 verifiserte
   // Sluppet etter GO fra Idee 25.12.2026 kl. 20:46 (samme regel)
   "/se/vastra-gotaland/", // 10 tilbydere, 52 rader, 33 verifiserte
+  // Sluppet etter GO fra Idee for kveldspubliseringen 28.12.2026 kl. 20:30 (samme regel)
+  "/ie/cork/", // 12 arrangører, 37 rader, 20 verifiserte
 ];
 
 /**
