@@ -457,6 +457,108 @@ function SommerKilder({ kilder }: { kilder: { href: string; label: string }[] })
   );
 }
 
+/** Sammenfoldet kommuneliste («Kommuner med fri …») som står under kortene på ferie- og ukesider. */
+function FerieListeSeksjon({
+  side,
+  sammenfoldet,
+}: {
+  side: ReturnType<typeof modell>;
+  sammenfoldet: boolean;
+}) {
+  const tekst = side.tekst;
+  const locale = side.rute.locale;
+  if (!side.ferieListe.length && !side.ferieListeMerknad) return null;
+  const liste = (
+    <ul className="mt-4 grid gap-2.5 sm:grid-cols-2">
+      {side.ferieListe.map((f) => (
+        <li key={`${f.href || f.kommune}-${f.label}`} className="rounded-[16px] border-2 border-ink bg-card px-4 py-3 text-sm">
+          {f.href ? (
+            <a className="font-display font-bold text-ink hover:underline" href={f.href}>{f.kommune}</a>
+          ) : (
+            <span className="font-display font-bold text-ink">{f.kommune}</span>
+          )}
+          <span className="text-muted">
+            {" "}· {f.label}: {f.dato}
+            {f.uker ? ` (${fyll(tekst.week, { nr: f.uker })})` : ""}
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+  const merknad = side.ferieListeMerknad ? <p className="mt-4 max-w-3xl text-sm text-muted">{side.ferieListeMerknad}</p> : null;
+  if (!sammenfoldet) {
+    return (
+      <section className="mt-8">
+        {side.ferieOverskrift ? <h2 className="font-display text-2xl font-bold text-ink">{side.ferieOverskrift}</h2> : null}
+        {side.ferieListe.length ? liste : null}
+        {merknad}
+      </section>
+    );
+  }
+  const visTekst =
+    locale === "sv"
+      ? "Visa skolkalendern för alla kommuner (" + side.ferieListe.length + ")"
+      : locale === "en"
+        ? "Show the school calendar for all municipalities (" + side.ferieListe.length + ")"
+        : "Vis skoleruta for alle kommuner (" + side.ferieListe.length + ")";
+  return (
+    <details className="group mt-10 rounded-[22px] border-2 border-ink bg-card px-5 py-4" data-skolerute-liste>
+      <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-3 font-display text-lg font-bold text-ink [&::-webkit-details-marker]:hidden">
+        <span>{visTekst}</span>
+        <span aria-hidden="true" className="text-2xl leading-none transition-transform group-open:rotate-45">+</span>
+      </summary>
+      {side.ferieOverskrift ? <h2 className="mt-4 font-display text-xl font-bold text-ink">{side.ferieOverskrift}</h2> : null}
+      {liste}
+      {merknad}
+    </details>
+  );
+}
+
+const MAANED_LANG: Record<string, Record<string, string>> = {
+  nb: { "jan.": "januar", "feb.": "februar", "mars": "mars", "apr.": "april", "mai": "mai", "juni": "juni", "juli": "juli", "aug.": "august", "sep.": "september", "okt.": "oktober", "nov.": "november", "des.": "desember" },
+};
+
+/** «22. feb. 2027–26. feb. 2027» → «22.–26. februar»; «24. feb. 2027–2. mars 2027» → «24. februar–2. mars». Andre språk: bare fjern årstall. */
+function kortFerieDato(dato: string, locale: string): string {
+  const deler = dato.split("–").map((d) => d.trim());
+  const parse = (d: string) => {
+    const m = d.match(/^(\d+)\.?\s*([^\s\d]+)\s*(\d{4})?$/);
+    return m ? { dag: m[1], mnd: m[2] } : null;
+  };
+  if (locale !== "nb") return dato.replace(/\s\d{4}/g, "");
+  const a = parse(deler[0]);
+  const b = deler[1] ? parse(deler[1]) : null;
+  if (!a) return dato.replace(/\s\d{4}/g, "");
+  const lang = (m: string) => MAANED_LANG.nb[m] || m;
+  if (!b) return `${a.dag}. ${lang(a.mnd)}`;
+  if (a.mnd === b.mnd) return `${a.dag}.–${b.dag}. ${lang(a.mnd)}`;
+  return `${a.dag}. ${lang(a.mnd)}–${b.dag}. ${lang(b.mnd)}`;
+}
+
+/** Én linje per kommune med ferieuka, f.eks. «Trondheim har vinterferie i uke 8 (22.–26. februar)». Vises når kommunen er valgt i filteret. */
+function kommuneFerieLinjer(side: ReturnType<typeof modell>): Record<string, string> | undefined {
+  const rute = side.rute;
+  if (rute.kind !== "sesong" && rute.kind !== "ferieUke") return undefined;
+  if (rute.navn === "sommer" || rute.navn === "host") return undefined;
+  const locale = rute.locale;
+  const ferie =
+    rute.navn === "vinter"
+      ? locale === "sv" ? "sportlov" : locale === "en" ? "its winter break" : "vinterferie"
+      : locale === "sv" ? "påsklov" : locale === "en" ? "its Easter break" : "påskeferie";
+  const ut: Record<string, string> = {};
+  for (const f of side.ferieListe) {
+    if (!f.slug) continue;
+    const dato = kortFerieDato(f.dato, locale);
+    const ukeOrd = locale === "sv" ? "vecka" : locale === "en" ? "week" : "uke";
+    if (locale === "en") {
+      ut[f.slug] = f.kommune + " has " + ferie + (f.uker ? " in " + ukeOrd + " " + f.uker : "") + (dato ? " (" + dato + ")" : "");
+    } else {
+      ut[f.slug] = f.kommune + " har " + ferie + (f.uker ? " i " + ukeOrd + " " + f.uker : "") + (dato ? " (" + dato + ")" : "");
+    }
+  }
+  return ut;
+}
+
 function Innhold({ side, plasser, starlink }: { side: ReturnType<typeof modell>; plasser: string[]; starlink: number }) {
   const tekst = side.tekst;
   const erDetalj = side.rute.kind === "leir";
@@ -469,6 +571,12 @@ function Innhold({ side, plasser, starlink }: { side: ReturnType<typeof modell>;
       side.rute.kind === "ferieKommune" ||
       side.rute.kind === "skoleruta") &&
     side.leirer.length >= 2;
+
+  // W-001: på ferie- og ukesider med tilbud står filter og kort rett under intro, og kommunelisten flyttes under kortene (sammenfoldet).
+  const flyttFerieListe =
+    side.ferieListe.length > 0 &&
+    side.leirer.length > 0 &&
+    (side.rute.kind === "sesong" || side.rute.kind === "ferieUke");
 
   if (erDetalj && side.leirer[0]) {
     const camp = side.leirer[0];
@@ -574,25 +682,8 @@ function Innhold({ side, plasser, starlink }: { side: ReturnType<typeof modell>;
           </p>
         </section>
       ) : null}
-      {side.ferieListe.length ? (
-        <section className="mt-8">
-          <h2 className="font-display text-2xl font-bold text-ink">{side.ferieOverskrift}</h2>
-          <ul className="mt-4 grid gap-2.5 sm:grid-cols-2">
-            {side.ferieListe.map((f) => (
-              <li key={`${f.href || f.kommune}-${f.label}`} className="rounded-[16px] border-2 border-ink bg-card px-4 py-3 text-sm">
-                {f.href ? (
-                  <a className="font-display font-bold text-ink hover:underline" href={f.href}>{f.kommune}</a>
-                ) : (
-                  <span className="font-display font-bold text-ink">{f.kommune}</span>
-                )}
-                <span className="text-muted">
-                  {" "}· {f.label}: {f.dato}
-                  {f.uker ? ` (${fyll(tekst.week, { nr: f.uker })})` : ""}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </section>
+      {!flyttFerieListe && (side.ferieListe.length || side.ferieListeMerknad) ? (
+        <FerieListeSeksjon side={side} sammenfoldet={false} />
       ) : null}
 
       <AnnonsePlass navn="H-1" plasser={plasser} tekst={tekst} />
@@ -605,6 +696,8 @@ function Innhold({ side, plasser, starlink }: { side: ReturnType<typeof modell>;
               tekst={tekst}
               locale={side.rute.locale}
               midtISlot={<AnnonsePlass navn="H-3" plasser={plasser} tekst={tekst} />}
+              kommuneFerie={kommuneFerieLinjer(side)}
+              filterKommuner={side.filterKommuner}
             />
           ) : (
             <CampGrid
@@ -622,6 +715,8 @@ function Innhold({ side, plasser, starlink }: { side: ReturnType<typeof modell>;
           </div>
         )}
       </section>
+
+      {flyttFerieListe ? <FerieListeSeksjon side={side} sammenfoldet /> : null}
 
       <AnnonsePlass navn="R-2" plasser={plasser} tekst={tekst} />
       {side.rute.kind === "sesong" ? <SesongGuide rute={side.rute} /> : null}

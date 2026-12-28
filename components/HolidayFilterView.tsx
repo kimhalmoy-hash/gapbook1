@@ -13,11 +13,17 @@ export function HolidayFilterView({
   tekst,
   locale,
   midtISlot,
+  kommuneFerie,
+  filterKommuner,
 }: {
   leirer: CampView[];
   tekst: Copy;
   locale: Locale;
   midtISlot?: React.ReactNode;
+  /** Ferieuke per kommune (slug → linje), vises over kortene når kommunen er valgt. */
+  kommuneFerie?: Record<string, string>;
+  /** Alle kjente kommuner (også uten tilbud), med fylke og skolerute-lenke. */
+  filterKommuner?: { slug: string; navn: string; fylke: string | null; skoleruteHref: string | null }[];
 }) {
   const [kommune, setKommune] = useState("");
   const [uke, setUke] = useState("");
@@ -64,8 +70,33 @@ export function HolidayFilterView({
   const kommuner = useMemo(() => {
     const sett = new Map<string, string>();
     for (const c of leirer) sett.set(c.kommuneSlug, c.kommune);
+    // W-002: valgt ?kommune= skal vises i feltet også når kommunen har 0 tilbud på denne siden.
+    if (kommune && !sett.has(kommune)) {
+      const kjent = filterKommuner?.find((k) => k.slug === kommune);
+      if (kjent) sett.set(kjent.slug, kjent.navn);
+    }
     return [...sett.entries()].sort((a, b) => a[1].localeCompare(b[1], tekst.htmlLang));
-  }, [leirer, tekst.htmlLang]);
+  }, [leirer, tekst.htmlLang, kommune, filterKommuner]);
+
+  const antallPerKommune = useMemo(() => {
+    const m = new Map<string, number>();
+    for (const c of leirer) m.set(c.kommuneSlug, (m.get(c.kommuneSlug) || 0) + 1);
+    return m;
+  }, [leirer]);
+
+  const valgtKommuneInfo = kommune ? filterKommuner?.find((k) => k.slug === kommune) || null : null;
+  const valgtKommuneUtenTilbud = Boolean(kommune && valgtKommuneInfo && !antallPerKommune.get(kommune));
+  const kommuneFerieLinje = kommune && kommuneFerie ? kommuneFerie[kommune] || null : null;
+
+  const naermeste = useMemo(() => {
+    if (!valgtKommuneUtenTilbud || !valgtKommuneInfo?.fylke || !filterKommuner) return [];
+    const fylkePerSlug = new Map(filterKommuner.map((k) => [k.slug, k.fylke]));
+    return [...antallPerKommune.entries()]
+      .filter(([slug]) => slug !== kommune && fylkePerSlug.get(slug) === valgtKommuneInfo.fylke)
+      .map(([slug, antall]) => ({ slug, antall, navn: filterKommuner.find((k) => k.slug === slug)?.navn || slug }))
+      .sort((a, b) => b.antall - a.antall || a.navn.localeCompare(b.navn, tekst.htmlLang))
+      .slice(0, 5);
+  }, [valgtKommuneUtenTilbud, valgtKommuneInfo, filterKommuner, antallPerKommune, kommune, tekst.htmlLang]);
 
   const uker = useMemo(() => {
     const sett = new Set<number>();
@@ -190,7 +221,7 @@ export function HolidayFilterView({
       </div>
 
       {/* Kommune */}
-      {kommuner.length > 1 ? (
+      {kommuner.length > 1 || (kommune && kommuner.some(([slug]) => slug === kommune)) ? (
         <div className="mt-4 grid gap-1.5">
           <label htmlFor="filter-kommune" className="font-display text-sm font-semibold text-ink">
             {tekst.filters.place}
@@ -328,6 +359,11 @@ export function HolidayFilterView({
 
       {/* Høyre: antall treff, sortering og kort i rutenett */}
       <div className="min-w-0">
+        {kommuneFerieLinje ? (
+          <p className="mb-4 rounded-[16px] border-2 border-ink bg-paper-2 px-4 py-3 font-display text-base font-semibold text-ink" data-kommune-ferie>
+            {kommuneFerieLinje}
+          </p>
+        ) : null}
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
           <p className="font-display text-lg font-bold text-ink" aria-live="polite">
             {tekst.filters.count.replace("{n}", String(filtrert.length))}
@@ -373,6 +409,55 @@ export function HolidayFilterView({
               </div>
             )}
           </>
+        ) : valgtKommuneUtenTilbud && valgtKommuneInfo ? (
+          <div className="rounded-[22px] border-2 border-ink bg-paper-2 p-6" data-tom-kommune>
+            <p className="font-display text-lg font-bold text-ink">
+              {locale === "sv"
+                ? `Inga erbjudanden registrerade i ${valgtKommuneInfo.navn} än.`
+                : locale === "en"
+                  ? `No camps registered in ${valgtKommuneInfo.navn} yet.`
+                  : `Ingen tilbud registrert i ${valgtKommuneInfo.navn} ennå.`}
+            </p>
+            {naermeste.length ? (
+              <div className="mt-4">
+                <p className="text-sm font-medium text-ink">
+                  {locale === "sv"
+                    ? `Kommuner med erbjudanden i ${valgtKommuneInfo.fylke}:`
+                    : locale === "en"
+                      ? `Municipalities with camps in ${valgtKommuneInfo.fylke}:`
+                      : `Kommuner med tilbud i ${valgtKommuneInfo.fylke}:`}
+                </p>
+                <ul className="mt-2 flex flex-wrap gap-2">
+                  {naermeste.map((k) => (
+                    <li key={k.slug}>
+                      <a
+                        href={`?kommune=${encodeURIComponent(k.slug)}`}
+                        className="inline-flex min-h-[40px] items-center rounded-full border-2 border-ink bg-card px-4 py-1 font-display text-sm font-semibold text-ink hover:bg-paper"
+                      >
+                        {k.navn} ({k.antall})
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+            <div className="mt-4 flex flex-wrap items-center gap-3">
+              {valgtKommuneInfo.skoleruteHref ? (
+                <a href={valgtKommuneInfo.skoleruteHref} className="font-display text-sm font-bold text-ink underline">
+                  {locale === "sv"
+                    ? `Se skolkalendern och lovveckorna för ${valgtKommuneInfo.navn}`
+                    : locale === "en"
+                      ? `See the school calendar and holiday weeks for ${valgtKommuneInfo.navn}`
+                      : `Se skoleruta og ferieukene for ${valgtKommuneInfo.navn}`}
+                </a>
+              ) : null}
+              {aktiveFiltre > 0 ? (
+                <button type="button" onClick={nullstill} className="btn-outline text-sm">
+                  {labels.nullstill}
+                </button>
+              ) : null}
+            </div>
+          </div>
         ) : (
           <div className="rounded-[22px] border-2 border-ink bg-paper-2 p-6 text-center">
             <p className="font-display text-lg font-bold text-ink">{tekst.empty}</p>
