@@ -4,6 +4,7 @@ import { rensTrinnITittel, statusMerke, typeFarge, typeVisningsNavn } from "@/li
 import type { Copy, Locale } from "@/lib/i18n";
 import type { CampView } from "@/lib/katalog";
 import { prisVisning } from "@/lib/pure.mjs";
+import { alderMerking, alderStatus } from "@/lib/filter.mjs";
 
 function localeFraCopy(tekst: Copy): Locale {
   if (tekst.htmlLang === "sv") return "sv";
@@ -11,7 +12,7 @@ function localeFraCopy(tekst: Copy): Locale {
   return "nb";
 }
 
-export function CampCard({ camp, tekst }: { camp: CampView; tekst: Copy; visNotat?: boolean }) {
+export function CampCard({ camp, tekst, alderFilter = "" }: { camp: CampView; tekst: Copy; visNotat?: boolean; alderFilter?: string }) {
   const locale = localeFraCopy(tekst);
   const farge = typeFarge(camp.typeSlug);
   const typeNavn = typeVisningsNavn(camp.typeSlug, camp.typeLabel, locale);
@@ -19,7 +20,8 @@ export function CampCard({ camp, tekst }: { camp: CampView; tekst: Copy; visNota
   const { tittel } = rensTrinnITittel(camp.tittel, camp.alderLabel);
   const pris = prisVisning(camp.prisLabel, camp.prisNotat, tekst.priceMissing);
   const seTilbudet = locale === "sv" ? "Se erbjudandet" : locale === "en" ? "View camp" : "Se tilbudet";
-  const alderTekst = camp.alderLabel || tekst.ageMissing;
+  const alderTekst = camp.alderAvledet || camp.alderLabel || tekst.ageMissing;
+  const visUkjentAlder = Boolean(alderFilter) && alderStatus(camp, alderFilter) === "ukjent";
   const erForventet = status.kode === "forventet";
 
   return (
@@ -84,6 +86,12 @@ export function CampCard({ camp, tekst }: { camp: CampView; tekst: Copy; visNota
           <dd>{alderTekst}</dd>
         </div>
       </dl>
+
+      {visUkjentAlder ? (
+        <p className="mt-3 rounded-[12px] border-2 border-dashed border-ink bg-paper-2 px-3 py-2 text-sm font-semibold text-ink" data-alder-ukjent>
+          {alderMerking(locale)}
+        </p>
+      ) : null}
 
       {/* Sone 4: Bunn over 2px stiplet linje — pris stor (eller liten for Forventet 2027) + marine knapp */}
       <div className="dashed-divider mt-auto flex flex-wrap items-end justify-between gap-3 pt-4 mt-5">

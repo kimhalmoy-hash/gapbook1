@@ -6,6 +6,7 @@ import { HolidayIcon } from "@/components/Icons";
 import { FERIE_FARGE } from "@/lib/design";
 import type { Copy, Locale } from "@/lib/i18n";
 import type { CampView, SideModell } from "@/lib/katalog";
+import { alderHjelp, alderStatus, fasettTekst, tilbudOrd, utenAlderTekst } from "@/lib/filter.mjs";
 
 type KommuneInfo = SideModell["skoleaarKommuner"][number];
 type SesongLenke = SideModell["sesongLenker"][number];
@@ -132,31 +133,67 @@ export function HeroSearch({
       .slice(0, 3);
   }, [leirer, nesteSesong]);
 
+  const passer = (c: CampView, k: string, tid: string, a: string) => {
+    if (k && c.kommuneSlug !== k) return false;
+    if (tid.startsWith("ferie:")) {
+      const f = tid.slice(6);
+      if (!c.sesonger.some((s) => s.startsWith(f)) && !c.sesong.startsWith(f)) return false;
+    } else if (tid.startsWith("uke:")) {
+      const u = Number(tid.slice(4));
+      if (!c.uker.some((nokkel) => Number(nokkel.split("-")[1]) === u)) return false;
+    }
+    return alderStatus(c, a) !== "nei";
+  };
+
   const treff = useMemo(() => {
-    return leirer.filter((c) => {
+    const ut = leirer.filter((c) => {
       if (kommune && c.kommuneSlug !== kommune) return false;
-      if (ferieEllerUke) {
-        if (ferieEllerUke.startsWith("ferie:")) {
-          const f = ferieEllerUke.slice(6);
-          if (!c.sesonger.some((s) => s.startsWith(f)) && !c.sesong.startsWith(f)) return false;
-        } else if (ferieEllerUke.startsWith("uke:")) {
-          const u = Number(ferieEllerUke.slice(4));
-          if (!c.uker.some((nokkel) => Number(nokkel.split("-")[1]) === u)) return false;
-        }
+      if (ferieEllerUke.startsWith("ferie:")) {
+        const f = ferieEllerUke.slice(6);
+        if (!c.sesonger.some((s) => s.startsWith(f)) && !c.sesong.startsWith(f)) return false;
+      } else if (ferieEllerUke.startsWith("uke:")) {
+        const u = Number(ferieEllerUke.slice(4));
+        if (!c.uker.some((nokkel) => Number(nokkel.split("-")[1]) === u)) return false;
       }
-      if (alder) {
-        const a = Number(alder);
-        const ok = c.aldre.some((r) => {
-          if (r.fra == null && r.til == null) return false;
-          if (r.fra != null && a < r.fra) return false;
-          if (r.til != null && a > r.til) return false;
-          return true;
-        });
-        if (!ok) return false;
-      }
-      return true;
+      return alderStatus(c, alder) !== "nei";
     });
+    if (!alder) return ut;
+    return [
+      ...ut.filter((c) => alderStatus(c, alder) !== "ukjent"),
+      ...ut.filter((c) => alderStatus(c, alder) === "ukjent"),
+    ];
   }, [leirer, kommune, ferieEllerUke, alder]);
+
+  type Tall = { kjent: number; ukjent: number };
+  const heroTall = (() => {
+    const k = new Map<string, Tall>();
+    const t = new Map<string, Tall>();
+    const alleK: Tall = { kjent: 0, ukjent: 0 };
+    const alleT: Tall = { kjent: 0, ukjent: 0 };
+    const legg = (v: Tall, u: boolean) => { if (u) v.ukjent++; else v.kjent++; };
+    const ok = (m: Map<string, Tall>, key: string, u: boolean) => {
+      let v = m.get(key);
+      if (!v) { v = { kjent: 0, ukjent: 0 }; m.set(key, v); }
+      legg(v, u);
+    };
+    for (const c of leirer) {
+      const u = alderStatus(c, alder) === "ukjent";
+      if (passer(c, "", ferieEllerUke, alder)) {
+        ok(k, c.kommuneSlug, u);
+        legg(alleK, u);
+      }
+      if (passer(c, kommune, "", alder)) {
+        legg(alleT, u);
+        for (const n of new Set(c.uker.map((x) => Number(x.split("-")[1])))) ok(t, "uke:" + n, u);
+        for (const s of ferieValg) if (passer(c, kommune, "ferie:" + s.navn, alder)) ok(t, "ferie:" + s.navn, u);
+      }
+    }
+    const hent = (m: Map<string, Tall>, key: string): Tall => m.get(key) || { kjent: 0, ukjent: 0 };
+    return { k, t, alleK, alleT, hent };
+  })();
+  const ukjente = alder ? treff.filter((c) => alderStatus(c, alder) === "ukjent").length : 0;
+  const bekreftede = treff.length - ukjente;
+  const erTom = (v: Tall) => v.kjent + v.ukjent === 0;
 
   function sendSok(e: React.FormEvent) {
     e.preventDefault();
@@ -199,7 +236,7 @@ export function HeroSearch({
   // W-003: telleren følger valgene live.
   const antallTekst = (() => {
     if (!kommune && !ferieEllerUke && !alder) return standardTekst;
-    const n = treff.length;
+    const n = bekreftede;
     const kommuneNavn = kommune ? kommuner.find(([slug]) => slug === kommune)?.[1] || kommune : "";
     const tilbudOrd =
       locale === "sv" ? (n === 1 ? "erbjudande" : "erbjudanden") : locale === "en" ? (n === 1 ? "camp" : "camps") : "tilbud";
@@ -215,7 +252,7 @@ export function HeroSearch({
       deler.push(`${locale === "sv" ? "vecka" : locale === "en" ? "week" : "uke"} ${ferieEllerUke.slice(4)}`);
     }
     if (alder) deler.push(locale === "sv" ? `för ${alder} år` : locale === "en" ? `for age ${alder}` : `for ${alder} år`);
-    return `${n} ${tilbudOrd}${deler.length ? " " + deler.join(" ") : ""}`;
+    return `${n} ${tilbudOrd}${deler.length ? " " + deler.join(" ") : ""}${alder ? " + " + utenAlderTekst(ukjente, locale) : ""}`;
   })();
 
   const ferieRekkefolge: ("host" | "vinter" | "paske" | "sommer")[] = ["host", "vinter", "paske", "sommer"];
@@ -238,18 +275,21 @@ export function HeroSearch({
             value={kommune}
             onChange={(e) => setKommune(e.target.value)}
           >
-            <option value="">{tekst.filters.all}</option>
+            <option value="">{tekst.filters.all} {fasettTekst(heroTall.alleK)}</option>
             <optgroup label={locale === "sv" ? "Kommuner med erbjudanden" : locale === "en" ? "Municipalities with camps" : "Kommuner med tilbud"}>
-              {kommunerMedTilbud.map(([slug, navn]) => (
-                <option key={slug} value={slug}>
-                  {navn} ({antallPerKommune.get(slug)})
-                </option>
-              ))}
+              {kommunerMedTilbud.map(([slug, navn]) => {
+                const tall = heroTall.hent(heroTall.k, slug);
+                return (
+                  <option key={slug} value={slug} disabled={erTom(tall) && kommune !== slug}>
+                    {navn} ({tall.kjent}{tall.ukjent ? " + " + tall.ukjent : ""})
+                  </option>
+                );
+              })}
             </optgroup>
             <optgroup label={locale === "sv" ? "Inga erbjudanden än" : locale === "en" ? "No camps yet" : "Ingen tilbud ennå"}>
               {kommunerUtenTilbud.map(([slug, navn]) => (
                 <option key={slug} value={slug}>
-                  {navn}
+                  {navn} (0)
                 </option>
               ))}
             </optgroup>
@@ -266,20 +306,28 @@ export function HeroSearch({
             value={ferieEllerUke}
             onChange={(e) => setFerieEllerUke(e.target.value)}
           >
-            <option value="">{tekst.filters.all}</option>
+            <option value="">{tekst.filters.all} {fasettTekst(heroTall.alleT)}</option>
             <optgroup label={tekst.seasonsTitle}>
-              {ferieValg.map((s) => (
-                <option key={s.href} value={`ferie:${s.navn}`}>
-                  {s.label}
-                </option>
-              ))}
+              {ferieValg.map((s) => {
+                const val = "ferie:" + s.navn;
+                const tall = heroTall.hent(heroTall.t, val);
+                return (
+                  <option key={s.href} value={val} disabled={erTom(tall) && ferieEllerUke !== val}>
+                    {s.label} {fasettTekst(tall)}
+                  </option>
+                );
+              })}
             </optgroup>
             <optgroup label={tekst.filters.week}>
-              {uker.map((u) => (
-                <option key={u} value={`uke:${u}`}>
-                  {ukeOrd} {u}
-                </option>
-              ))}
+              {uker.map((u) => {
+                const val = "uke:" + u;
+                const tall = heroTall.hent(heroTall.t, val);
+                return (
+                  <option key={u} value={val} disabled={erTom(tall) && ferieEllerUke !== val}>
+                    {ukeOrd} {u} {fasettTekst(tall)}
+                  </option>
+                );
+              })}
             </optgroup>
           </select>
         </div>
@@ -298,6 +346,7 @@ export function HeroSearch({
             className="input-playful"
             value={alder}
             onChange={(e) => setAlder(e.target.value)}
+            aria-describedby="hero-alder-hjelp"
           />
         </div>
 
@@ -306,14 +355,27 @@ export function HeroSearch({
         </button>
       </form>
 
-      <p className="mt-3 text-sm font-medium text-muted">{antallTekst}</p>
+      <p id="hero-alder-hjelp" className="mt-3 text-sm text-muted">
+        <span className="font-semibold">{tekst.filters.age}:</span> {alderHjelp(locale)}
+        {alder
+          ? locale === "sv"
+            ? " I listorna betyder (2 + 3) 2 träffar för åldern och 3 utan angiven ålder."
+            : locale === "en"
+              ? " In the lists, (2 + 3) means 2 matches for the age and 3 without a specified age."
+              : " I listene betyr (2 + 3) 2 treff for alderen og 3 uten oppgitt alder."
+          : ""}
+      </p>
+      <p className="mt-2 text-sm font-medium text-muted" aria-live="polite">{antallTekst}</p>
 
       {/* Søkeresultater når brukeren søker direkte på forsiden */}
       {visSok ? (
         <section className="mt-10" aria-live="polite">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 className="font-display text-[24px] font-bold text-ink sm:text-[28px]">
-              {tekst.filters.count.replace("{n}", String(treff.length))}
+              {alder
+                ? (locale === "sv" ? bekreftede + " träffar för " + alder + " år" : locale === "en" ? bekreftede + (bekreftede === 1 ? " match" : " matches") + " for age " + alder : bekreftede + " treff for " + alder + " år") +
+                  (ukjente ? " + " + utenAlderTekst(ukjente, locale) : "")
+                : tekst.filters.count.replace("{n}", String(treff.length))}
             </h2>
             <button
               type="button"
@@ -337,11 +399,45 @@ export function HeroSearch({
           {treff.length ? (
             <div className="camp-grid mt-5">
               {treff.slice(0, 12).map((camp) => (
-                <CampCard key={camp.id} camp={camp} tekst={tekst} />
+                <CampCard key={camp.id} camp={camp} tekst={tekst} alderFilter={alder} />
               ))}
             </div>
           ) : (
-            <p className="mt-4 text-base text-muted">{tekst.empty}</p>
+            <div className="mt-4" data-tom-filter>
+              <p className="text-base text-muted">{tekst.empty}</p>
+              {(() => {
+                const tr = (nb: string, sv: string, en: string) => (locale === "sv" ? sv : locale === "en" ? en : nb);
+                const tidNavn = ferieEllerUke.startsWith("ferie:")
+                  ? sesonger.find((s) => "ferie:" + s.navn === ferieEllerUke)?.label || ferieEllerUke.slice(6)
+                  : ukeOrd + " " + ferieEllerUke.slice(4);
+                const valg: { key: string; navn: string; k: string; t: string; a: string; fjern: () => void }[] = [];
+                if (kommune) valg.push({ key: "kommune", navn: kommuner.find(([slug]) => slug === kommune)?.[1] || kommune, k: "", t: ferieEllerUke, a: alder, fjern: () => setKommune("") });
+                if (ferieEllerUke) valg.push({ key: "tid", navn: tidNavn, k: kommune, t: "", a: alder, fjern: () => setFerieEllerUke("") });
+                if (alder) valg.push({ key: "alder", navn: tr("alder " + alder + " år", "ålder " + alder + " år", "age " + alder), k: kommune, t: ferieEllerUke, a: "", fjern: () => setAlder("") });
+                if (!valg.length) return null;
+                return (
+                  <>
+                    <p className="mt-2 text-sm text-ink">
+                      {tr("Valgene som gir null treff", "Valen som ger noll träffar", "Filters that give no matches")}:{" "}
+                      <strong>{valg.map((v) => v.navn).join(" · ")}</strong>
+                    </p>
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      {valg.map((v) => {
+                        const ut = leirer.filter((c) => passer(c, v.k, v.t, v.a));
+                        const u = ut.filter((c) => alderStatus(c, v.a) === "ukjent").length;
+                        const n = ut.length;
+                        return (
+                          <button key={v.key} type="button" className="btn-outline text-sm" onClick={v.fjern}>
+                            {tr("Fjern", "Ta bort", "Remove")} {v.navn} → {n} {tilbudOrd(n, locale)}
+                            {u ? " (" + (n - u > 0 ? (n - u) + " " + tr("med bekreftet alder", "med bekräftad ålder", "with confirmed age") + ", " : "") + utenAlderTekst(u, locale) + ")" : ""}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </>
+                );
+              })()}
+            </div>
           )}
         </section>
       ) : null}
@@ -365,9 +461,14 @@ export function HeroSearch({
           {ferieRekkefolge.map((navn) => {
             const info = FERIE_STANDARD[navn];
             const sesong = sesonger.find((s) => s.navn === navn);
-            const ukeTekst = valgtKommuneInfo?.[navn] || info.uke;
+            const host = navn === "host" ? sesong?.host2027 : undefined;
+            const ukeTekst = host
+              ? kommune
+                ? host.kommuner[kommune] || ""
+                : host.uker
+              : valgtKommuneInfo?.[navn] || info.uke;
             const href = sesong?.href || `${prefix}/${SESONG_STI[navn]}/`;
-            const tom = navn === "host" && (sesong?.antall ?? 0) === 0;
+            const tom = navn === "host" && !host && (sesong?.antall ?? 0) === 0;
             const linkHref = kommune ? `${href}?kommune=${encodeURIComponent(kommune)}` : href;
             return (
               <a
@@ -377,13 +478,24 @@ export function HeroSearch({
                 style={{ backgroundColor: FERIE_FARGE[navn] }}
               >
                 <div className="flex items-start justify-between gap-2">
-                  <span className="font-display text-base font-bold sm:text-lg">{info[locale]}</span>
+                  <span className="font-display text-base font-bold sm:text-lg">{info[locale]}{host ? " " + host.aar : ""}</span>
                   <HolidayIcon navn={navn} className="hidden h-7 w-7 shrink-0 sm:block" />
                 </div>
                 <div className="mt-3">
-                  <p className="font-display text-[22px] font-bold leading-tight text-ink sm:text-[26px]">
-                    {ukeOrd} {ukeTekst}
-                  </p>
+                  {host && !ukeTekst ? (
+                    <p className="font-display text-base font-bold leading-tight text-ink sm:text-lg">
+                      {locale === "sv" ? "Inte fastställt än" : locale === "en" ? "Not set yet" : "Ikke fastsatt ennå"}
+                    </p>
+                  ) : (
+                    <p className="font-display text-[22px] font-bold leading-tight text-ink sm:text-[26px]">
+                      {host && !kommune && /\D/.test(ukeTekst) ? (locale === "en" ? "Weeks" : locale === "sv" ? "Veckor" : "Uker") : ukeOrd} {ukeTekst}
+                    </p>
+                  )}
+                  {host && !kommune && ukeTekst ? (
+                    <p className="mt-1 text-xs font-medium text-ink">
+                      {locale === "sv" ? "Varierar mellan kommuner" : locale === "en" ? "Varies by municipality" : "Varierer mellom kommuner"}
+                    </p>
+                  ) : null}
                   {tom ? (
                     <span className="mt-1 inline-block rounded-full border border-ink bg-card/80 px-2.5 py-0.5 text-xs font-semibold text-ink">
                       {kommerLabel}

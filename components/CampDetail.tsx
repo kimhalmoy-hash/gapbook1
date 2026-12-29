@@ -108,7 +108,7 @@ export function CampDetail({
                 {alderLabel}
               </dt>
               <dd className="mt-1.5 font-display text-xl font-bold leading-tight text-ink">
-                {camp.alderLabel || tekst.ageMissing}
+                {camp.alderAvledet || camp.alderLabel || tekst.ageMissing}
               </dd>
             </div>
 

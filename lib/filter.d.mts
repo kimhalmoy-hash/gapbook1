@@ -1,0 +1,12 @@
+type Range = { fra: number | null; til: number | null };
+export type AvledetAlder = { aldre: Range[]; kilde: string; fodtFra?: number; fodtTil?: number; aar?: number; yngreGratis?: boolean };
+type CampAlder = { aldre?: Range[]; aldreFilter?: Range[] };
+export function utledAlder(e: { tittel?: string | null; prisNotat?: string | null; notat?: string | null; datoFra?: string | null; sesong?: string }): AvledetAlder | null;
+export function avledetAlderTekst(info: AvledetAlder | null, locale: string): string | null;
+export function alderStatus(c: CampAlder, alder: string): "treff" | "ukjent" | "nei";
+export function tilbudOrd(n: number, locale: string): string;
+export function utenAlderTekst(n: number, locale: string): string;
+export function alderMerking(locale: string): string;
+export function alderHjelp(locale: string): string;
+export function fasettTekst(f: { kjent: number; ukjent: number }): string;
+export function passerFilter(c: import("./katalog").CampView & { _gruppe?: string; _apen?: boolean }, f: { kommune: string; uke: string; alder: string; typer: string[]; apen: boolean }, ignorer?: string): boolean;

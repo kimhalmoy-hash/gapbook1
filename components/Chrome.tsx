@@ -76,20 +76,17 @@ export function Landvelger({ valg, kompakt = false, mork = false }: { valg: Land
   );
 }
 
-type SesongLenke = { href: string; label: string; navn?: "vinter" | "paske" | "sommer" | "host"; antall?: number };
+type SesongLenke = { href: string; label: string; navn?: "vinter" | "paske" | "sommer" | "host"; antall?: number; host2027?: { aar: number } };
 
 function kortFerieNavn(s: SesongLenke, locale: Locale): string {
   if (s.navn === "vinter") return locale === "sv" ? "Sportlov" : locale === "en" ? "Winter" : "Vinterferie";
   if (s.navn === "paske") return locale === "sv" ? "Påsk" : locale === "en" ? "Easter" : "Påske";
   if (s.navn === "sommer") return locale === "sv" ? "Sommar" : locale === "en" ? "Summer" : "Sommer";
   if (s.navn === "host") {
-    if (locale !== "nb") return locale === "sv" ? "Höstlov" : "Autumn";
-    // W-004: samme navn som på /hostferie/ («Høstferie … 2027»).
-    // «Høstferie 2026/27» gjelder skoleåret; høstferien i det skoleåret er høsten 2026. Neste høstferie (2027) = sluttåret.
-    const skolear = s.label.match(/(\d{4})\/(\d{2})/);
-    if (skolear) return `Høstferie ${skolear[1].slice(0, 2)}${skolear[2]}`;
+    // W-004/W-015: samme høstferie i alle språk som på høstferiesiden.
+    const navn = locale === "sv" ? "Höstlov" : locale === "en" ? "Autumn" : "Høstferie";
     const aar = s.label.match(/\d{4}/)?.[0];
-    return aar ? `Høstferie ${aar}` : "Høstferie";
+    return aar ? navn + " " + aar : navn;
   }
   return s.label;
 }
@@ -124,7 +121,7 @@ export function Header({
         <nav aria-label={tekst.seasonsTitle} className="hidden items-center gap-6 md:flex">
           {sesongLenker.map((s) => {
             const aktiv = Boolean(aktivSesong && s.navn === aktivSesong);
-            const tom = s.navn === "host" && s.antall === 0 && locale !== "nb";
+            const tom = s.navn === "host" && s.antall === 0 && !s.host2027;
             return (
               <a
                 key={s.href}
@@ -170,7 +167,7 @@ export function Header({
           <ul className="grid gap-2">
             {sesongLenker.map((s) => {
               const aktiv = Boolean(aktivSesong && s.navn === aktivSesong);
-              const tom = s.navn === "host" && s.antall === 0 && locale !== "nb";
+              const tom = s.navn === "host" && s.antall === 0 && !s.host2027;
               return (
                 <li key={s.href}>
                   <a
