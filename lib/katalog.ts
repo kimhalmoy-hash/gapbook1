@@ -59,6 +59,7 @@ import {
 } from "@/lib/pure.mjs";
 import { guideFor } from "@/lib/guide-data";
 import { copy, fyll, intlLocale, type Copy, type Locale, LOCALES } from "@/lib/i18n";
+import { avledetAlderTekst, utledAlder } from "@/lib/filter.mjs";
 
 type SesongNavn = "vinter" | "sommer" | "host" | "paske";
 
@@ -241,6 +242,9 @@ export type CampView = {
   notatIListe: string | null;
   sesonger: string[];
   aldre: { fra: number | null; til: number | null }[];
+  /** Avledet alder fra tekst, bare når den opprinnelige alderen mangler. */
+  aldreFilter?: { fra: number | null; til: number | null }[];
+  alderAvledet?: string;
   ukerader: UkeRad[];
 };
 
@@ -296,7 +300,7 @@ export type SideModell = {
   flereTilbud: { rubrikk: string; leirer: CampView[] }[];
   filter: boolean;
   crumbs: { name: string; href: string }[];
-  sesongLenker: { href: string; label: string; blurb: string; navn: SesongNavn; antall: number }[];
+  sesongLenker: { href: string; label: string; blurb: string; navn: SesongNavn; antall: number; host2027?: { aar: number; uker: string; kommuner: Record<string, string> } }[];
   skoleaarKommuner: { slug: string; navn: string; href: string; host: string | null; vinter: string | null; paske: string | null; sommer: string | null; antallTilbud: number }[];
   /**
    * Filterpanelet på liste-/feriesider: alle kjente kommuner (også uten tilbud), med fylke og lenke til skoleruta.
@@ -509,9 +513,9 @@ function sesongAar(navn: SesongNavn): number | null {
   return starter[0].aar;
 }
 
-function sesongLenker(locale: Locale): { href: string; label: string; blurb: string; navn: SesongNavn; antall: number }[] {
+function sesongLenker(locale: Locale): SideModell["sesongLenker"] {
   const tekst = copy(locale);
-  const ut: { href: string; label: string; blurb: string; navn: SesongNavn; antall: number }[] = [];
+  const ut: SideModell["sesongLenker"] = [];
   for (const navn of ["vinter", "paske", "sommer", "host"] as SesongNavn[]) {
     const year = sesongAar(navn);
     if (year == null || !harSesong(navn, year)) continue;
@@ -522,6 +526,7 @@ function sesongLenker(locale: Locale): { href: string; label: string; blurb: str
       blurb: tekst.seasonBlurb[navn],
       navn,
       antall,
+      ...(navn === "host" && year >= 2027 ? { host2027: { aar: year, uker: "", kommuner: {} } } : {}),
     });
   }
   return ut;
@@ -534,7 +539,7 @@ function harSesong(navn: SesongNavn, aar: number): boolean {
 
 function sesongTittel(tekst: Copy, navn: SesongNavn, aar: number): string {
   const navnTekst = tekst.seasonName[navn];
-  if (navn === "host") {
+  if (navn === "host" && aar < 2027) {
     const rad = skolerute.find((r) => skolearSlutt(r.skolear) === aar && r.hostferie);
     if (rad) return `${navnTekst} ${skolearKort(rad.skolear)}`;
   }
@@ -556,11 +561,13 @@ function overskrift(rute: Rute): string {
     if (fraSok) return fraSok;
   }
   const tekst = copy(rute.locale);
-  const og = rute.locale === "en" ? "and" : "og";
+  const og = rute.locale === "en" ? "and" : rute.locale === "sv" ? "och" : "og";
   if (rute.kind === "sesong") {
     const uker = ukeTekst(
-      kommunerISesong(skolerute, rute.navn, rute.aar)
-        .flatMap((rad) => ukerIDato(rad.datoFra, rad.datoTil, rute.aar)),
+      rute.navn === "host" && rute.aar >= 2027
+        ? hostferieNesteSkolear(rute.aar, rute.locale).map((rad) => Number((rad.uker || "").match(/^\d+/)?.[0])).filter((n) => Number.isInteger(n) && n > 0)
+        : kommunerISesong(skolerute, rute.navn, rute.aar)
+            .flatMap((rad) => ukerIDato(rad.datoFra, rad.datoTil, rute.aar)),
       og,
     );
     const ferie = sesongTittel(tekst, rute.navn, rute.aar);
@@ -806,7 +813,10 @@ function groupView(slugId: string, medlemmer: Leir[], locale: Locale, ferieBadge
   const sjekket = sortert.map((e) => e.kildeSjekket).filter((d): d is string => !!d).sort().at(-1) || null;
   const prisNotater = [...new Set(sortert.map((e) => e.prisNotat || ""))];
   const aldre = sortert.map((e) => ({ fra: e.alderFra, til: e.alderTil }));
+  const avledet = sortert.map((e) => (e.alderFra == null && e.alderTil == null ? utledAlder(e) : null));
+  const harAvledet = avledet.some(Boolean);
   const unikeAlder = [...new Set(sortert.map((e) => formatAlder(e.alderFra, e.alderTil, tekst) || ""))];
+  const alderAvledet = [...new Set(avledet.map((d) => avledetAlderTekst(d, locale)).filter((v): v is string => Boolean(v)))].join(", ");
   return {
     id: slugId,
     href: sti(locale, ["leir", slugId]),
@@ -859,6 +869,12 @@ function groupView(slugId: string, medlemmer: Leir[], locale: Locale, ferieBadge
     ferieBadge,
     datoFra: datoerFra[0] || null,
     aldre,
+    ...(harAvledet
+      ? {
+          aldreFilter: sortert.flatMap((e, i) => avledet[i]?.aldre ?? [{ fra: e.alderFra, til: e.alderTil }]),
+          alderAvledet: [unikeAlder.filter(Boolean).join(", "), alderAvledet].filter(Boolean).join(", "),
+        }
+      : {}),
     ukerader: sortert.map((e) => {
       const linjer = pameldingLinjer(e, locale, tekst);
       const fjor = erFjoraarsSommer(e);
@@ -960,7 +976,19 @@ const HJEM_BRODSMUL: Record<string, string> = {
  * Vedtatte høstferier for skoleåret som starter i aar (f.eks. 2027/28) fra den norske skolekalenderen (no.csv).
  * Bare rader med status «verifisert» og ferie_type «host». Kobles til kommune via kommunenummer.
  */
-function hostferieNesteSkolear(aar: number): FerieLinje[] {
+function hostInfo(aar: number, locale: Locale): { aar: number; uker: string; kommuner: Record<string, string> } {
+  const linjer = hostferieNesteSkolear(aar, locale);
+  const tall: number[] = [];
+  for (const l of linjer) {
+    const n = Number((l.uker || "").match(/^\d+/)?.[0]);
+    if (Number.isInteger(n) && n > 0) tall.push(n);
+  }
+  const kommuner: Record<string, string> = {};
+  for (const l of linjer) if (l.slug && l.uker) kommuner[l.slug] = l.uker;
+  return { aar, uker: ukeTekst(tall, locale === "en" ? "and" : locale === "sv" ? "och" : "og"), kommuner };
+}
+
+function hostferieNesteSkolear(aar: number, locale: Locale = "nb"): FerieLinje[] {
   const skolear = `${aar}/${String(aar + 1).slice(2)}`;
   const etterNummer = new Map(skolerute.map((rad) => [String((rad as SkoleruteRad & { kommunenummer?: string }).kommunenummer), rad]));
   const ut: FerieLinje[] = [];
@@ -969,15 +997,17 @@ function hostferieNesteSkolear(aar: number): FerieLinje[] {
     if (!rad.fra || !rad.fra.startsWith(String(aar))) continue;
     const sk = etterNummer.get(String(rad.region_kode));
     const kSlug = sk ? sk.slug || slug(sk.kommune) : slug(rad.region);
-    const skoleruteHref = sti("nb", ["skoleruta", kSlug]);
+    const lokalHref = sti(locale, ["skoleruta", kSlug]);
+    const nbHref = sti("nb", ["skoleruta", kSlug]);
+    const skoleruteHref = finnRute(lokalHref.split("/").filter(Boolean)) ? lokalHref : nbHref;
     ut.push({
       kommune: sk?.kommune || rad.region,
       slug: kSlug,
       href: finnRute(skoleruteHref.split("/").filter(Boolean)) ? skoleruteHref : null,
-      label: "Høstferie",
-      dato: formatPeriode(rad.fra, rad.til, "nb") || "",
+      label: copy(locale).seasonName.host,
+      dato: formatPeriode(rad.fra, rad.til, locale) || "",
       uke: heleFerieuker(rad.fra, rad.til)[0]?.uke ?? null,
-      uker: ukeVisning(rad.fra, rad.til, "nb"),
+      uker: ukeVisning(rad.fra, rad.til, locale),
     });
   }
   return ut.sort((a, b) => (a.uke ?? 99) - (b.uke ?? 99) || a.kommune.localeCompare(b.kommune, "nb"));
@@ -1007,7 +1037,9 @@ function byggFilterKommuner(locale: Locale): SideModell["filterKommuner"] {
 export function modell(rute: Rute): SideModell {
   const tekst = copy(rute.locale);
   const home = sti(rute.locale, []);
-  const sesonger = sesongLenker(rute.locale);
+  const sesonger = sesongLenker(rute.locale).map((s) =>
+    rute.kind === "hjem" && s.host2027 ? { ...s, host2027: hostInfo(s.host2027.aar, rute.locale) } : s,
+  );
   const byggSkoleaarKommuner = () => {
     const antallPerKommune = new Map<string, number>();
     for (const e of synlige()) {
@@ -1098,12 +1130,26 @@ export function modell(rute: Rute): SideModell {
     }
     // /hostferie/ (nb): siden gjelder høstferien 2027. skolerute.json har bare skoleåret 2026/27 (høst 2026, passert),
     // så vis bare vedtatte høstferier for skoleåret 2027/28 fra data/kalender/no.csv. Ingen utgåtte 2026-datoer.
-    if (rute.navn === "host" && rute.locale === "nb" && rute.aar >= 2027) {
-      ferieListe = hostferieNesteSkolear(rute.aar);
-      ferieOverskrift = ferieListe.length ? "Kommuner med vedtatt høstferie " + rute.aar : null;
-      ferieListeMerknad = ferieListe.length
-        ? "Høstferien " + rute.aar + " er bare tatt med for kommuner der skoleruta for " + rute.aar + "/" + String(rute.aar + 1).slice(2) + " er vedtatt og kontrollert. For de andre kommunene er høstferie " + rute.aar + " ikke fastsatt ennå."
-        : "Høstferie " + rute.aar + " er ikke fastsatt ennå. Datoene legges inn når kommunene har vedtatt skoleruta.";
+    if (rute.navn === "host" && rute.aar >= 2027) {
+      ferieListe = hostferieNesteSkolear(rute.aar, rute.locale);
+      const aar = String(rute.aar);
+      const skolear = aar + "/" + String(rute.aar + 1).slice(2);
+      if (rute.locale === "sv") {
+        ferieOverskrift = ferieListe.length ? "Kommuner med beslutat höstlov " + aar : null;
+        ferieListeMerknad = ferieListe.length
+          ? "Höstlov " + aar + " visas bara för kommuner där skolkalendern för " + skolear + " är beslutad och kontrollerad. För övriga kommuner är höstlov " + aar + " inte fastställt än."
+          : "Höstlov " + aar + " är inte fastställt än. Datumen läggs in när kommunerna har beslutat skolkalendern.";
+      } else if (rute.locale === "en") {
+        ferieOverskrift = ferieListe.length ? "Municipalities with a confirmed autumn break " + aar : null;
+        ferieListeMerknad = ferieListe.length
+          ? "Autumn break " + aar + " is only shown for municipalities whose school calendar for " + skolear + " has been adopted and checked. For the other municipalities, autumn break " + aar + " has not been set yet."
+          : "Autumn break " + aar + " has not been set yet. Dates will be added when the municipalities have adopted their school calendar.";
+      } else {
+        ferieOverskrift = ferieListe.length ? "Kommuner med vedtatt høstferie " + aar : null;
+        ferieListeMerknad = ferieListe.length
+          ? "Høstferien " + aar + " er bare tatt med for kommuner der skoleruta for " + skolear + " er vedtatt og kontrollert. For de andre kommunene er høstferie " + aar + " ikke fastsatt ennå."
+          : "Høstferie " + aar + " er ikke fastsatt ennå. Datoene legges inn når kommunene har vedtatt skoleruta.";
+      }
     }
   }
 
