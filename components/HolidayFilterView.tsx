@@ -2,10 +2,11 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { CampCard } from "@/components/CampCard";
-import { statusMerke, typeFarge, typeGruppeNokkel, typeVisningsNavn } from "@/lib/design";
+import { statusMerke, typeGruppeNokkel } from "@/lib/design";
+import { FILTER_TYPER, filterTyper, normaliserType, typeNavnFilter } from "@/lib/typer.mjs";
 import type { Copy, Locale } from "@/lib/i18n";
 import type { CampView } from "@/lib/katalog";
-import { alderHjelp, alderStatus, fasettTekst, passerFilter, tilbudOrd, utenAlderTekst } from "@/lib/filter.mjs";
+import { alderHjelp, alderStatus, fasettTekst as fasett, filterUker, passerFilter, tilbudOrd, tomForslag, utenAlderTekst } from "@/lib/filter.mjs";
 
 type Sortering = "uke" | "pris" | "alder";
 
@@ -34,6 +35,7 @@ export function HolidayFilterView({
   const [sortering, setSortering] = useState<Sortering>("uke");
   const [filterApenMobil, setFilterApenMobil] = useState(false);
   const [hydrert, setHydrert] = useState(false);
+  const fasettTekst = (v: { kjent: number; ukjent: number }) => fasett(v, locale);
 
   // Les URL-parametre ved oppstart (?kommune=...&uke=...&alder=...&type=...&apen=1&sort=...)
   useEffect(() => {
@@ -86,52 +88,40 @@ export function HolidayFilterView({
   }, [leirer]);
 
   const valgtKommuneInfo = kommune ? filterKommuner?.find((k) => k.slug === kommune) || null : null;
-  const valgtKommuneUtenTilbud = Boolean(kommune && valgtKommuneInfo && !antallPerKommune.get(kommune));
+  const valgtKommuneUtenTilbud = Boolean(kommune && !antallPerKommune.get(kommune));
   const kommuneFerieLinje = kommune && kommuneFerie ? kommuneFerie[kommune] || null : null;
-
-  const naermeste = useMemo(() => {
-    if (!valgtKommuneUtenTilbud || !valgtKommuneInfo?.fylke || !filterKommuner) return [];
-    const fylkePerSlug = new Map(filterKommuner.map((k) => [k.slug, k.fylke]));
-    return [...antallPerKommune.entries()]
-      .filter(([slug]) => slug !== kommune && fylkePerSlug.get(slug) === valgtKommuneInfo.fylke)
-      .map(([slug, antall]) => ({ slug, antall, navn: filterKommuner.find((k) => k.slug === slug)?.navn || slug }))
-      .sort((a, b) => b.antall - a.antall || a.navn.localeCompare(b.navn, tekst.htmlLang))
-      .slice(0, 5);
-  }, [valgtKommuneUtenTilbud, valgtKommuneInfo, filterKommuner, antallPerKommune, kommune, tekst.htmlLang]);
 
   const uker = useMemo(() => {
     const sett = new Set<number>();
-    for (const c of leirer) {
-      for (const nokkel of c.uker) {
-        const nr = Number(nokkel.split("-")[1]);
-        if (Number.isInteger(nr)) sett.add(nr);
-      }
-      if (c.fjoraarsUker) {
-        for (const nr of c.fjoraarsUker) if (Number.isInteger(nr)) sett.add(nr);
-      }
-    }
+    for (const c of leirer) for (const nr of filterUker(c)) sett.add(nr);
     return [...sett].sort((a, b) => a - b);
   }, [leirer]);
 
-  const typer = useMemo(() => {
-    const sett = new Map<string, { nokkel: string; label: string; farge: string }>();
-    for (const c of leirer) {
-      const nokkel = typeGruppeNokkel(c.typeSlug);
-      if (!sett.has(nokkel)) {
-        sett.set(nokkel, {
-          nokkel,
-          label: typeVisningsNavn(c.typeSlug, c.typeLabel, locale),
-          farge: typeFarge(c.typeSlug),
-        });
-      }
-    }
-    return [...sett.values()].sort((a, b) => a.label.localeCompare(b.label, tekst.htmlLang));
-  }, [leirer, locale, tekst.htmlLang]);
-
   const filterLeirer = useMemo(
-    () => leirer.map((c) => ({ ...c, _gruppe: typeGruppeNokkel(c.typeSlug) })),
+    () => leirer.map((c) => ({ ...c, _gruppe: typeGruppeNokkel(c.typeSlug), _typer: filterTyper(c) })),
     [leirer],
   );
+
+  const typer = useMemo(() => {
+    const sett = new Map<string, { nokkel: string; label: string; farge: string }>();
+    for (const c of filterLeirer) {
+      for (const nokkel of c._typer) {
+        if (!sett.has(nokkel)) {
+          sett.set(nokkel, {
+            nokkel,
+            label: typeNavnFilter(nokkel, locale),
+            farge: FILTER_TYPER[nokkel]?.farge || "#EFE9DC",
+          });
+        }
+      }
+    }
+    // Ukjente typer i delte lenker skal fortsatt kunne fjernes.
+    for (const t of valgteTyper) {
+      const nokkel = normaliserType(t);
+      if (!sett.has(nokkel)) sett.set(nokkel, { nokkel, label: typeNavnFilter(nokkel, locale), farge: "#EFE9DC" });
+    }
+    return [...sett.values()].sort((a, b) => a.label.localeCompare(b.label, tekst.htmlLang));
+  }, [filterLeirer, locale, tekst.htmlLang, valgteTyper]);
 
   const filtrert = useMemo(() => {
     const f = { kommune, uke, alder, typer: valgteTyper, apen: kunApen };
@@ -197,17 +187,36 @@ export function HolidayFilterView({
       }
       if (passerFilter(c, f, "uke")) {
         leggTil(alleTider, u);
-        const sett = new Set<number>();
-        for (const n of c.uker) sett.add(Number(n.split("-")[1]));
-        for (const n of c.fjoraarsUker || []) sett.add(n);
-        for (const n of sett) ok(ukeTall, String(n), u);
+        for (const n of filterUker(c)) ok(ukeTall, String(n), u);
       }
-      if (passerFilter(c, f, "type")) ok(typeTall, c._gruppe, u);
+      if (passerFilter(c, f, "type")) for (const t of c._typer) ok(typeTall, t, u);
       if (passerFilter(c, f, "apen") && statusMerke(c, locale).kode === "apen") leggTil(apen, u);
     }
     const hent = (m: Map<string, Tall>, k: string): Tall => m.get(k) || { kjent: 0, ukjent: 0 };
     return { kommuneTall, ukeTall, typeTall, alleKommuner, alleTider, apen, hent };
   })();
+  // W-018: samme telling som kommunefeltet, med alder og øvrige filter tatt med.
+  const naermeste = (() => {
+    if (!valgtKommuneUtenTilbud || !valgtKommuneInfo?.fylke || !filterKommuner) return [];
+    const info = new Map(filterKommuner.map((k) => [k.slug, k]));
+    return [...fasetter.kommuneTall.entries()]
+      .filter(([slug, tall]) => slug !== kommune && info.get(slug)?.fylke === valgtKommuneInfo.fylke && tall.kjent + tall.ukjent > 0)
+      .map(([slug, tall]) => ({ slug, tall, navn: info.get(slug)?.navn || slug }))
+      .sort((a, b) => b.tall.kjent - a.tall.kjent || b.tall.ukjent - a.tall.ukjent || a.navn.localeCompare(b.navn, tekst.htmlLang))
+      .slice(0, 5);
+  })();
+
+  function naboHref(slug: string): string {
+    const params = new URLSearchParams();
+    params.set("kommune", slug);
+    if (uke) params.set("uke", uke);
+    if (alder) params.set("alder", alder);
+    if (valgteTyper.length) params.set("type", valgteTyper.join(","));
+    if (kunApen) params.set("apen", "1");
+    if (sortering !== "uke") params.set("sort", sortering);
+    return "?" + params.toString();
+  }
+
   const tomFasett = (v: { kjent: number; ukjent: number }) => v.kjent + v.ukjent === 0;
   const fasettLyd = (v: { kjent: number; ukjent: number }) =>
     v.kjent + " " + tilbudOrd(v.kjent, locale) + (alder && v.ukjent ? ", " + utenAlderTekst(v.ukjent, locale) : "");
@@ -220,7 +229,7 @@ export function HolidayFilterView({
     (kommune ? 1 : 0) + (uke ? 1 : 0) + (alder ? 1 : 0) + valgteTyper.length + (kunApen ? 1 : 0);
 
   function toggleType(nokkel: string) {
-    setValgteTyper((prev) => (prev.includes(nokkel) ? prev.filter((x) => x !== nokkel) : [...prev, nokkel]));
+    setValgteTyper((prev) => (prev.some((x) => normaliserType(x) === nokkel) ? prev.filter((x) => normaliserType(x) !== nokkel) : [...prev, nokkel]));
   }
 
   function nullstill() {
@@ -247,55 +256,83 @@ export function HolidayFilterView({
 
   const tr = (nb: string, sv: string, en: string) => (locale === "sv" ? sv : locale === "en" ? en : nb);
   const kommuneNavnValgt = kommune ? kommuner.find(([slug]) => slug === kommune)?.[1] || kommune : "";
-  const typeNavnValgt = valgteTyper.map((t) => typer.find((x) => x.nokkel === t)?.label || t).join(", ");
-  const ulikeAlder = alder ? tr("alder " + alder + " år", "ålder " + alder + " år", "age " + alder) : "";
+  const typeNavnValgt = valgteTyper.map((t) => typeNavnFilter(normaliserType(t), locale)).join(", ");
 
-  function fjerninger() {
-    const liste: { nokkel: string; navn: string; fjern: () => void }[] = [];
-    if (kommune) liste.push({ nokkel: "kommune", navn: tekst.filters.place + ": " + kommuneNavnValgt, fjern: () => setKommune("") });
-    if (uke) liste.push({ nokkel: "uke", navn: labels.uke + " " + uke, fjern: () => setUke("") });
-    if (alder) liste.push({ nokkel: "alder", navn: labels.alder + ": " + alder, fjern: () => setAlder("") });
-    if (valgteTyper.length) liste.push({ nokkel: "type", navn: labels.type + ": " + typeNavnValgt, fjern: () => setValgteTyper([]) });
-    if (kunApen) liste.push({ nokkel: "apen", navn: labels.kunApen, fjern: () => setKunApen(false) });
-    return liste.map((v) => {
-      let kjent = 0;
-      let ukjent = 0;
-      const nyAlder = v.nokkel === "alder" ? "" : alder;
-      for (const c of filterLeirer) {
-        if (!passerFilter(c, f, v.nokkel)) continue;
-        if (alderStatus(c, nyAlder) === "ukjent") ukjent++; else kjent++;
-      }
-      return { ...v, kjent, ukjent };
-    });
+  const valgFelt: string[] = [];
+  if (kommune) valgFelt.push(tr("Kommune", "Kommun", "Municipality") + ": " + kommuneNavnValgt);
+  if (uke) valgFelt.push(labels.uke + ": " + uke);
+  if (alder) valgFelt.push(tr("Alder", "Ålder", "Age") + ": " + alder);
+  if (valgteTyper.length) valgFelt.push(tr("Type", "Typ", "Type") + ": " + typeNavnValgt);
+  if (kunApen) valgFelt.push(labels.kunApen);
+
+  function fjernNavn(k: string): string {
+    if (k === "kommune") return kommuneNavnValgt;
+    if (k === "uke") return labels.uke + " " + uke;
+    if (k === "alder") return tr("alder " + alder + " år", "ålder " + alder + " år", "age " + alder);
+    if (k === "typer") return tr("Type", "Typ", "Type") + ": " + typeNavnValgt;
+    return labels.kunApen;
   }
-  const valgUtenTreff = filtrert.length === 0 && aktiveFiltre > 0 ? fjerninger() : [];
-  const tomHjelp = valgUtenTreff.length ? (
+
+  const forslag = filtrert.length === 0 && aktiveFiltre > 0 ? tomForslag(filterLeirer, f, (c, ny) => passerFilter(c, ny)) : [];
+
+  function antallDetalj(v: { kjent: number; ukjent: number }): string {
+    if (!v.ukjent) return "";
+    if (!v.kjent) return " (" + utenAlderTekst(v.ukjent, locale) + ")";
+    return " (" + v.kjent + " " + tr("med bekreftet alder", "med bekräftad ålder", "with confirmed age") + ", " + utenAlderTekst(v.ukjent, locale) + ")";
+  }
+
+  function samletTekst(v: (typeof forslag)[number]): string {
+    const ny = v.f;
+    const deler: string[] = [];
+    if (ny.uke) deler.push(locale === "en" ? "in week " + ny.uke : locale === "sv" ? "vecka " + ny.uke : "i uke " + ny.uke);
+    if (ny.alder) deler.push(locale === "en" ? "for age " + ny.alder : "for " + ny.alder + " år");
+    if (locale === "sv" && ny.alder) deler[deler.length - 1] = "för " + ny.alder + " år";
+    if (ny.typer.length) deler.push("(" + ny.typer.map((t) => typeNavnFilter(normaliserType(t), locale)).join(", ") + ")");
+    if (ny.apen) deler.push(tr("med åpen påmelding", "med öppen anmälan", "with open registration"));
+    const rest = deler.length ? " " + deler.join(" ") : "";
+    const antall = v.antall + " " + tilbudOrd(v.antall, locale) + rest + antallDetalj(v);
+    const vis = v.antall === 1 ? tr("Vis det.", "Visa det.", "Show it.") : tr("Vis dem.", "Visa dem.", "Show them.");
+    if (ny.kommune) {
+      const navn = kommuner.find(([slug]) => slug === ny.kommune)?.[1] || ny.kommune;
+      return navn + tr(" har ", " har ", " has ") + antall + ". " + vis;
+    }
+    return tr("Alle kommuner har ", "Alla kommuner har ", "All municipalities have ") + antall + ". " + vis;
+  }
+
+  const tomHjelp = valgFelt.length ? (
     <div data-tom-filter>
       <p className="mt-2 text-sm text-ink">
         {tr("Valgene som gir null treff", "Valen som ger noll träffar", "Filters that give no matches")}:{" "}
-        <strong>{valgUtenTreff.map((v) => v.navn).join(" · ")}</strong>
+        <strong>{valgFelt.join(" · ")}</strong>
       </p>
-      <div className="mt-4 flex flex-wrap justify-center gap-2">
-        {valgUtenTreff.map((v) => (
-          <button
-            key={v.nokkel}
-            type="button"
-            className="btn-outline text-sm"
-            data-fjern-filter={v.nokkel}
-            onClick={() => {
-              v.fjern();
-              document.getElementById("filter-resultat")?.focus();
-            }}
-          >
-            {tr("Fjern", "Ta bort", "Remove")} {v.nokkel === "kommune" ? kommuneNavnValgt : v.nokkel === "alder" ? ulikeAlder : v.navn}
-            {" → "}
-            {v.kjent + v.ukjent} {tilbudOrd(v.kjent + v.ukjent, locale)}
-            {v.ukjent > 0 && v.kjent > 0
-              ? " (" + v.kjent + " " + tr("med bekreftet alder", "med bekräftad ålder", "with confirmed age") + ", " + utenAlderTekst(v.ukjent, locale) + ")"
-              : v.ukjent > 0 ? " (" + utenAlderTekst(v.ukjent, locale) + ")" : ""}
-          </button>
-        ))}
-      </div>
+      {forslag.length ? (
+        <div className="mt-4 flex flex-wrap justify-center gap-2">
+          {forslag.map((v) => {
+            const enkel = v.fjernet.length === 1;
+            const key = enkel ? (v.fjernet[0] === "typer" ? "type" : v.fjernet[0]) : v.fjernet.map((k) => k === "typer" ? "type" : k).join(",");
+            return (
+              <button
+                key={key + JSON.stringify(v.f)}
+                type="button"
+                className="btn-outline text-sm"
+                data-fjern-filter={key}
+                onClick={() => {
+                  setKommune(v.f.kommune);
+                  setUke(v.f.uke);
+                  setAlder(v.f.alder);
+                  setValgteTyper(v.f.typer);
+                  setKunApen(v.f.apen);
+                  document.getElementById("filter-resultat")?.focus();
+                }}
+              >
+                {enkel
+                  ? tr("Fjern", "Ta bort", "Remove") + " " + fjernNavn(v.fjernet[0]) + " → " + v.antall + " " + tilbudOrd(v.antall, locale) + antallDetalj(v)
+                  : samletTekst(v)}
+              </button>
+            );
+          })}
+        </div>
+      ) : null}
     </div>
   ) : null;
 
@@ -304,7 +341,7 @@ export function HolidayFilterView({
       <div className="flex items-center justify-between gap-2">
         <h2 className="font-display text-xl font-bold text-ink">{labels.filter}</h2>
         {aktiveFiltre > 0 ? (
-          <button type="button" onClick={nullstill} className="text-xs font-semibold text-ink underline">
+          <button type="button" onClick={nullstill} className="btn-outline inline-flex min-h-[44px] items-center justify-center px-3 py-2 text-sm font-semibold text-ink">
             {labels.nullstill}
           </button>
         ) : null}
@@ -318,10 +355,10 @@ export function HolidayFilterView({
             : "Tallene viser treff med de andre filtrene dine."}
         {alder
           ? locale === "sv"
-            ? " (2 + 3) betyder 2 träff för åldern och 3 utan angiven ålder."
+            ? " (2 + 3 utan ålder) betyder 2 träffar för åldern och 3 utan angiven ålder."
             : locale === "en"
-              ? " (2 + 3) means 2 matches for the age and 3 without a specified age."
-              : " (2 + 3) betyr 2 treff for alderen og 3 uten oppgitt alder."
+              ? " (2 + 3 no age given) means 2 matches for the age and 3 without a specified age."
+              : " (2 + 3 uten alder) betyr 2 treff for alderen og 3 uten oppgitt alder."
           : ""}
       </p>
 
@@ -403,6 +440,31 @@ export function HolidayFilterView({
         <p id="filter-alder-hjelp" className="text-xs text-muted">{alderHjelp(locale)}</p>
       </div>
 
+      {/* Kun åpen påmelding */}
+      <div className="mt-2">
+        <label
+          htmlFor="filter-apen"
+          className={"flex min-h-[44px] items-center gap-2.5 text-sm font-medium " + (
+            apenAntall === 0 && !kunApen ? "cursor-not-allowed text-muted opacity-60" : "cursor-pointer text-ink"
+          )}
+        >
+          <input
+            id="filter-apen"
+            type="checkbox"
+            checked={kunApen}
+            aria-disabled={apenAntall === 0 && !kunApen ? true : undefined}
+            onChange={(e) => {
+              if (apenAntall === 0 && !kunApen) return;
+              setKunApen(e.target.checked);
+            }}
+            className="h-4 w-4 shrink-0 accent-ink"
+          />
+          <span>{labels.kunApen} {fasettTekst(fasetter.apen)}
+            <span className="sr-only">: {fasettLyd(fasetter.apen)}</span>
+          </span>
+        </label>
+      </div>
+
       {/* Type aktivitet (avkrysning med fargeprikk i typefargen) */}
       {typer.length > 1 ? (
         <fieldset className="mt-5">
@@ -410,7 +472,7 @@ export function HolidayFilterView({
           <div className="mt-2 grid gap-1">
             {typer.map((t) => {
               const id = `filter-type-${t.nokkel}`;
-              const checked = valgteTyper.includes(t.nokkel);
+              const checked = valgteTyper.some((x) => normaliserType(x) === t.nokkel);
               const tall = fasetter.hent(fasetter.typeTall, t.nokkel);
               const av = tomFasett(tall) && !checked;
               return (
@@ -443,23 +505,6 @@ export function HolidayFilterView({
         </fieldset>
       ) : null}
 
-      {/* Kun åpen påmelding */}
-      {apenAntall > 0 || kunApen ? (
-      <div className="dashed-divider mt-5 pt-4">
-        <label htmlFor="filter-apen" className="flex min-h-[44px] cursor-pointer items-center gap-2.5 text-sm font-medium text-ink">
-          <input
-            id="filter-apen"
-            type="checkbox"
-            checked={kunApen}
-            onChange={(e) => setKunApen(e.target.checked)}
-            className="h-4 w-4 shrink-0 accent-ink"
-          />
-          <span>{labels.kunApen} {fasettTekst(fasetter.apen)}
-            <span className="sr-only">: {fasettLyd(fasetter.apen)}</span>
-          </span>
-        </label>
-      </div>
-      ) : null}
     </aside>
   );
 
@@ -524,50 +569,50 @@ export function HolidayFilterView({
               <>
                 <div className="camp-grid">
                   {filtrert.slice(0, 6).map((camp) => (
-                    <CampCard key={camp.id} camp={camp} tekst={tekst} alderFilter={alder} />
+                    <CampCard key={camp.id} camp={camp} tekst={tekst} alderFilter={alder} ukeFilter={uke} />
                   ))}
                 </div>
                 {midtISlot}
                 <div className="camp-grid">
                   {filtrert.slice(6).map((camp) => (
-                    <CampCard key={camp.id} camp={camp} tekst={tekst} alderFilter={alder} />
+                    <CampCard key={camp.id} camp={camp} tekst={tekst} alderFilter={alder} ukeFilter={uke} />
                   ))}
                 </div>
               </>
             ) : (
               <div className="camp-grid">
                 {filtrert.map((camp) => (
-                  <CampCard key={camp.id} camp={camp} tekst={tekst} alderFilter={alder} />
+                  <CampCard key={camp.id} camp={camp} tekst={tekst} alderFilter={alder} ukeFilter={uke} />
                 ))}
               </div>
             )}
           </>
-        ) : valgtKommuneUtenTilbud && valgtKommuneInfo ? (
+        ) : valgtKommuneUtenTilbud ? (
           <div className="rounded-[22px] border-2 border-ink bg-paper-2 p-6" data-tom-kommune>
             <p className="font-display text-lg font-bold text-ink">
               {locale === "sv"
-                ? `Inga erbjudanden registrerade i ${valgtKommuneInfo.navn} än.`
+                ? `Inga erbjudanden registrerade i ${kommuneNavnValgt} än.`
                 : locale === "en"
-                  ? `No camps registered in ${valgtKommuneInfo.navn} yet.`
-                  : `Ingen tilbud registrert i ${valgtKommuneInfo.navn} ennå.`}
+                  ? `No camps registered in ${kommuneNavnValgt} yet.`
+                  : `Ingen tilbud registrert i ${kommuneNavnValgt} ennå.`}
             </p>
             {naermeste.length ? (
               <div className="mt-4">
                 <p className="text-sm font-medium text-ink">
                   {locale === "sv"
-                    ? `Kommuner med erbjudanden i ${valgtKommuneInfo.fylke}:`
+                    ? `Kommuner med erbjudanden i ${valgtKommuneInfo?.fylke}:`
                     : locale === "en"
-                      ? `Municipalities with camps in ${valgtKommuneInfo.fylke}:`
-                      : `Kommuner med tilbud i ${valgtKommuneInfo.fylke}:`}
+                      ? `Municipalities with camps in ${valgtKommuneInfo?.fylke}:`
+                      : `Kommuner med tilbud i ${valgtKommuneInfo?.fylke}:`}
                 </p>
                 <ul className="mt-2 flex flex-wrap gap-2">
                   {naermeste.map((k) => (
                     <li key={k.slug}>
                       <a
-                        href={`?kommune=${encodeURIComponent(k.slug)}`}
+                        href={naboHref(k.slug)}
                         className="inline-flex min-h-[40px] items-center rounded-full border-2 border-ink bg-card px-4 py-1 font-display text-sm font-semibold text-ink hover:bg-paper"
                       >
-                        {k.navn} ({k.antall})
+                        {k.navn} {fasettTekst(k.tall)}
                       </a>
                     </li>
                   ))}
@@ -576,13 +621,13 @@ export function HolidayFilterView({
             ) : null}
             {tomHjelp}
             <div className="mt-4 flex flex-wrap items-center gap-3">
-              {valgtKommuneInfo.skoleruteHref ? (
-                <a href={valgtKommuneInfo.skoleruteHref} className="font-display text-sm font-bold text-ink underline">
+              {valgtKommuneInfo?.skoleruteHref ? (
+                <a href={valgtKommuneInfo?.skoleruteHref || undefined} className="font-display text-sm font-bold text-ink underline">
                   {locale === "sv"
-                    ? `Se skolkalendern och lovveckorna för ${valgtKommuneInfo.navn}`
+                    ? `Se skolkalendern och lovveckorna för ${kommuneNavnValgt}`
                     : locale === "en"
-                      ? `See the school calendar and holiday weeks for ${valgtKommuneInfo.navn}`
-                      : `Se skoleruta og ferieukene for ${valgtKommuneInfo.navn}`}
+                      ? `See the school calendar and holiday weeks for ${kommuneNavnValgt}`
+                      : `Se skoleruta og ferieukene for ${kommuneNavnValgt}`}
                 </a>
               ) : null}
               {aktiveFiltre > 0 ? (
@@ -594,7 +639,11 @@ export function HolidayFilterView({
           </div>
         ) : (
           <div className="rounded-[22px] border-2 border-ink bg-paper-2 p-6 text-center">
-            <p className="font-display text-lg font-bold text-ink">{tekst.empty}</p>
+            <p className="font-display text-lg font-bold text-ink">
+              {leirer.length > 0 && aktiveFiltre > 0
+                ? tr("Ingen tilbud passer alle valgene dine.", "Inga erbjudanden passar alla dina val.", "No camps match all your filters.")
+                : tekst.empty}
+            </p>
             {tomHjelp}
             {aktiveFiltre > 0 ? (
               <button type="button" onClick={nullstill} className="btn-outline mt-4 text-sm">

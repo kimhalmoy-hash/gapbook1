@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { AgeIcon, CalendarIcon, PinIcon } from "@/components/Icons";
-import { rensTrinnITittel, statusMerke, typeFarge, typeVisningsNavn } from "@/lib/design";
+import { rensTrinnITittel, statusMerke, typeFarge } from "@/lib/design";
+import { filterTyper, typeNavnFilter } from "@/lib/typer.mjs";
 import type { Copy, Locale } from "@/lib/i18n";
 import type { CampView } from "@/lib/katalog";
 import { prisVisning } from "@/lib/pure.mjs";
@@ -20,7 +21,7 @@ export function CampDetail({
 }) {
   const [aktivIndeks, setAktivIndeks] = useState(0);
   const farge = typeFarge(camp.typeSlug);
-  const typeNavn = typeVisningsNavn(camp.typeSlug, camp.typeLabel, locale);
+  const typeNavn = filterTyper(camp).map((t) => typeNavnFilter(t, locale)).join(" · ");
   const status = statusMerke(camp, locale);
   const { tittel, trinnMerknad } = rensTrinnITittel(camp.tittel, camp.alderLabel);
 

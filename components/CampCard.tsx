@@ -1,10 +1,11 @@
 import type { CSSProperties } from "react";
 import { AgeIcon, CalendarIcon, PinIcon } from "@/components/Icons";
-import { rensTrinnITittel, statusMerke, typeFarge, typeVisningsNavn } from "@/lib/design";
+import { rensTrinnITittel, statusMerke, typeFarge } from "@/lib/design";
+import { FILTER_TYPER, filterTyper, typeNavnFilter } from "@/lib/typer.mjs";
 import type { Copy, Locale } from "@/lib/i18n";
 import type { CampView } from "@/lib/katalog";
-import { prisVisning } from "@/lib/pure.mjs";
-import { alderMerking, alderStatus } from "@/lib/filter.mjs";
+import { formaterUkeTall, prisVisning } from "@/lib/pure.mjs";
+import { alderMerking, alderStatus, erForventetUke } from "@/lib/filter.mjs";
 
 function localeFraCopy(tekst: Copy): Locale {
   if (tekst.htmlLang === "sv") return "sv";
@@ -12,10 +13,9 @@ function localeFraCopy(tekst: Copy): Locale {
   return "nb";
 }
 
-export function CampCard({ camp, tekst, alderFilter = "" }: { camp: CampView; tekst: Copy; visNotat?: boolean; alderFilter?: string }) {
+export function CampCard({ camp, tekst, alderFilter = "", ukeFilter = "" }: { camp: CampView; tekst: Copy; visNotat?: boolean; alderFilter?: string; ukeFilter?: string }) {
   const locale = localeFraCopy(tekst);
   const farge = typeFarge(camp.typeSlug);
-  const typeNavn = typeVisningsNavn(camp.typeSlug, camp.typeLabel, locale);
   const status = statusMerke(camp, locale);
   const { tittel } = rensTrinnITittel(camp.tittel, camp.alderLabel);
   const pris = prisVisning(camp.prisLabel, camp.prisNotat, tekst.priceMissing);
@@ -23,6 +23,20 @@ export function CampCard({ camp, tekst, alderFilter = "" }: { camp: CampView; te
   const alderTekst = camp.alderAvledet || camp.alderLabel || tekst.ageMissing;
   const visUkjentAlder = Boolean(alderFilter) && alderStatus(camp, alderFilter) === "ukjent";
   const erForventet = status.kode === "forventet";
+  const forventetUker = camp.fjoraarsUker || [];
+  const valgtForventet = Boolean(ukeFilter && erForventetUke(camp, ukeFilter));
+  const forventetListe = valgtForventet ? [Number(ukeFilter)] : forventetUker;
+  const ukeVisning = forventetListe.length
+    ? (locale === "sv"
+        ? "Förväntad vecka "
+        : locale === "en"
+          ? (forventetListe.length === 1 ? "Expected week " : "Expected weeks ")
+          : "Forventet uke ") +
+      formaterUkeTall(forventetListe) +
+      (locale === "sv" ? " (utifrån " : locale === "en" ? " (based on " : " (basert på ") +
+      ((Number(camp.sesong.match(/(\d{4})$/)?.[1]) || 2027) - 1) +
+      ")"
+    : camp.ukeLabel;
 
   return (
     <article
@@ -32,11 +46,16 @@ export function CampCard({ camp, tekst, alderFilter = "" }: { camp: CampView; te
     >
       {/* Sone 1: Topp — type-merkelapp til venstre, statusmerkelapp til høyre */}
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span
-          className="inline-flex items-center rounded-full border-2 border-ink px-3 py-0.5 font-display text-xs font-semibold text-ink"
-          style={{ backgroundColor: farge }}
-        >
-          {typeNavn}
+        <span className="flex flex-wrap gap-1.5">
+          {filterTyper(camp).map((t) => (
+            <span
+              key={t}
+              className="inline-flex items-center rounded-full border-2 border-ink px-3 py-0.5 font-display text-xs font-semibold text-ink"
+              style={{ backgroundColor: FILTER_TYPER[t]?.farge || farge }}
+            >
+              {typeNavnFilter(t, locale)}
+            </span>
+          ))}
         </span>
         <span
           className="inline-flex items-center rounded-full border-2 border-ink px-3 py-0.5 font-display text-xs font-semibold text-ink"
@@ -60,7 +79,7 @@ export function CampCard({ camp, tekst, alderFilter = "" }: { camp: CampView; te
           <dt className="sr-only">Uke</dt>
           <CalendarIcon className="mt-0.5 h-4 w-4 shrink-0 text-ink" />
           <dd>
-            <span className="font-medium">{camp.ukeLabel}</span>
+            <span className="font-medium" data-forventet-uke={forventetListe.length ? "1" : undefined}>{ukeVisning}</span>
             {camp.datoLabel ? <span className="text-muted"> · {camp.datoLabel}</span> : null}
           </dd>
         </div>
