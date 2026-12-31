@@ -380,8 +380,10 @@ test("importert skolerute og leirer", () => {
   assert.equal(skolerute.some((r) => r.kildeType === "ikke funnet"), false);
   assert.equal(leirer.length, 628);
   assert.equal(leirer.filter((e) => e.status === "verifisert").length, 54);
-  assert.equal(leirer.filter((e) => e.status === "delvis").length, 28);
-  assert.equal(leirer.filter((e) => e.status === "forventet").length, 546);
+  // Endret 28→32 på grunn av Bergen-rettelsen 31.12.2026.
+  assert.equal(leirer.filter((e) => e.status === "delvis").length, 32);
+  // Endret 546→542 på grunn av Bergen-rettelsen 31.12.2026.
+  assert.equal(leirer.filter((e) => e.status === "forventet").length, 542);
   const fjor = leirer.filter((e) => erFjoraarsSommer(e));
   assert.ok(fjor.length > 0);
   for (const e of fjor) {
