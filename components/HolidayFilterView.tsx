@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useState } from "react";
+import { sorterEtterUke, sorteringsPlass, ukeGruppe } from "@/lib/sortering.mjs";
 import { CampCard } from "@/components/CampCard";
 import { statusMerke, typeGruppeNokkel } from "@/lib/design";
 import { FILTER_TYPER, filterTyper, normaliserType, typeNavnFilter } from "@/lib/typer.mjs";
@@ -17,6 +18,7 @@ export function HolidayFilterView({
   midtISlot,
   kommuneFerie,
   filterKommuner,
+  iDag = "",
 }: {
   leirer: CampView[];
   tekst: Copy;
@@ -26,6 +28,8 @@ export function HolidayFilterView({
   kommuneFerie?: Record<string, string>;
   /** Alle kjente kommuner (også uten tilbud), med fylke og skolerute-lenke. */
   filterKommuner?: { slug: string; navn: string; fylke: string | null; skoleruteHref: string | null }[];
+  /** Byggedato, slik at server og nettleser sorterer likt. */
+  iDag?: string;
 }) {
   const [kommune, setKommune] = useState("");
   const [uke, setUke] = useState("");
@@ -73,6 +77,8 @@ export function HolidayFilterView({
   const kommuner = useMemo(() => {
     const sett = new Map<string, string>();
     for (const c of leirer) sett.set(c.kommuneSlug, c.kommune);
+    // W-012: samleverdien «Flere» er ikke en kommune. Tilbudet vises fortsatt i listen.
+    sett.delete("flere");
     // W-002: valgt ?kommune= skal vises i feltet også når kommunen har 0 tilbud på denne siden.
     if (kommune && !sett.has(kommune)) {
       const kjent = filterKommuner?.find((k) => k.slug === kommune);
@@ -143,11 +149,7 @@ export function HolidayFilterView({
         return aa - ab || a.tittel.localeCompare(b.tittel, tekst.htmlLang);
       });
     } else {
-      kopi.sort((a, b) => {
-        const da = a.datoFra || "9999";
-        const db = b.datoFra || "9999";
-        return da.localeCompare(db) || a.tittel.localeCompare(b.tittel, tekst.htmlLang);
-      });
+      kopi.splice(0, kopi.length, ...sorterEtterUke(kopi, iDag, uke, tekst.htmlLang));
     }
     // Ukjent alder står alltid etter bekreftede alders-treff, uansett sortering.
     if (alder) {
@@ -157,7 +159,7 @@ export function HolidayFilterView({
       ];
     }
     return kopi;
-  }, [leirer, filterLeirer, kommune, uke, alder, valgteTyper, kunApen, sortering, tekst.htmlLang]);
+  }, [leirer, filterLeirer, kommune, uke, alder, valgteTyper, kunApen, sortering, tekst.htmlLang, iDag]);
 
   const f = { kommune, uke, alder, typer: valgteTyper, apen: kunApen };
   const ukjente = alder ? filtrert.filter((c) => alderStatus(c, alder) === "ukjent").length : 0;
@@ -200,7 +202,7 @@ export function HolidayFilterView({
     if (!valgtKommuneUtenTilbud || !valgtKommuneInfo?.fylke || !filterKommuner) return [];
     const info = new Map(filterKommuner.map((k) => [k.slug, k]));
     return [...fasetter.kommuneTall.entries()]
-      .filter(([slug, tall]) => slug !== kommune && info.get(slug)?.fylke === valgtKommuneInfo.fylke && tall.kjent + tall.ukjent > 0)
+      .filter(([slug, tall]) => slug !== kommune && slug !== "flere" && info.get(slug)?.fylke === valgtKommuneInfo.fylke && tall.kjent + tall.ukjent > 0)
       .map(([slug, tall]) => ({ slug, tall, navn: info.get(slug)?.navn || slug }))
       .sort((a, b) => b.tall.kjent - a.tall.kjent || b.tall.ukjent - a.tall.ukjent || a.navn.localeCompare(b.navn, tekst.htmlLang))
       .slice(0, 5);
@@ -565,27 +567,63 @@ export function HolidayFilterView({
 
         {filtrert.length ? (
           <>
-            {midtISlot && aktiveFiltre === 0 && filtrert.length > 6 ? (
-              <>
+            {(midtISlot && aktiveFiltre === 0 && filtrert.length > 6 ? [filtrert.slice(0, 6), filtrert.slice(6)] : [filtrert]).map((del, delIndeks) => {
+              const kort = (liste: CampView[]) => (
                 <div className="camp-grid">
-                  {filtrert.slice(0, 6).map((camp) => (
+                  {liste.map((camp) => (
                     <CampCard key={camp.id} camp={camp} tekst={tekst} alderFilter={alder} ukeFilter={uke} />
                   ))}
                 </div>
-                {midtISlot}
-                <div className="camp-grid">
-                  {filtrert.slice(6).map((camp) => (
-                    <CampCard key={camp.id} camp={camp} tekst={tekst} alderFilter={alder} ukeFilter={uke} />
-                  ))}
-                </div>
-              </>
-            ) : (
-              <div className="camp-grid">
-                {filtrert.map((camp) => (
-                  <CampCard key={camp.id} camp={camp} tekst={tekst} alderFilter={alder} ukeFilter={uke} />
-                ))}
-              </div>
-            )}
+              );
+              let innhold: React.ReactNode = kort(del);
+              if (sortering === "uke") {
+                const gruppeFor = (c: CampView) => (alder && alderStatus(c, alder) === "ukjent" ? "ukjent|" : "") + ukeGruppe(c, iDag, uke);
+                const grupper: { nokkel: string; start: number; liste: CampView[] }[] = [];
+                const offset = delIndeks === 0 ? 0 : 6;
+                del.forEach((c, j) => {
+                  const nokkel = gruppeFor(c);
+                  const sist = grupper[grupper.length - 1];
+                  if (sist && sist.nokkel === nokkel) sist.liste.push(c);
+                  else grupper.push({ nokkel, start: offset + j, liste: [c] });
+                });
+                const aar = new Set(filtrert.map((c) => sorteringsPlass(c, iDag, uke).nokkel.slice(0, 4)).filter((x) => x !== "9999"));
+                innhold = (
+                  <div className="space-y-5">
+                    {grupper.map((g, gi) => {
+                      const fortsetter = g.start > 0 && gruppeFor(filtrert[g.start - 1]) === g.nokkel;
+                      let n = g.liste.length;
+                      for (let k = g.start - 1; k >= 0 && gruppeFor(filtrert[k]) === g.nokkel; k--) n++;
+                      for (let k = g.start + g.liste.length; k < filtrert.length && gruppeFor(filtrert[k]) === g.nokkel; k++) n++;
+                      const plass = sorteringsPlass(g.liste[0], iDag, uke);
+                      const ukeNr = Number(plass.nokkel.slice(5));
+                      const aarNr = plass.nokkel.slice(0, 4);
+                      const ukeNavn = plass.gruppe === 2
+                        ? tr("Uke ikke oppgitt", "Vecka inte angiven", "Week not specified")
+                        : tr("Uke ", "Vecka ", "Week ") + ukeNr + (aar.size > 1 ? ", " + aarNr : "");
+                      return (
+                        <Fragment key={g.nokkel + "-" + g.start}>
+                          <div data-uke-overskrift={fortsetter ? undefined : plass.nokkel} className={gi > 0 ? "pt-2" : ""}>
+                            {fortsetter ? null : (
+                              <p id={"ukegruppe-" + g.start} className="mb-3 border-b-2 border-line pb-1 font-display text-lg font-bold text-ink">
+                                {ukeNavn}{g.nokkel.startsWith("ukjent|") ? tr(" · uten oppgitt alder", " · utan angiven ålder", " · no age given") : ""}{" "}
+                                <span className="font-sans text-sm font-medium text-muted">· {n} {tilbudOrd(n, locale)}</span>
+                              </p>
+                            )}
+                            {kort(g.liste)}
+                          </div>
+                        </Fragment>
+                      );
+                    })}
+                  </div>
+                );
+              }
+              return (
+                <Fragment key={delIndeks}>
+                  {delIndeks === 1 ? midtISlot : null}
+                  {innhold}
+                </Fragment>
+              );
+            })}
           </>
         ) : valgtKommuneUtenTilbud ? (
           <div className="rounded-[22px] border-2 border-ink bg-paper-2 p-6" data-tom-kommune>

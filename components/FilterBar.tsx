@@ -52,7 +52,7 @@ export function FilterBar({
     for (const camp of leirer) {
       if (land && camp.land !== land) continue;
       if (region && camp.regionSlug !== region) continue;
-      sett.set(camp.kommuneSlug, camp.kommune);
+      if (camp.kommuneSlug !== "flere") sett.set(camp.kommuneSlug, camp.kommune);
     }
     return [...sett.entries()].sort((a, b) => a[1].localeCompare(b[1], tekst.htmlLang));
   }, [leirer, land, region, tekst.htmlLang]);
