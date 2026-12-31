@@ -240,31 +240,31 @@ Se også [Sommerleir i Bergen](/sommerleir/bergen/).
   Ventet uke 26, 33 (ikke bekreftet) · fotballskole · Nesttun, Bergen · 7–12 år, 6–12 år
   _**Forventet** – 2027-dato ikke publisert ennå på arrangørens side (slik merket på WeekSlot 30.11.2026)._
 
-- **[Friidrettsleir (Skansemyren) uke 27](/leir/tif-viking-friidrettsleir-skansemyren-uke-27-bergen-bergen/) (forventet, ikke bekreftet for 2027)** (TIF Viking)
+- **Friidrettsleir (Skansemyren) uke 27 (forventet, ikke bekreftet for 2027)** (TIF Viking)
   Ventet uke 27 (ikke bekreftet) · Idrett · Bergen · 7–12 år
   _**Forventet** – 2027-dato ikke publisert ennå på arrangørens side (slik merket på WeekSlot 30.11.2026)._
 
-- **[Friluftsleir uke 27](/leir/tif-viking-friluftsleir-uke-27-bergen-bergen/) (forventet, ikke bekreftet for 2027)** (TIF Viking)
+- **Friluftsleir uke 27 (forventet, ikke bekreftet for 2027)** (TIF Viking)
   Ventet uke 27 (ikke bekreftet) · Idrett · Bergen · 9–13 år
   _**Forventet** – 2027-dato ikke publisert ennå på arrangørens side (slik merket på WeekSlot 30.11.2026)._
 
-- **[Fun Dance med sport uke 27](/leir/tif-viking-fun-dance-med-sport-uke-27-bergen-bergen/) (forventet, ikke bekreftet for 2027)** (TIF Viking)
+- **Fun Dance med sport uke 27 (forventet, ikke bekreftet for 2027)** (TIF Viking)
   Ventet uke 27 (ikke bekreftet) · Idrett · Bergen · 9–13 år
   _**Forventet** – 2027-dato ikke publisert ennå på arrangørens side (slik merket på WeekSlot 30.11.2026)._
 
-- **[Fun Sport aktivitetsleir uke 27](/leir/tif-viking-fun-sport-aktivitetsleir-uke-27-bergen-bergen/) (forventet, ikke bekreftet for 2027)** (TIF Viking)
+- **Fun Sport aktivitetsleir uke 27 (forventet, ikke bekreftet for 2027)** (TIF Viking)
   Ventet uke 27 (ikke bekreftet) · Idrett · Bergen · 7–10 år
   _**Forventet** – 2027-dato ikke publisert ennå på arrangørens side (slik merket på WeekSlot 30.11.2026)._
 
-- **[Håndballskole uke 27](/leir/tif-viking-handballskole-uke-27-bergen-bergen/) (forventet, ikke bekreftet for 2027)** (TIF Viking)
+- **Håndballskole uke 27 (forventet, ikke bekreftet for 2027)** (TIF Viking)
   Ventet uke 27 (ikke bekreftet) · Idrett · Bergen · 9–13 år
   _**Forventet** – 2027-dato ikke publisert ennå på arrangørens side (slik merket på WeekSlot 30.11.2026)._
 
-- **[Kampsportleir uke 27](/leir/tif-viking-kampsportleir-uke-27-bergen-bergen/) (forventet, ikke bekreftet for 2027)** (TIF Viking)
+- **Kampsportleir uke 27 (forventet, ikke bekreftet for 2027)** (TIF Viking)
   Ventet uke 27 (ikke bekreftet) · Idrett · Bergen · 9–16 år
   _**Forventet** – 2027-dato ikke publisert ennå på arrangørens side (slik merket på WeekSlot 30.11.2026)._
 
-- **[Power Camp (funksjonell trening) uke 27](/leir/tif-viking-power-camp-funksjonell-trening-uke-27-bergen-bergen/) (forventet, ikke bekreftet for 2027)** (TIF Viking)
+- **Power Camp (funksjonell trening) uke 27 (forventet, ikke bekreftet for 2027)** (TIF Viking)
   Ventet uke 27 (ikke bekreftet) · Idrett · Bergen · 13–16 år
   _**Forventet** – 2027-dato ikke publisert ennå på arrangørens side (slik merket på WeekSlot 30.11.2026)._
 
@@ -280,7 +280,7 @@ Se også [Sommerleir i Bergen](/sommerleir/bergen/).
   Ventet uke 27 (ikke bekreftet) · fotballskole · Flaktveit, Bergen · 6–12 år
   _**Forventet** – 2027-dato ikke publisert ennå på arrangørens side (slik merket på WeekSlot 30.11.2026)._
 
-- **[Volleyball- og beachvolleyballeir uke 27](/leir/tif-viking-volleyball-og-beachvolleyballeir-uke-27-bergen-bergen/) (forventet, ikke bekreftet for 2027)** (TIF Viking)
+- **Volleyball- og beachvolleyballeir uke 27 (forventet, ikke bekreftet for 2027)** (TIF Viking)
   Ventet uke 27 (ikke bekreftet) · Idrett · Bergen · 12–18 år
   _**Forventet** – 2027-dato ikke publisert ennå på arrangørens side (slik merket på WeekSlot 30.11.2026)._
 
@@ -293,15 +293,15 @@ Se også [Sommerleir i Bergen](/sommerleir/bergen/).
   _**Forventet** – 2027-dato ikke publisert ennå på arrangørens side (slik merket på WeekSlot 30.11.2026)._
 
 
-- **[Friluftsleir uke 33](/leir/tif-viking-friluftsleir-uke-33-bergen-bergen/) (forventet, ikke bekreftet for 2027)** (TIF Viking)
+- **Friluftsleir uke 33 (forventet, ikke bekreftet for 2027)** (TIF Viking)
   Ventet uke 33 (ikke bekreftet) · Idrett · Bergen · 9–13 år
   _**Forventet** – 2027-dato ikke publisert ennå på arrangørens side (slik merket på WeekSlot 30.11.2026)._
 
-- **[Fun Dance med sport uke 33](/leir/tif-viking-fun-dance-med-sport-uke-33-bergen-bergen/) (forventet, ikke bekreftet for 2027)** (TIF Viking)
+- **Fun Dance med sport uke 33 (forventet, ikke bekreftet for 2027)** (TIF Viking)
   Ventet uke 33 (ikke bekreftet) · Idrett · Bergen · 9–13 år
   _**Forventet** – 2027-dato ikke publisert ennå på arrangørens side (slik merket på WeekSlot 30.11.2026)._
 
-- **[Fun Sport aktivitetsleir uke 33](/leir/tif-viking-fun-sport-aktivitetsleir-uke-33-bergen-bergen/) (forventet, ikke bekreftet for 2027)** (TIF Viking)
+- **Fun Sport aktivitetsleir uke 33 (forventet, ikke bekreftet for 2027)** (TIF Viking)
   Ventet uke 33 (ikke bekreftet) · Idrett · Bergen · 7–10 år
   _**Forventet** – 2027-dato ikke publisert ennå på arrangørens side (slik merket på WeekSlot 30.11.2026)._
 
@@ -309,7 +309,7 @@ Se også [Sommerleir i Bergen](/sommerleir/bergen/).
   Ventet uke 33 (ikke bekreftet) · turn · Bergen · 6–13 år
   _**Forventet** – 2027-dato ikke publisert ennå på arrangørens side (slik merket på WeekSlot 30.11.2026)._
 
-- **[Volleyballeir (Åsane arena) uke 33](/leir/tif-viking-volleyballeir-asane-arena-uke-33-bergen-bergen/) (forventet, ikke bekreftet for 2027)** (TIF Viking)
+- **Volleyballeir (Åsane arena) uke 33 (forventet, ikke bekreftet for 2027)** (TIF Viking)
   Ventet uke 33 (ikke bekreftet) · Idrett · Bergen · 12–18 år
   _**Forventet** – 2027-dato ikke publisert ennå på arrangørens side (slik merket på WeekSlot 30.11.2026)._
 
@@ -759,7 +759,7 @@ Se også [Sommerleir i Drammen](/sommerleir/drammen/).
   Ventet uke 29 (ikke bekreftet) · fotballskole · Drammen · 6–12 år
   _**Forventet** – 2027-dato ikke publisert ennå på arrangørens side (slik merket på WeekSlot 30.11.2026)._
 
-- **[Sommerskole: seiling, lek og turer (4.–7. klasse)](/leir/5-drammen-sjospeidergruppe-sommerskole-seiling-lek-og-turer-4-7-klasse-drammen-drammen/) (forventet, ikke bekreftet for 2027)** (Drammen)
+- **Sommerskole: seiling, lek og turer (4.–7. klasse) (forventet, ikke bekreftet for 2027)** (Drammen)
   Ventet uke 32–33 (ikke bekreftet) · Sjø og seiling · Drammen · 9–12 år
   _**Forventet** – 2027-dato ikke publisert ennå på arrangørens side (slik merket på WeekSlot 30.11.2026)._
 
@@ -767,7 +767,7 @@ Se også [Sommerleir i Drammen](/sommerleir/drammen/).
   Ventet uke 33 (ikke bekreftet) · fotballskole · Drammen · 13–16 år
   _**Forventet** – 2027-dato ikke publisert ennå på arrangørens side (slik merket på WeekSlot 30.11.2026)._
 
-- **[En smak av speiding (4.–7. klasse, Teggern)](/leir/6-drammen-ms-speidergruppe-en-smak-av-speiding-4-7-klasse-teggern-drammen-drammen/) (forventet, ikke bekreftet for 2027)** (Drammen)
+- **En smak av speiding (4.–7. klasse, Teggern) (forventet, ikke bekreftet for 2027)** (Drammen)
   Ventet uke 33 (ikke bekreftet) · friluftsleir · Drammen · 9–12 år
   _**Forventet** – 2027-dato ikke publisert ennå på arrangørens side (slik merket på WeekSlot 30.11.2026)._
 
@@ -1411,7 +1411,7 @@ Se også [Sommerleir i Arendal](/sommerleir/arendal/).
   Ventet uke 27 (ikke bekreftet) · Realfag · Arendal · 7–8 år
   _**Forventet** – 2027-dato ikke publisert ennå på arrangørens side (slik merket på WeekSlot 30.11.2026)._
 
-- **[Sommerskole «Demokrati og kunst» (5.–7. trinn)](/leir/arendal-kulturskole-kulturkammeret-sommerskole-demokrati-og-kunst-5-7-trinn-arendal-arendal/) (forventet, ikke bekreftet for 2027)** (Arendal kulturskole / Kulturkammeret)
+- **Sommerskole «Demokrati og kunst» (5.–7. trinn) (forventet, ikke bekreftet for 2027)** (Arendal kulturskole / Kulturkammeret)
   Ventet uke 32 (ikke bekreftet) · kreativt verksted · Arendal · 10–12 år
   _**Forventet** – 2027-dato ikke publisert ennå på arrangørens side (slik merket på WeekSlot 30.11.2026)._
 
