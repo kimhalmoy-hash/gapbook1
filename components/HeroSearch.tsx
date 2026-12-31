@@ -6,6 +6,7 @@ import { HolidayIcon } from "@/components/Icons";
 import { FERIE_FARGE } from "@/lib/design";
 import type { Copy, Locale } from "@/lib/i18n";
 import type { CampView, SideModell } from "@/lib/katalog";
+import { sorterEtterUke } from "@/lib/sortering.mjs";
 import { alderHjelp, alderStatus, erForventetUke, fasettTekst as fasett, filterUker, iSesong, maalForUke, fjernFiltre, passerFilter, tilbudOrd, tomForslag, utenAlderTekst } from "@/lib/filter.mjs";
 
 type KommuneInfo = SideModell["skoleaarKommuner"][number];
@@ -32,6 +33,7 @@ export function HeroSearch({
   sesonger,
   skoleaarKommuner,
   etterSok,
+  iDag = "",
 }: {
   leirer: CampView[];
   tekst: Copy;
@@ -40,6 +42,7 @@ export function HeroSearch({
   skoleaarKommuner: KommuneInfo[];
   /** Valgfritt innhold rett etter søket og før «Skoleåret» (Starlink-verveboksen på norsk forside). */
   etterSok?: React.ReactNode;
+  iDag?: string;
 }) {
   const [kommune, setKommune] = useState("");
   const [ferieEllerUke, setFerieEllerUke] = useState("");
@@ -133,6 +136,7 @@ export function HeroSearch({
     const sett = new Map<string, string>();
     for (const k of skoleaarKommuner) sett.set(k.slug, k.navn);
     for (const c of leirer) sett.set(c.kommuneSlug, c.kommune);
+    sett.delete("flere");
     return [...sett.entries()].sort((a, b) => a[1].localeCompare(b[1], tekst.htmlLang));
   }, [leirer, skoleaarKommuner, tekst.htmlLang]);
 
@@ -197,12 +201,13 @@ export function HeroSearch({
       apen: false,
     };
     const ut = leirer.filter((c) => (!ferie || iSesong(c, ferie)) && passerFilter(c, f));
-    if (!alder) return ut;
+    const sortert = ferieEllerUke.startsWith("uke:") ? sorterEtterUke(ut, iDag, ferieEllerUke.slice(4), tekst.htmlLang) : ut;
+    if (!alder) return sortert;
     return [
-      ...ut.filter((c) => alderStatus(c, alder) !== "ukjent"),
-      ...ut.filter((c) => alderStatus(c, alder) === "ukjent"),
+      ...sortert.filter((c) => alderStatus(c, alder) !== "ukjent"),
+      ...sortert.filter((c) => alderStatus(c, alder) === "ukjent"),
     ];
-  }, [leirer, kommune, ferieEllerUke, alder]);
+  }, [leirer, kommune, ferieEllerUke, alder, iDag, tekst.htmlLang]);
 
   type Tall = { kjent: number; ukjent: number };
   const heroTall = (() => {
@@ -279,7 +284,7 @@ export function HeroSearch({
   const kommerLabel = locale === "sv" ? "kommer" : locale === "en" ? "soon" : "kommer";
   const nullstillLabel = locale === "sv" ? "Rensa sökning" : locale === "en" ? "Reset search" : "Nullstill søk";
 
-  const antallKommuner = new Set(leirer.map((c) => c.kommuneSlug)).size;
+  const antallKommuner = new Set(leirer.map((c) => c.kommuneSlug).filter((k) => k !== "flere")).size;
   const standardTekst =
     locale === "sv"
       ? `${leirer.length} erbjudanden i ${antallKommuner} kommuner`

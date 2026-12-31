@@ -4,6 +4,8 @@ import { CampGrid } from "@/components/CampCard";
 import { CampDetail } from "@/components/CampDetail";
 import { FremhevetSide } from "@/components/FremhevetSide";
 import { HeroSearch } from "@/components/HeroSearch";
+import { KommuneSok } from "@/components/KommuneSok";
+import { ValgtFerieKommune } from "@/components/ValgtFerieKommune";
 import { HolidayFilterView } from "@/components/HolidayFilterView";
 import { Footer, Header, Landvelger, SetLang } from "@/components/Chrome";
 import { LogoMark } from "@/components/Icons";
@@ -13,7 +15,7 @@ import { StarlinkVerve } from "@/components/StarlinkVerve";
 import { ETIKETTER, adsenseAktiv, annonsePlasser } from "@/lib/annonser.mjs";
 import { typeFarge, typeGruppeNokkel, typeVisningsNavn, utgiverTekst } from "@/lib/design";
 import { fyll, type Copy, type Locale } from "@/lib/i18n";
-import { indekserbar, jsonLd, mailto, modell, sammeSti, type CampView, type Rute } from "@/lib/katalog";
+import { I_DAG, indekserbar, jsonLd, mailto, modell, sammeSti, type CampView, type Rute } from "@/lib/katalog";
 import { landvelger } from "@/lib/landvelger.mjs";
 import { starlinkVerveAntall } from "@/lib/starlink-verve.mjs";
 import { lesPersonvernMd, parsePersonvern, type Inline, type PersonvernBlokk } from "@/lib/personvern.mjs";
@@ -241,6 +243,7 @@ function Hjem({ side, plasser, starlink }: { side: ReturnType<typeof modell>; pl
           sesonger={side.sesongLenker}
           skoleaarKommuner={side.skoleaarKommuner}
           etterSok={<StarlinkVerve antall={starlink} plass="topp" />}
+          iDag={I_DAG}
         />
       </section>
 
@@ -309,6 +312,12 @@ function KommunerSide({ side, starlink }: { side: ReturnType<typeof modell>; sta
       <h1 className="mt-4 font-display text-[34px] font-bold leading-tight text-ink sm:text-[48px]">{side.h1}</h1>
       <p className="mt-3 max-w-2xl text-base text-muted sm:text-lg">{side.ingress}</p>
 
+      <KommuneSok
+        locale={side.rute.locale}
+        totalt={side.skoleaarKommuner.length}
+        medTilbud={side.skoleaarKommuner.filter((k) => k.antallTilbud > 0).length}
+      />
+
       <StarlinkVerve antall={starlink} plass="topp" />
 
       {starlink >= 3 && side.skoleaarKommuner.length > 12 ? (
@@ -340,12 +349,16 @@ function KommuneListe({
         {kommuner.map((k) => {
           const uker = [
             k.vinter ? `Vinter: ${ukeOrd} ${k.vinter}` : null,
-            k.sommer ? `Sommer: ${ukeOrd} ${k.sommer}` : null,
+            k.sommer
+              ? (k.sommerFra
+                  ? (locale === "sv" ? "Sommar: från v. " : locale === "en" ? "Summer: from w. " : "Sommer: fra uke ")
+                  : "Sommer: " + ukeOrd + " ") + k.sommer
+              : null,
           ]
             .filter(Boolean)
             .join(" · ");
           return (
-            <li key={k.slug}>
+            <li key={k.slug} data-kommune-navn={k.navn} data-kommune-tilbud={k.antallTilbud}>
               <a
                 href={k.href}
                 className="flex min-h-[72px] flex-col justify-between rounded-[18px] border-2 border-ink bg-card px-4 py-3 text-ink no-underline hover:bg-paper-2"
@@ -644,6 +657,24 @@ function Innhold({ side, plasser, starlink }: { side: ReturnType<typeof modell>;
         </p>
       ) : null}
       {side.ingress ? <p className="mt-4 max-w-2xl text-base text-muted sm:text-lg">{side.ingress}</p> : null}
+      {side.rute.kind === "sesong" && !brukFilterPanel && side.filterKommuner.length > 0 ? (
+        <ValgtFerieKommune linjer={Object.fromEntries(side.filterKommuner.map((k) => {
+          const f = side.ferieListe.find((x) => x.slug === k.slug);
+          const locale = side.rute.locale;
+          const host = side.rute.kind === "sesong" && side.rute.navn === "host";
+          const ifEmpty = host
+            ? (locale === "sv"
+                ? k.navn + ": datumet är inte fastställt än."
+                : locale === "en"
+                  ? k.navn + ": the dates have not been set yet."
+                  : k.navn + ": tidspunktet er ikke fastsatt ennå.")
+            : (locale === "sv" ? "Vald kommun: " : locale === "en" ? "Selected municipality: " : "Valgt kommune: ") + k.navn;
+          const line = f
+            ? k.navn + " · " + f.label + ": " + f.dato + (f.uker ? " (" + fyll(tekst.week, { nr: f.uker }) + ")" : "")
+            : ifEmpty;
+          return [k.slug, line];
+        }))} />
+      ) : null}
       <StarlinkVerve antall={starlink} plass="topp" />
       {side.regionKalender ? <RegionKalender kalender={side.regionKalender} kilde={tekst.source} starlink={starlink} /> : null}
       {side.skoleruteKort ? (
@@ -698,6 +729,7 @@ function Innhold({ side, plasser, starlink }: { side: ReturnType<typeof modell>;
               midtISlot={<AnnonsePlass navn="H-3" plasser={plasser} tekst={tekst} />}
               kommuneFerie={kommuneFerieLinjer(side)}
               filterKommuner={side.filterKommuner}
+              iDag={I_DAG}
             />
           ) : (
             <CampGrid

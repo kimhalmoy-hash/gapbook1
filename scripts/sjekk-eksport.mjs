@@ -15,6 +15,7 @@ import { adsenseAktiv, MAKS_PLASSER } from "../lib/annonser.mjs";
 import { CONSENT_DEFAULT_SCRIPT } from "../lib/samtykke.mjs";
 import site from "../config/site.json" with { type: "json" };
 import { sjekkHubber } from "./sjekk-hubber.mjs";
+import { sjekkInternlenker } from "./sjekk-internlenker.mjs";
 
 const ROT = path.resolve(import.meta.dirname, "..");
 const args = process.argv.slice(2);
@@ -223,6 +224,13 @@ for (const f of alle) {
 }
 // Hub-robots i bygget og sitemap mot forventede indekserbare/tilbakeholdte hubber (Idees beslutning 16.12.2026 kl. 21:09).
 for (const f of sjekkHubber(mappe)) krev(false, `hubber: ${f}`);
+
+// W-023: tilleggskontroll. Alle interne lenker skal føre til en bygd side eller en fungerende videresending.
+{
+  const intern = sjekkInternlenker(mappe);
+  for (const f of intern.feil) krev(false, f);
+  console.log("sjekk-internlenker: " + intern.lenker + " interne lenker på " + intern.sider + " HTML-sider, " + intern.feil.length + " feil");
+}
 
 const robotsTxt = readFileSync(path.join(mappe, "robots.txt"), "utf8");
 krev(!/^Host:/m.test(robotsTxt), "robots.txt: Host-linja skal være borte");
