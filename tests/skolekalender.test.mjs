@@ -15,7 +15,7 @@ const geo = JSON.parse(readFileSync(new URL("../data/geografi.json", import.meta
 const rader = lesSkolekalender();
 
 test("skolekalenderen følger skjema v2", () => {
-  assert.equal(rader.length, 2021); // 1938→1996: no.csv 14.12.2026 (ISO-uker og kilder for 2026/27, nye rader for 2027/28); 1996→2001: no.csv 21.12.2026, 24.12.2026 GO fra Idee (6 påskeferier 2026/27 oppdatert + Hyllestad 2027/28: 1 plassholder erstattet av 6 verifiserte rader); 2001→2021: no.csv 28.12.2026, engangs-GO fra Idee for kveldspubliseringen 28.12.2026 kl. 20:30 (20 verifiserte rader: Rana, Aurskog-Høland, Årdal, Fjaler)
+  assert.equal(rader.length, 2069); // full omsjekk 01.01.2027. // 1938→1996: no.csv 14.12.2026 (ISO-uker og kilder for 2026/27, nye rader for 2027/28); 1996→2001: no.csv 21.12.2026, 24.12.2026 GO fra Idee (6 påskeferier 2026/27 oppdatert + Hyllestad 2027/28: 1 plassholder erstattet av 6 verifiserte rader); 2001→2021: no.csv 28.12.2026, engangs-GO fra Idee for kveldspubliseringen 28.12.2026 kl. 20:30 (20 verifiserte rader: Rana, Aurskog-Høland, Årdal, Fjaler)
   assert.deepEqual(validerSkolekalender(rader), []);
   const uke = /^\d{4}-W\d{2}$/;
   assert.ok(rader.every((rad) => !rad.iso_uke_fra || uke.test(rad.iso_uke_fra)));
