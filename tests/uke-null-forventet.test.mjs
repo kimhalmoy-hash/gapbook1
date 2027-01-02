@@ -177,14 +177,15 @@ const ider = ["testleir-vinter-vinter2027-u7", "testleir-sommer-sommer2027-u27"]
 for (const locale of ["nb", "sv", "en"]) {
   const pre = locale === "nb" ? [] : [locale];
   const hjem = k.modell(k.finnRute(pre));
+  const mangler = { nb: "Uke ikke oppgitt", sv: "Vecka inte angiven", en: "Week not stated" }[locale];
   for (const id of ider) {
     const c = hjem.leirer.find((x) => x.ukerader.some((r) => r.id === id));
     assert.ok(c, locale + " mangler " + id);
-    assert.equal(c.ukeLabel, "");
+    assert.equal(c.ukeLabel, mangler);
     assert.deepEqual(c.uker, []);
     assert.deepEqual(c.sorterUker, []);
     assert.equal(c.ukerader[0].id, id);
-    assert.equal(c.ukerader[0].ukeLabel, "");
+    assert.equal(c.ukerader[0].ukeLabel, mangler);
     const samme = hjem.leirer.filter((x) => x.sesong === c.sesong && x.id !== c.id);
     assert.ok(samme.length > 0);
     const pos = hjem.leirer.indexOf(c);
@@ -193,7 +194,9 @@ for (const locale of ["nb", "sv", "en"]) {
     const tekst = copy(locale);
     const kortHtml = renderToStaticMarkup(React.createElement(CampCard, { camp: c, tekst }));
     assert.ok(kortHtml.includes(c.tittel));
-    assert.doesNotMatch(kortHtml, /sr-only">Uke<|Forventet uke|Förväntad vecka|Expected week|data-forventet-uke/);
+    assert.ok(kortHtml.includes(mangler), locale);
+    assert.doesNotMatch(kortHtml, /Forventet uke|Förväntad vecka|Expected week|data-forventet-uke/);
+    if (locale !== "nb") assert.doesNotMatch(kortHtml, /sr-only">Uke<|Uke ikke oppgitt/);
 
     const detalj = k.finnRute(c.href.split("/").filter(Boolean));
     assert.ok(detalj, c.href);
@@ -203,7 +206,8 @@ for (const locale of ["nb", "sv", "en"]) {
     const detaljHtml = renderToStaticMarkup(React.createElement(CampDetail, { camp: side.leirer[0], crumbs: side.crumbs, tekst: side.tekst, locale }));
     const nar = detaljHtml.match(/<dd class="mt-1.5">([\s\S]*?)<\/dd>/);
     assert.ok(nar);
-    assert.doesNotMatch(nar[1], /uke|vecka|week|null/i);
+    assert.ok(nar[1].includes(mangler), locale);
+    assert.doesNotMatch(nar[1], /(?:uke|vecka|week)\s*\d|null/i);
   }
 }
 let ukesider = 0;
@@ -222,7 +226,7 @@ assert.ok(ukesider > 0);`);
   assert.equal(r.status, 0, r.stdout + "\n" + r.stderr);
 });
 
-test("(d) kort på landsider viser ingen ukeetikett for forventede leirer med uke null", () => {
+test("(d) kort på landsider viser oversatt tekst når forventede leirer har uke null", () => {
   // Gjenbruker TypeScript-lasteren fra forrige test.
   const kjor = String.raw`import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -248,13 +252,15 @@ for (const [land, maal, ukeord] of [["DE","de-DE","Woche"],["AT","de-AT","Woche"
     const kort = lagLandkort([variant, vanlig], [variant, vanlig], maal, "2027-01-02");
     const c = kort.find((x) => x.id === variant.id);
     assert.ok(c, land);
-    assert.equal(c.ukeLabel, "", land);
+    const mangler = { DE: "Woche nicht angegeben", AT: "Woche nicht angegeben", SE: "Vecka inte angiven", GB: "Week not stated", IE: "Week not stated" }[land];
+    assert.equal(c.ukeLabel, mangler, land);
     assert.deepEqual(c.uker, [], land);
     assert.deepEqual(c.sorterUker, [], land);
     assert.deepEqual(filterUker(c), [], land);
     assert.deepEqual(sorterEtterUke(kort, "2027-01-02").map((x) => x.id), [vanlig.id, variant.id], land);
     const html = renderToStaticMarkup(React.createElement(CampCard, { camp: c, tekst }));
-    assert.ok(!html.includes(ukeord), land + ": " + html);
+    assert.ok(html.includes(mangler), land + ": " + html);
+    assert.ok(!html.includes(ukeord + " 27"), land + ": " + html);
     assert.ok(!html.includes("null"), land + ": " + html);
     assert.ok(html.includes("AGE-MISSING"), land);
     if (variant.datoFra) assert.ok(html.includes(c.datoLabel), land);

@@ -6,7 +6,7 @@ import { rensTrinnITittel, statusMerke, typeFarge } from "@/lib/design";
 import { filterTyper, typeNavnFilter } from "@/lib/typer.mjs";
 import type { Copy, Locale } from "@/lib/i18n";
 import type { CampView } from "@/lib/katalog";
-import { prisVisning } from "@/lib/pure.mjs";
+import { prisVisning, ukeManglerTekst } from "@/lib/pure.mjs";
 
 export function CampDetail({
   camp,
@@ -28,7 +28,7 @@ export function CampDetail({
   const ukerader = camp.ukerader.length ? camp.ukerader : null;
   const valgtRad = ukerader ? ukerader[aktivIndeks] || ukerader[0] : null;
 
-  const aktivUkeLabel = valgtRad ? valgtRad.ukeLabel : camp.ukeLabel;
+  const aktivUkeLabel = (valgtRad ? valgtRad.ukeLabel : camp.ukeLabel) || (camp.status === "forventet" ? ukeManglerTekst(locale) : "");
   const aktivDatoLabel = valgtRad ? valgtRad.datoLabel : camp.datoLabel;
   const aktivPris = prisVisning(
     valgtRad ? valgtRad.prisLabel : camp.prisLabel,
@@ -98,9 +98,7 @@ export function CampDetail({
                 {narLabel}
               </dt>
               <dd className="mt-1.5">
-                {!aktivUkeLabel && camp.status === "forventet" ? (
-                  aktivDatoLabel ? null : <span className="block font-display text-xl font-bold leading-tight text-ink">{(locale === "sv" ? "Datum inte angivet" : locale === "en" ? "Date not specified" : "Dato ikke oppgitt")}</span>
-                ) : <span className="block font-display text-xl font-bold leading-tight text-ink">{aktivUkeLabel}</span>}
+                <span className="block font-display text-xl font-bold leading-tight text-ink">{aktivUkeLabel}</span>
                 {aktivDatoLabel ? <span className="mt-0.5 block text-sm text-muted">{aktivDatoLabel}</span> : null}
               </dd>
             </div>
@@ -141,7 +139,7 @@ export function CampDetail({
                         valgt ? "bg-ink text-white" : "bg-card text-ink hover:bg-paper-2"
                       }`}
                     >
-                      {rad.ukeLabel || rad.datoLabel || (locale === "sv" ? "Vecka inte angiven" : locale === "en" ? "Week not specified" : "Uke ikke oppgitt")}
+                      {rad.ukeLabel || (camp.status === "forventet" ? ukeManglerTekst(locale) : rad.ukeLabel)}
                     </button>
                   );
                 })}

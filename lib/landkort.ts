@@ -3,7 +3,7 @@
  * i samme format som kortene på de norske feriesidene (CampView).
  * Lenken på kortet går til arrangøren, som før. Ingen nye ruter og ingen dataendringer.
  */
-import { campUker, erForventetUtenUke, formaterUkeTall, gruppeNokkel, ukeListe, synlig } from "@/lib/pure.mjs";
+import { campUker, erForventetUtenUke, ukeManglerTekst, formaterUkeTall, gruppeNokkel, ukeListe, synlig } from "@/lib/pure.mjs";
 import { sorterUkerFor } from "@/lib/sortering.mjs";
 import { oversettNavnetillegg } from "@/lib/navnetillegg.mjs";
 import { regionSlug, stedSlug } from "@/lib/slug-tabell.mjs";
@@ -174,7 +174,7 @@ export function lagLandkort(sideLeirer: GlobalLeir[], alle: GlobalLeir[], maal: 
       uker,
       sorterUker: sorterUkerFor(medlemmer),
       ukeLabel: medlemmer.every((e) => erForventetUtenUke(e))
-        ? ""
+        ? ukeManglerTekst(sprak)
         : uketall.length ? o.week + " " + formaterUkeTall(uketall) : o.weekMissing,
       fjoraarsUker: null,
       datoLabel: fra.length ? periode(fra[0], til.at(-1) || null, sprak, maal) : null,

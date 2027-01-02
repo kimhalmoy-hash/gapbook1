@@ -4,7 +4,7 @@ import { rensTrinnITittel, statusMerke, typeFarge } from "@/lib/design";
 import { FILTER_TYPER, filterTyper, typeNavnFilter } from "@/lib/typer.mjs";
 import type { Copy, Locale } from "@/lib/i18n";
 import type { CampView } from "@/lib/katalog";
-import { formaterUkeTall, prisVisning } from "@/lib/pure.mjs";
+import { formaterUkeTall, prisVisning, ukeManglerTekst } from "@/lib/pure.mjs";
 import { alderMerking, alderStatus, erForventetUke } from "@/lib/filter.mjs";
 
 /**
@@ -53,7 +53,7 @@ export function CampCard({ camp, tekst, alderFilter = "", ukeFilter = "" }: { ca
       (locale === "de" ? " (basierend auf " : locale === "sv" ? " (utifrån " : locale === "en" ? " (based on " : " (basert på ") +
       ((Number(camp.sesong.match(/(\d{4})$/)?.[1]) || 2027) - 1) +
       ")"
-    : camp.ukeLabel;
+    : camp.ukeLabel || (camp.status === "forventet" ? ukeManglerTekst(locale) : camp.ukeLabel);
 
   return (
     <article
@@ -92,24 +92,14 @@ export function CampCard({ camp, tekst, alderFilter = "", ukeFilter = "" }: { ca
 
       {/* Sone 3: Tre faktalinjer med ikon på desktop; slått sammen til to linjer på mobil (<= 640px) */}
       <dl className="mt-4 grid gap-2 text-sm text-ink">
-        {!ukeVisning && camp.status === "forventet" ? (
-          camp.datoLabel ? (
-            <div className="flex items-start gap-2">
-              <dt className="sr-only">{locale === "de" || locale === "sv" ? "Datum" : locale === "en" ? "Date" : "Dato"}</dt>
-              <CalendarIcon className="mt-0.5 h-4 w-4 shrink-0 text-ink" />
-              <dd><span className="text-muted">{camp.datoLabel}</span></dd>
-            </div>
-          ) : null
-        ) : (
-          <div className="flex items-start gap-2">
-            <dt className="sr-only">{locale === "de" ? "Woche" : locale === "sv" ? "Vecka" : locale === "en" ? "Week" : "Uke"}</dt>
-            <CalendarIcon className="mt-0.5 h-4 w-4 shrink-0 text-ink" />
-            <dd>
-              <span className="font-medium" data-forventet-uke={forventetListe.length ? "1" : undefined}>{ukeVisning}</span>
-              {camp.datoLabel ? <span className="text-muted"> · {camp.datoLabel}</span> : null}
-            </dd>
-          </div>
-        )}
+        <div className="flex items-start gap-2">
+          <dt className="sr-only">{locale === "de" ? "Woche" : locale === "sv" ? "Vecka" : locale === "en" ? "Week" : "Uke"}</dt>
+          <CalendarIcon className="mt-0.5 h-4 w-4 shrink-0 text-ink" />
+          <dd>
+            <span className="font-medium" data-forventet-uke={forventetListe.length ? "1" : undefined}>{ukeVisning}</span>
+            {camp.datoLabel ? <span className="text-muted"> · {camp.datoLabel}</span> : null}
+          </dd>
+        </div>
 
         {/* Mobil: sted og alder på én linje */}
         <div className="flex items-start gap-2 sm:hidden">

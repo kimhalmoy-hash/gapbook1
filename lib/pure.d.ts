@@ -101,6 +101,7 @@ export function sesongDeler(sesong: string | null | undefined): { navn: SesongNa
 export function sommerSideUker(rad: { sommer?: SkoleruteRad["sommer"] } | null | undefined, aar?: number): number[];
 export function ukeNokkel(aar: number, uke: number): string;
 export function parseUkeNokkel(nokkel: string): { aar: number; uke: number } | null;
+export function ukeManglerTekst(sprak: string | null | undefined): string;
 export function erForventetUtenUke(camp: { uke?: number | string | null; status?: string | null }): boolean;
 export function sistISesong<T extends { sesong?: string }>(liste: T[], erUtenUke: (c: T) => boolean, etterGruppe?: ((liste: T[], indeks: number) => number) | null): T[];
 export function erFjoraarsSommer(camp: { sesong?: string | null; status?: string | null }): boolean;

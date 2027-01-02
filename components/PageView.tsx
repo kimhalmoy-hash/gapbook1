@@ -955,7 +955,7 @@ function FlereTilbud({ seksjon }: { seksjon: { rubrikk: string; leirer: CampView
               {camp.tittel}
             </a>
             <span className="mt-1 block text-muted">
-              {camp.tilbyder} · {camp.sted}{camp.ukeLabel ? " · " + camp.ukeLabel : null}
+              {camp.tilbyder} · {camp.sted} · {camp.ukeLabel}
             </span>
           </li>
         ))}

@@ -50,6 +50,7 @@ import {
   besteStatus,
   erFjoraarsSommer,
   erForventetUtenUke,
+  ukeManglerTekst,
   sistISesong,
   formaterUkeTall,
   sommerPeriode,
@@ -925,7 +926,7 @@ function groupView(slugId: string, medlemmer: Leir[], locale: Locale, ferieBadge
       : sted,
     uker: [...new Set(sortert.flatMap((e) => campUker(e)))].sort(),
     ukeLabel: sortert.every((e) => erForventetUtenUke(e))
-      ? ""
+      ? ukeManglerTekst(locale)
       : fjoraarsUker?.length
       ? fyll(tekst.expectedSummer, { aar: sesongAar, fjor: sesongAar - 1, uker: formaterUkeTall(fjoraarsUker) })
       : ukerTekst
@@ -970,7 +971,7 @@ function groupView(slugId: string, medlemmer: Leir[], locale: Locale, ferieBadge
       return {
         id: e.id,
         ukeLabel: erForventetUtenUke(e)
-          ? ""
+          ? ukeManglerTekst(locale)
           : fjor
           ? fyll(tekst.expectedSummerWeek, { fjor: fjorAar, uker: formaterUkeTall(ukeListe(e.uke)) })
           : formatUke(e.uke, tekst),
