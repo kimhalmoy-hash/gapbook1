@@ -4,7 +4,7 @@ import { rensTrinnITittel, statusMerke, typeFarge } from "@/lib/design";
 import { FILTER_TYPER, filterTyper, typeNavnFilter } from "@/lib/typer.mjs";
 import type { Copy, Locale } from "@/lib/i18n";
 import type { CampView } from "@/lib/katalog";
-import { formaterUkeTall, prisVisning } from "@/lib/pure.mjs";
+import { formaterUkeTall, prisVisning, ukeManglerTekst } from "@/lib/pure.mjs";
 import { alderMerking, alderStatus, erForventetUke } from "@/lib/filter.mjs";
 
 /**
@@ -53,7 +53,7 @@ export function CampCard({ camp, tekst, alderFilter = "", ukeFilter = "" }: { ca
       (locale === "de" ? " (basierend auf " : locale === "sv" ? " (utifrån " : locale === "en" ? " (based on " : " (basert på ") +
       ((Number(camp.sesong.match(/(\d{4})$/)?.[1]) || 2027) - 1) +
       ")"
-    : camp.ukeLabel;
+    : camp.ukeLabel || (camp.status === "forventet" ? ukeManglerTekst(locale) : camp.ukeLabel);
 
   return (
     <article

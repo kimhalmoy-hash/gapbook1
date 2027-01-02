@@ -6,6 +6,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { assertKilderTrygge, erHoopit } from "./lib/plattform.mjs";
 import {
+  erForventetUtenUke,
   inneholderPerson,
   isoUke,
   leggTilDager,
@@ -59,7 +60,8 @@ function validerLeirer(leirer) {
     krev(!erHoopit(e.url) && !erHoopit(e.tilbyderUrl), `${hvem}: Hoopit-lenke er ikke tillatt`);
     krev(sesongDeler(e.sesong), `${hvem}: sesong må være vinter|sommer|host|paske|halvterm|jul + år`);
     const uker = ukeListe(e.uke);
-    krev(uker.length > 0, `${hvem}: uke kan ikke leses (${JSON.stringify(e.uke)})`);
+    const utenUke = erForventetUtenUke(e);
+    krev(uker.length > 0 || utenUke, `${hvem}: uke kan ikke leses (${JSON.stringify(e.uke)})`);
     krev(e.datoFra == null || erDato(e.datoFra), `${hvem}: datoFra`);
     krev(e.datoTil == null || erDato(e.datoTil), `${hvem}: datoTil`);
     if (erDato(e.datoFra) && erDato(e.datoTil)) {
@@ -70,7 +72,7 @@ function validerLeirer(leirer) {
       }
       const tett = [...datoUker].every((u) => uker.some((o) => Math.abs(o - u) <= 1));
       const treff = uker.some((o) => [...datoUker].some((u) => Math.abs(o - u) <= 1));
-      krev(e.land === "NO" ? tett : treff, `${hvem}: uke ${JSON.stringify(e.uke)} stemmer ikke med datoene`);
+      krev(utenUke || (e.land === "NO" ? tett : treff), `${hvem}: uke ${JSON.stringify(e.uke)} stemmer ikke med datoene`);
     }
     for (const felt of ["alderFra", "alderTil"]) {
       krev(e[felt] == null || (Number.isInteger(e[felt]) && e[felt] >= 0 && e[felt] <= 99), `${hvem}: ${felt}`);
