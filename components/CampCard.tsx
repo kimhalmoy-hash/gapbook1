@@ -11,14 +11,15 @@ import { alderMerking, alderStatus, erForventetUke } from "@/lib/filter.mjs";
  * W-035: oversetter den norske prisetiketten «2026-pris» (og «2025-pris» osv.) på kortene på /en/ og /sv/.
  * Resten av prisnotatet er arrangørens egen tekst og står som den er. Norsk (nb) returneres uendret.
  */
-export function oversettPrisEtikett(tekst: string, locale: Locale): string {
+export function oversettPrisEtikett(tekst: string, locale: Locale | "de"): string {
   if (locale === "nb" || !tekst) return tekst;
-  return tekst.replace(/(?<![\p{L}\p{N}])(20\d\d)-pris(?![\p{L}\p{N}])/gu, locale === "en" ? "$1 price" : "pris $1");
+  return tekst.replace(/(?<![\p{L}\p{N}])(20\d\d)-pris(?![\p{L}\p{N}])/gu, locale === "de" ? "Preis $1" : locale === "en" ? "$1 price" : "pris $1");
 }
 
-function localeFraCopy(tekst: Copy): Locale {
-  if (tekst.htmlLang === "sv") return "sv";
-  if (tekst.htmlLang === "en") return "en";
+function localeFraCopy(tekst: Copy): Locale | "de" {
+  if (tekst.htmlLang.startsWith("de")) return "de";
+  if (tekst.htmlLang === "sv" || tekst.htmlLang.startsWith("sv")) return "sv";
+  if (tekst.htmlLang === "en" || tekst.htmlLang.startsWith("en")) return "en";
   return "nb";
 }
 
@@ -33,7 +34,7 @@ export function CampCard({ camp, tekst, alderFilter = "", ukeFilter = "" }: { ca
     linje: oversettPrisEtikett(prisRaatt.linje, locale),
     notat: prisRaatt.notat ? oversettPrisEtikett(prisRaatt.notat, locale) : prisRaatt.notat,
   };
-  const seTilbudet = locale === "sv" ? "Se erbjudandet" : locale === "en" ? "View camp" : "Se tilbudet";
+  const seTilbudet = locale === "de" ? "Angebot ansehen" : locale === "sv" ? "Se erbjudandet" : locale === "en" ? "View camp" : "Se tilbudet";
   const alderTekst = camp.alderAvledet || camp.alderLabel || tekst.ageMissing;
   const visUkjentAlder = Boolean(alderFilter) && alderStatus(camp, alderFilter) === "ukjent";
   const erForventet = status.kode === "forventet";
@@ -41,13 +42,15 @@ export function CampCard({ camp, tekst, alderFilter = "", ukeFilter = "" }: { ca
   const valgtForventet = Boolean(ukeFilter && erForventetUke(camp, ukeFilter));
   const forventetListe = valgtForventet ? [Number(ukeFilter)] : forventetUker;
   const ukeVisning = forventetListe.length
-    ? (locale === "sv"
+    ? (locale === "de"
+        ? "Voraussichtliche Woche "
+        : locale === "sv"
         ? "Förväntad vecka "
         : locale === "en"
           ? (forventetListe.length === 1 ? "Expected week " : "Expected weeks ")
           : "Forventet uke ") +
       formaterUkeTall(forventetListe) +
-      (locale === "sv" ? " (utifrån " : locale === "en" ? " (based on " : " (basert på ") +
+      (locale === "de" ? " (basierend auf " : locale === "sv" ? " (utifrån " : locale === "en" ? " (based on " : " (basert på ") +
       ((Number(camp.sesong.match(/(\d{4})$/)?.[1]) || 2027) - 1) +
       ")"
     : camp.ukeLabel;
@@ -90,7 +93,7 @@ export function CampCard({ camp, tekst, alderFilter = "", ukeFilter = "" }: { ca
       {/* Sone 3: Tre faktalinjer med ikon på desktop; slått sammen til to linjer på mobil (<= 640px) */}
       <dl className="mt-4 grid gap-2 text-sm text-ink">
         <div className="flex items-start gap-2">
-          <dt className="sr-only">{locale === "sv" ? "Vecka" : locale === "en" ? "Week" : "Uke"}</dt>
+          <dt className="sr-only">{locale === "de" ? "Woche" : locale === "sv" ? "Vecka" : locale === "en" ? "Week" : "Uke"}</dt>
           <CalendarIcon className="mt-0.5 h-4 w-4 shrink-0 text-ink" />
           <dd>
             <span className="font-medium" data-forventet-uke={forventetListe.length ? "1" : undefined}>{ukeVisning}</span>
@@ -100,7 +103,7 @@ export function CampCard({ camp, tekst, alderFilter = "", ukeFilter = "" }: { ca
 
         {/* Mobil: sted og alder på én linje */}
         <div className="flex items-start gap-2 sm:hidden">
-          <dt className="sr-only">{locale === "sv" ? "Plats och ålder" : locale === "en" ? "Place and age" : "Sted og alder"}</dt>
+          <dt className="sr-only">{locale === "de" ? "Ort und Alter" : locale === "sv" ? "Plats och ålder" : locale === "en" ? "Place and age" : "Sted og alder"}</dt>
           <PinIcon className="mt-0.5 h-4 w-4 shrink-0 text-ink" />
           <dd>
             {camp.sted} <span className="text-muted">· {alderTekst}</span>
@@ -109,12 +112,12 @@ export function CampCard({ camp, tekst, alderFilter = "", ukeFilter = "" }: { ca
 
         {/* Desktop: sted og alder på hver sin linje */}
         <div className="hidden items-start gap-2 sm:flex">
-          <dt className="sr-only">{locale === "sv" ? "Plats" : locale === "en" ? "Place" : "Sted"}</dt>
+          <dt className="sr-only">{locale === "de" ? "Ort" : locale === "sv" ? "Plats" : locale === "en" ? "Place" : "Sted"}</dt>
           <PinIcon className="mt-0.5 h-4 w-4 shrink-0 text-ink" />
           <dd>{camp.sted}</dd>
         </div>
         <div className="hidden items-start gap-2 sm:flex">
-          <dt className="sr-only">{locale === "sv" ? "Ålder" : locale === "en" ? "Age" : "Alder"}</dt>
+          <dt className="sr-only">{locale === "de" ? "Alter" : locale === "sv" ? "Ålder" : locale === "en" ? "Age" : "Alder"}</dt>
           <AgeIcon className="mt-0.5 h-4 w-4 shrink-0 text-ink" />
           <dd>{alderTekst}</dd>
         </div>
