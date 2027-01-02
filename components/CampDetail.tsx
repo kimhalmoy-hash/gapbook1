@@ -98,7 +98,9 @@ export function CampDetail({
                 {narLabel}
               </dt>
               <dd className="mt-1.5">
-                <span className="block font-display text-xl font-bold leading-tight text-ink">{aktivUkeLabel}</span>
+                {!aktivUkeLabel && camp.status === "forventet" ? (
+                  aktivDatoLabel ? null : <span className="block font-display text-xl font-bold leading-tight text-ink">{(locale === "sv" ? "Datum inte angivet" : locale === "en" ? "Date not specified" : "Dato ikke oppgitt")}</span>
+                ) : <span className="block font-display text-xl font-bold leading-tight text-ink">{aktivUkeLabel}</span>}
                 {aktivDatoLabel ? <span className="mt-0.5 block text-sm text-muted">{aktivDatoLabel}</span> : null}
               </dd>
             </div>
@@ -139,7 +141,7 @@ export function CampDetail({
                         valgt ? "bg-ink text-white" : "bg-card text-ink hover:bg-paper-2"
                       }`}
                     >
-                      {rad.ukeLabel}
+                      {rad.ukeLabel || rad.datoLabel || (locale === "sv" ? "Vecka inte angiven" : locale === "en" ? "Week not specified" : "Uke ikke oppgitt")}
                     </button>
                   );
                 })}

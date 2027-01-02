@@ -49,6 +49,8 @@ import {
   pameldingErLik,
   besteStatus,
   erFjoraarsSommer,
+  erForventetUtenUke,
+  sistISesong,
   formaterUkeTall,
   sommerPeriode,
   sommerSideUker,
@@ -103,7 +105,7 @@ export type Leir = {
   url: string;
   type: string;
   sesong: string;
-  uke: number | string;
+  uke: number | string | null;
   datoFra: string | null;
   datoTil: string | null;
   alderFra: number | null;
@@ -374,7 +376,7 @@ function formatAlder(fra: number | null, til: number | null, tekst: Copy): strin
   return null;
 }
 
-function formatUke(uke: number | string, tekst: Copy): string {
+function formatUke(uke: number | string | null, tekst: Copy): string {
   if (typeof uke === "number") return fyll(tekst.week, { nr: uke });
   const s = String(uke);
   if (/^\d+-\d+$/.test(s)) {
@@ -869,7 +871,7 @@ function prisForGruppe(medlemmer: Leir[], locale: Locale, tekst: Copy): string |
 
 function groupView(slugId: string, medlemmer: Leir[], locale: Locale, ferieBadge: string | null): CampView {
   const tekst = copy(locale);
-  const sortert = [...medlemmer].sort((a, b) => String(a.uke).localeCompare(String(b.uke), "nb", { numeric: true }) || a.id.localeCompare(b.id));
+  const sortert: Leir[] = sistISesong([...medlemmer].sort((a, b) => String(a.uke).localeCompare(String(b.uke), "nb", { numeric: true }) || a.id.localeCompare(b.id)), erForventetUtenUke);
   const best = besteStatus(sortert.map((e) => e.status));
   const rep = sortert.find((e) => e.status === best) || sortert[0];
   const aar = sesongDeler(rep.sesong)?.aar;
@@ -922,7 +924,9 @@ function groupView(slugId: string, medlemmer: Leir[], locale: Locale, ferieBadge
       ? (locale === "sv" ? "Flera orter" : locale === "en" ? "Several locations" : "Flere steder")
       : sted,
     uker: [...new Set(sortert.flatMap((e) => campUker(e)))].sort(),
-    ukeLabel: fjoraarsUker?.length
+    ukeLabel: sortert.every((e) => erForventetUtenUke(e))
+      ? ""
+      : fjoraarsUker?.length
       ? fyll(tekst.expectedSummer, { aar: sesongAar, fjor: sesongAar - 1, uker: formaterUkeTall(fjoraarsUker) })
       : ukerTekst
         ? fyll(tekst.weeks, { nr: ukerTekst })
@@ -965,7 +969,9 @@ function groupView(slugId: string, medlemmer: Leir[], locale: Locale, ferieBadge
       const fjorAar = (sesongDeler(e.sesong)?.aar ?? sesongAar) - 1;
       return {
         id: e.id,
-        ukeLabel: fjor
+        ukeLabel: erForventetUtenUke(e)
+          ? ""
+          : fjor
           ? fyll(tekst.expectedSummerWeek, { fjor: fjorAar, uker: formaterUkeTall(ukeListe(e.uke)) })
           : formatUke(e.uke, tekst),
         datoLabel: fjor ? null : formatPeriode(e.datoFra, e.datoTil, locale),
