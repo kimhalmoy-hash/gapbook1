@@ -96,12 +96,12 @@ export type StatusMerke = {
  */
 export function statusMerke(
   camp: { status: "verifisert" | "delvis" | "forventet"; pameldingStatus?: string | null; sesong?: string },
-  locale: Locale,
+  locale: Locale | "de",
 ): StatusMerke {
   if (camp.pameldingStatus === "apen" && camp.status !== "forventet") {
     return {
       kode: "apen",
-      label: locale === "sv" ? "Anmälan öppen" : locale === "en" ? "Registration open" : "Påmelding åpen",
+      label: locale === "de" ? "Anmeldung offen" : locale === "sv" ? "Anmälan öppen" : locale === "en" ? "Registration open" : "Påmelding åpen",
       bg: "#C9F2D8",
     };
   }
@@ -109,13 +109,13 @@ export function statusMerke(
     const aar = camp.sesong?.match(/(\d{4})$/)?.[1] || "2027";
     return {
       kode: "forventet",
-      label: locale === "sv" ? `Förväntat ${aar}` : locale === "en" ? `Expected ${aar}` : `Forventet ${aar}`,
+      label: locale === "de" ? `Voraussichtlich ${aar}` : locale === "sv" ? `Förväntat ${aar}` : locale === "en" ? `Expected ${aar}` : `Forventet ${aar}`,
       bg: "#FFE066",
     };
   }
   return {
     kode: "sjekk",
-    label: locale === "sv" ? "Kolla hos arrangör" : locale === "en" ? "Check with organiser" : "Sjekk hos arrangør",
+    label: locale === "de" ? "Beim Veranstalter prüfen" : locale === "sv" ? "Kolla hos arrangör" : locale === "en" ? "Check with organiser" : "Sjekk hos arrangør",
     bg: "#EFE9DC",
   };
 }

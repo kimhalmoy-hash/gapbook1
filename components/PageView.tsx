@@ -14,11 +14,53 @@ import { SesongGuide } from "@/components/SesongGuide";
 import { StarlinkVerve } from "@/components/StarlinkVerve";
 import { ETIKETTER, adsenseAktiv, annonsePlasser } from "@/lib/annonser.mjs";
 import { typeFarge, typeGruppeNokkel, typeVisningsNavn, utgiverTekst } from "@/lib/design";
-import { fyll, type Copy, type Locale } from "@/lib/i18n";
+import { COPY, fyll, type Copy, type Locale } from "@/lib/i18n";
 import { I_DAG, indekserbar, jsonLd, mailto, modell, sammeSti, type CampView, type Rute } from "@/lib/katalog";
 import { landvelger } from "@/lib/landvelger.mjs";
 import { starlinkVerveAntall } from "@/lib/starlink-verve.mjs";
 import { lesPersonvernMd, parsePersonvern, type Inline, type PersonvernBlokk } from "@/lib/personvern.mjs";
+
+
+function landkortLocale(maal: string | null): Locale | "de" {
+  const s = String(maal || "");
+  if (s.startsWith("de")) return "de";
+  if (s.startsWith("sv")) return "sv";
+  return "en";
+}
+
+/** Tekst for filter og kort på landsidene. Bare visning; ingen nye språk i rutene. */
+function landkortTekst(maal: string | null): Copy {
+  const sprak = landkortLocale(maal);
+  if (sprak === "sv") {
+    return {
+      ...COPY.sv,
+      htmlLang: maal || "sv-SE",
+      filters: { ...COPY.sv.filters, place: "Region eller ort" },
+    };
+  }
+  if (sprak === "en") {
+    return {
+      ...COPY.en,
+      htmlLang: maal || "en-GB",
+      ageMissing: "Age not stated",
+      priceMissing: "Price not stated",
+      filters: { ...COPY.en.filters, place: "Region or town" },
+    };
+  }
+  return {
+    ...COPY.en,
+    htmlLang: maal || "de-DE",
+    ageMissing: "Alter nicht angegeben",
+    priceMissing: "Preis nicht angegeben",
+    empty: "Keine Angebote gefunden.",
+    filters: {
+      ...COPY.en.filters,
+      place: "Region oder Ort",
+      all: "Alle",
+      count: "{n} Angebote",
+    },
+  };
+}
 
 export function PageView({ rute }: { rute: Rute }) {
   const side = modell(rute);
@@ -87,7 +129,16 @@ export function PageView({ rute }: { rute: Rute }) {
               ))}
             </ul>
           ) : null}
-          {side.utenlandsk.tilbud.length ? (
+          {side.landkort && side.landkort.length ? (
+            <section className="mt-10" data-landkort>
+              <HolidayFilterView
+                leirer={side.landkort}
+                tekst={landkortTekst(side.spraakKode)}
+                locale={landkortLocale(side.spraakKode)}
+                iDag={I_DAG}
+              />
+            </section>
+          ) : side.utenlandsk.tilbud.length ? (
             <ul className="mt-8 grid gap-3 sm:grid-cols-2">
               {side.utenlandsk.tilbud.map((tilbud) => (
                 <li key={tilbud.href + tilbud.tittel} className="rounded-[20px] border-2 border-ink bg-card px-5 py-4">

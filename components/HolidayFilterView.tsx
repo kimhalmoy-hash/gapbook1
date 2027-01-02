@@ -22,7 +22,7 @@ export function HolidayFilterView({
 }: {
   leirer: CampView[];
   tekst: Copy;
-  locale: Locale;
+  locale: Locale | "de";
   midtISlot?: React.ReactNode;
   /** Ferieuke per kommune (slug → linje), vises over kortene når kommunen er valgt. */
   kommuneFerie?: Record<string, string>;
@@ -244,34 +244,35 @@ export function HolidayFilterView({
   }
 
   const labels = {
-    filter: locale === "sv" ? "Filter" : locale === "en" ? "Filters" : "Filter",
-    uke: locale === "sv" ? "Vecka" : locale === "en" ? "Week" : "Uke",
-    alder: locale === "sv" ? "Barnets ålder" : locale === "en" ? "Child's age" : "Barnets alder",
-    type: locale === "sv" ? "Typ av aktivitet" : locale === "en" ? "Activity type" : "Type aktivitet",
-    kunApen: locale === "sv" ? "Endast öppen anmälan" : locale === "en" ? "Open registration only" : "Kun åpen påmelding",
-    sorter: locale === "sv" ? "Sortera" : locale === "en" ? "Sort by" : "Sorter",
-    sortUke: locale === "sv" ? "Vecka" : locale === "en" ? "Week" : "Uke",
-    sortPris: locale === "sv" ? "Lägsta pris" : locale === "en" ? "Lowest price" : "Laveste pris",
-    sortAlder: locale === "sv" ? "Ålder" : locale === "en" ? "Age" : "Alder",
-    nullstill: locale === "sv" ? "Rensa filter" : locale === "en" ? "Reset filters" : "Nullstill filter",
+    filter: locale === "de" ? "Filter" : locale === "sv" ? "Filter" : locale === "en" ? "Filters" : "Filter",
+    uke: locale === "de" ? "Woche" : locale === "sv" ? "Vecka" : locale === "en" ? "Week" : "Uke",
+    alder: locale === "de" ? "Alter des Kindes" : locale === "sv" ? "Barnets ålder" : locale === "en" ? "Child's age" : "Barnets alder",
+    type: locale === "de" ? "Art der Aktivität" : locale === "sv" ? "Typ av aktivitet" : locale === "en" ? "Activity type" : "Type aktivitet",
+    kunApen: locale === "de" ? "Nur offene Anmeldung" : locale === "sv" ? "Endast öppen anmälan" : locale === "en" ? "Open registration only" : "Kun åpen påmelding",
+    sorter: locale === "de" ? "Sortieren" : locale === "sv" ? "Sortera" : locale === "en" ? "Sort by" : "Sorter",
+    sortUke: locale === "de" ? "Woche" : locale === "sv" ? "Vecka" : locale === "en" ? "Week" : "Uke",
+    sortPris: locale === "de" ? "Niedrigster Preis" : locale === "sv" ? "Lägsta pris" : locale === "en" ? "Lowest price" : "Laveste pris",
+    sortAlder: locale === "de" ? "Alter" : locale === "sv" ? "Ålder" : locale === "en" ? "Age" : "Alder",
+    nullstill: locale === "de" ? "Filter zurücksetzen" : locale === "sv" ? "Rensa filter" : locale === "en" ? "Reset filters" : "Nullstill filter",
   };
 
-  const tr = (nb: string, sv: string, en: string) => (locale === "sv" ? sv : locale === "en" ? en : nb);
+  const tr = (nb: string, sv: string, en: string, de?: string) =>
+    locale === "de" ? (de ?? en) : locale === "sv" ? sv : locale === "en" ? en : nb;
   const kommuneNavnValgt = kommune ? kommuner.find(([slug]) => slug === kommune)?.[1] || kommune : "";
   const typeNavnValgt = valgteTyper.map((t) => typeNavnFilter(normaliserType(t), locale)).join(", ");
 
   const valgFelt: string[] = [];
-  if (kommune) valgFelt.push(tr("Kommune", "Kommun", "Municipality") + ": " + kommuneNavnValgt);
+  if (kommune) valgFelt.push(tr("Kommune", "Kommun", "Municipality", "Ort") + ": " + kommuneNavnValgt);
   if (uke) valgFelt.push(labels.uke + ": " + uke);
-  if (alder) valgFelt.push(tr("Alder", "Ålder", "Age") + ": " + alder);
-  if (valgteTyper.length) valgFelt.push(tr("Type", "Typ", "Type") + ": " + typeNavnValgt);
+  if (alder) valgFelt.push(tr("Alder", "Ålder", "Age", "Alter") + ": " + alder);
+  if (valgteTyper.length) valgFelt.push(tr("Type", "Typ", "Type", "Art") + ": " + typeNavnValgt);
   if (kunApen) valgFelt.push(labels.kunApen);
 
   function fjernNavn(k: string): string {
     if (k === "kommune") return kommuneNavnValgt;
     if (k === "uke") return labels.uke + " " + uke;
-    if (k === "alder") return tr("alder " + alder + " år", "ålder " + alder + " år", "age " + alder);
-    if (k === "typer") return tr("Type", "Typ", "Type") + ": " + typeNavnValgt;
+    if (k === "alder") return tr("alder " + alder + " år", "ålder " + alder + " år", "age " + alder, "Alter " + alder);
+    if (k === "typer") return tr("Type", "Typ", "Type", "Art") + ": " + typeNavnValgt;
     return labels.kunApen;
   }
 
@@ -280,31 +281,31 @@ export function HolidayFilterView({
   function antallDetalj(v: { kjent: number; ukjent: number }): string {
     if (!v.ukjent) return "";
     if (!v.kjent) return " (" + utenAlderTekst(v.ukjent, locale) + ")";
-    return " (" + v.kjent + " " + tr("med bekreftet alder", "med bekräftad ålder", "with confirmed age") + ", " + utenAlderTekst(v.ukjent, locale) + ")";
+    return " (" + v.kjent + " " + tr("med bekreftet alder", "med bekräftad ålder", "with confirmed age", "mit bestätigtem Alter") + ", " + utenAlderTekst(v.ukjent, locale) + ")";
   }
 
   function samletTekst(v: (typeof forslag)[number]): string {
     const ny = v.f;
     const deler: string[] = [];
-    if (ny.uke) deler.push(locale === "en" ? "in week " + ny.uke : locale === "sv" ? "vecka " + ny.uke : "i uke " + ny.uke);
-    if (ny.alder) deler.push(locale === "en" ? "for age " + ny.alder : "for " + ny.alder + " år");
+    if (ny.uke) deler.push(locale === "de" ? "in Woche " + ny.uke : locale === "en" ? "in week " + ny.uke : locale === "sv" ? "vecka " + ny.uke : "i uke " + ny.uke);
+    if (ny.alder) deler.push(locale === "de" ? "für " + ny.alder + " Jahre" : locale === "en" ? "for age " + ny.alder : "for " + ny.alder + " år");
     if (locale === "sv" && ny.alder) deler[deler.length - 1] = "för " + ny.alder + " år";
     if (ny.typer.length) deler.push("(" + ny.typer.map((t) => typeNavnFilter(normaliserType(t), locale)).join(", ") + ")");
-    if (ny.apen) deler.push(tr("med åpen påmelding", "med öppen anmälan", "with open registration"));
+    if (ny.apen) deler.push(tr("med åpen påmelding", "med öppen anmälan", "with open registration", "mit offener Anmeldung"));
     const rest = deler.length ? " " + deler.join(" ") : "";
     const antall = v.antall + " " + tilbudOrd(v.antall, locale) + rest + antallDetalj(v);
-    const vis = v.antall === 1 ? tr("Vis det.", "Visa det.", "Show it.") : tr("Vis dem.", "Visa dem.", "Show them.");
+    const vis = v.antall === 1 ? tr("Vis det.", "Visa det.", "Show it.", "Anzeigen.") : tr("Vis dem.", "Visa dem.", "Show them.", "Anzeigen.");
     if (ny.kommune) {
       const navn = kommuner.find(([slug]) => slug === ny.kommune)?.[1] || ny.kommune;
-      return navn + tr(" har ", " har ", " has ") + antall + ". " + vis;
+      return navn + tr(" har ", " har ", " has ", " hat ") + antall + ". " + vis;
     }
-    return tr("Alle kommuner har ", "Alla kommuner har ", "All municipalities have ") + antall + ". " + vis;
+    return tr("Alle kommuner har ", "Alla kommuner har ", "All municipalities have ", "Alle Orte haben ") + antall + ". " + vis;
   }
 
   const tomHjelp = valgFelt.length ? (
     <div data-tom-filter>
       <p className="mt-2 text-sm text-ink">
-        {tr("Valgene som gir null treff", "Valen som ger noll träffar", "Filters that give no matches")}:{" "}
+        {tr("Valgene som gir null treff", "Valen som ger noll träffar", "Filters that give no matches", "Filter ohne Treffer")}:{" "}
         <strong>{valgFelt.join(" · ")}</strong>
       </p>
       {forslag.length ? (
@@ -328,7 +329,7 @@ export function HolidayFilterView({
                 }}
               >
                 {enkel
-                  ? tr("Fjern", "Ta bort", "Remove") + " " + fjernNavn(v.fjernet[0]) + " → " + v.antall + " " + tilbudOrd(v.antall, locale) + antallDetalj(v)
+                  ? tr("Fjern", "Ta bort", "Remove", "Entfernen") + " " + fjernNavn(v.fjernet[0]) + " → " + v.antall + " " + tilbudOrd(v.antall, locale) + antallDetalj(v)
                   : samletTekst(v)}
               </button>
             );
@@ -350,13 +351,17 @@ export function HolidayFilterView({
       </div>
 
       <p id="filter-antall-forklaring" className="mt-2 text-xs text-muted">
-        {locale === "sv"
+        {locale === "de"
+          ? "Die Zahlen zeigen Treffer mit deinen anderen Filtern."
+          : locale === "sv"
           ? "Siffrorna visar träff med dina andra filter."
           : locale === "en"
             ? "The numbers show matches with your other filters."
             : "Tallene viser treff med de andre filtrene dine."}
         {alder
-          ? locale === "sv"
+          ? locale === "de"
+            ? " (2 + 3 ohne Altersangabe) bedeutet 2 Treffer für das Alter und 3 ohne Altersangabe."
+            : locale === "sv"
             ? " (2 + 3 utan ålder) betyder 2 träffar för åldern och 3 utan angiven ålder."
             : locale === "en"
               ? " (2 + 3 no age given) means 2 matches for the age and 3 without a specified age."
@@ -543,7 +548,7 @@ export function HolidayFilterView({
           <p id="filter-resultat" tabIndex={-1} className="font-display text-lg font-bold text-ink" aria-live="polite">
             {alder ? (
               <>
-                {locale === "sv" ? `${bekreftede} träffar för ${alder} år` : locale === "en" ? `${bekreftede} ${bekreftede === 1 ? "match" : "matches"} for age ${alder}` : `${bekreftede} treff for ${alder} år`}
+                {locale === "de" ? `${bekreftede} Treffer für ${alder} Jahre` : locale === "sv" ? `${bekreftede} träffar för ${alder} år` : locale === "en" ? `${bekreftede} ${bekreftede === 1 ? "match" : "matches"} for age ${alder}` : `${bekreftede} treff for ${alder} år`}
                 {ukjente > 0 ? <span className="font-sans text-base font-medium"> + {utenAlderTekst(ukjente, locale)}</span> : null}
               </>
             ) : tekst.filters.count.replace("{n}", String(filtrert.length))}
@@ -598,14 +603,14 @@ export function HolidayFilterView({
                       const ukeNr = Number(plass.nokkel.slice(5));
                       const aarNr = plass.nokkel.slice(0, 4);
                       const ukeNavn = plass.gruppe === 2
-                        ? tr("Uke ikke oppgitt", "Vecka inte angiven", "Week not specified")
-                        : tr("Uke ", "Vecka ", "Week ") + ukeNr + (aar.size > 1 ? ", " + aarNr : "");
+                        ? tr("Uke ikke oppgitt", "Vecka inte angiven", "Week not specified", "Woche nicht angegeben")
+                        : tr("Uke ", "Vecka ", "Week ", "Woche ") + ukeNr + (aar.size > 1 ? ", " + aarNr : "");
                       return (
                         <Fragment key={g.nokkel + "-" + g.start}>
                           <div data-uke-overskrift={fortsetter ? undefined : plass.nokkel} className={gi > 0 ? "pt-2" : ""}>
                             {fortsetter ? null : (
                               <p id={"ukegruppe-" + g.start} className="mb-3 border-b-2 border-line pb-1 font-display text-lg font-bold text-ink">
-                                {ukeNavn}{g.nokkel.startsWith("ukjent|") ? tr(" · uten oppgitt alder", " · utan angiven ålder", " · no age given") : ""}{" "}
+                                {ukeNavn}{g.nokkel.startsWith("ukjent|") ? tr(" · uten oppgitt alder", " · utan angiven ålder", " · no age given", " · ohne Altersangabe") : ""}{" "}
                                 <span className="font-sans text-sm font-medium text-muted">· {n} {tilbudOrd(n, locale)}</span>
                               </p>
                             )}
@@ -679,7 +684,7 @@ export function HolidayFilterView({
           <div className="rounded-[22px] border-2 border-ink bg-paper-2 p-6 text-center">
             <p className="font-display text-lg font-bold text-ink">
               {leirer.length > 0 && aktiveFiltre > 0
-                ? tr("Ingen tilbud passer alle valgene dine.", "Inga erbjudanden passar alla dina val.", "No camps match all your filters.")
+                ? tr("Ingen tilbud passer alle valgene dine.", "Inga erbjudanden passar alla dina val.", "No camps match all your filters.", "Keine Angebote passen zu allen Filtern.")
                 : tekst.empty}
             </p>
             {tomHjelp}

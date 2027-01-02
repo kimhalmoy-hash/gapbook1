@@ -6,6 +6,8 @@ import sokeTitler from "@/data/sokeord.json";
 import vinterIntroNb from "@/data/intro-vinterferie-nb.json";
 import sommerIntroNb from "@/data/intro-sommerferie-nb.json";
 import geografiJson from "@/data/geografi.json";
+import { lagLandkort, type GlobalLeir } from "@/lib/landkort";
+import { oversettNavnetillegg } from "@/lib/navnetillegg.mjs";
 import { globaleSider } from "@/lib/globale-ruter.mjs";
 import { lesSkolekalender, norskeKalenderSider, regionInnhold } from "@/lib/skolekalender.mjs";
 import { sideInnhold, tilbudSider } from "@/lib/bolge-ruter.mjs";
@@ -321,6 +323,8 @@ export type SideModell = {
     tilbud: { tittel: string; tilbyder: string; href: string; meta: string }[];
     lenker: { href: string; label: string }[];
   };
+  /** W-016: kort med filter på land-, region- og bysider. Null på andre sider. */
+  landkort: CampView[] | null;
   kalender: null | {
     perioder: { navn: string; fra: string; til: string; uke: string; kilder: string[] }[];
     kommuner: { navn: string; rader: { navn: string; fra: string; til: string; uke: string; kilder: string[] }[] }[];
@@ -1185,6 +1189,7 @@ export function modell(rute: Rute): SideModell {
   let dokumentTittel: string | null = null;
   let dokumentBeskrivelse: string | null = null;
   let utenlandsk: SideModell["utenlandsk"] = null;
+  let landkort: CampView[] | null = null;
   let utenlandskCrumbs: { name: string; href: string }[] | null = null;
   let kalender: SideModell["kalender"] = null;
   let sesongLenkerTom = false;
@@ -1411,9 +1416,18 @@ export function modell(rute: Rute): SideModell {
       spraakKode = innhold.lang;
       dokumentTittel = innhold.title;
       dokumentBeskrivelse = innhold.description;
-      utenlandsk = { tilbud: innhold.tilbud, lenker: innhold.lenker };
+      utenlandsk = {
+        tilbud: innhold.tilbud.map((t: { tittel: string; tilbyder: string; href: string; meta: string }) => ({
+          ...t,
+          tittel: oversettNavnetillegg(t.tittel, spraakKode),
+        })),
+        lenker: innhold.lenker,
+      };
       sesongLenkerTom = true;
       utenlandskCrumbs = innhold.crumbs;
+      if (rute.globalKind === "land" || rute.globalKind === "region" || rute.globalKind === "by") {
+        landkort = lagLandkort(side.leirer as GlobalLeir[], globaleLeirer as GlobalLeir[], spraakKode, I_DAG);
+      }
     }
   }
 
@@ -1495,6 +1509,7 @@ export function modell(rute: Rute): SideModell {
     dokumentTittel,
     dokumentBeskrivelse,
     utenlandsk,
+    landkort,
     kalender,
   };
 }
