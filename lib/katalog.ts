@@ -18,6 +18,7 @@ import { svEnKanIndekseres } from "@/lib/sprak-indeks.mjs";
 import {
   campIFerie,
   campUker,
+  campUkerForIndeks,
   erHelUke,
   ferieFelter,
   heleFerieuker,
@@ -525,7 +526,14 @@ export function indekserbar(rute: Rute): boolean {
   else if (rute.kind === "fremhevet" || rute.kind === "personvern" || rute.kind === "kommuner") ok = true;
   else if (rute.kind === "global") ok = rute.indeks === true;
   else if (rute.kind === "leir") ok = gruppeTellerMotTerskel(GRUPPE_SLUG.get(rute.id) || [], I_DAG);
-  else ok = antallIndeks(leirerFor(rute)) >= TEMA_MIN;
+  else if (rute.kind === "ferieUke") {
+    // W-029: indeksering av ukesidene følger den tidligere ukeberegningen, så ingen ukeside går fra index til noindex.
+    const nokkel = ukeNokkel(rute.aar, rute.uke);
+    const forIndeks = synlige().filter(
+      (e) => sesongDeler(e.sesong)?.navn === rute.navn && !erFjoraarsSommer(e) && campUkerForIndeks(e).includes(nokkel),
+    );
+    ok = antallIndeks(forIndeks) >= TEMA_MIN;
+  } else ok = antallIndeks(leirerFor(rute)) >= TEMA_MIN;
   if (!ok) return false;
   return svEnKanIndekseres(rute, sammeSti(rute, rute.locale));
 }

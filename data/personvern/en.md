@@ -39,11 +39,19 @@ We distinguish between:
 - **Non-personalised ads**, which do not build a profile of you in order to tailor the content.
 - **Personalised (targeted) ads**, which may use information about activity on this and other sites to show more relevant ads.
 
-Non-personalised ads may also use cookies, for example for frequency capping and aggregated reporting. Without consent to store information on your device, we do not show ads.
+Non-personalised ads may also use cookies, for example for frequency capping and aggregated reporting. Without consent to store information on your device, we do not show ads from Google.
 
 Which cookies are set, why, and for how long, is shown in the consent choices and in [Google's cookie overview](https://policies.google.com/technologies/cookies) and [Google's privacy policy](https://policies.google.com/privacy). See also [how Google uses information from sites or apps that use its services](https://policies.google.com/technologies/partner-sites).
 
 We do not use a separate analytics tool such as Google Analytics on WeekSlot.
+
+Ads from Google are shown only in fixed ad slots on the site. We do not use automatic ads (Auto Ads). Before you have made a choice, and if you refuse, storage and use for ads are turned off (Google Consent Mode v2), and the ad slots stay empty.
+
+### Referral link to Starlink
+
+On Norwegian-language pages, WeekSlot shows a text box labelled «Annonse · vervelenke» with a link to Starlink. This is a referral link, not an ad from Google, and it is shown regardless of your consent choice. The box is not shown on the Swedish and English pages (/sv/ and /en/) or on the country pages for Sweden, Germany, Austria, the United Kingdom and Ireland.
+
+The link does not set cookies on weekslot.com. If you follow the link, Starlink's own terms and privacy policy apply. If a new private customer in Norway orders through the referral link, both the customer and we may receive NOK 470 in cash or subscription credit from Starlink. Terms apply.
 
 ## Consent and how to withdraw it
 
@@ -51,7 +59,7 @@ Non-essential cookies, including advertising cookies, are not set until you have
 
 You may withdraw consent or change your choices at any time, without affecting the lawfulness of processing before the withdrawal. Use the **Consent settings** link in the footer of the site (and here: [Consent settings](#samtykkeinnstillinger)). This reopens the consent choices.
 
-If you refuse, we show no ads. The reserved ad slots on the page stay empty, so the layout does not jump.
+If you refuse, we show no ads from Google. The reserved ad slots on the page stay empty, so the layout does not jump.
 
 ## Legal basis
 

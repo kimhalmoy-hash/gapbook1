@@ -39,11 +39,19 @@ Vi skiljer mellan:
 - **Icke-personliga annonser**, som inte bygger en profil av dig för att anpassa innehållet.
 - **Personliga (anpassade) annonser**, som kan använda uppgifter om aktivitet på den här och andra webbplatser för att visa mer relevanta annonser.
 
-Även icke-personliga annonser kan använda cookies, till exempel för att begränsa visningar och för aggregerad rapportering. Utan samtycke till lagring på din utrustning visar vi inga annonser.
+Även icke-personliga annonser kan använda cookies, till exempel för att begränsa visningar och för aggregerad rapportering. Utan samtycke till lagring på din utrustning visar vi inga annonser från Google.
 
 Vilka cookies som sätts, varför, och hur länge de sparas framgår av samtyckesvalet och av [Googles översikt över cookies](https://policies.google.com/technologies/cookies) och [Googles integritetspolicy](https://policies.google.com/privacy). Se även [hur Google använder information från webbplatser och appar som använder deras tjänster](https://policies.google.com/technologies/partner-sites).
 
 Vi använder inget eget analysverktyg som Google Analytics på WeekSlot.
+
+Annonser från Google visas bara i fasta annonsplatser på webbplatsen. Vi använder inte automatiska annonser (Auto Ads). Innan du har gjort ett val, och om du avvisar, är lagring och användning för annonser avstängd (Google Consent Mode v2), och annonsplatserna lämnas tomma.
+
+### Värvningslänk till Starlink
+
+På norskspråkiga sidor visar WeekSlot en textruta märkt «Annonse · vervelenke» med en länk till Starlink. Det är en värvningslänk, inte en annons från Google, och den visas oberoende av ditt samtyckesval. Rutan visas inte på de svenska och engelska sidorna (/sv/ och /en/) eller på landssidorna för Sverige, Tyskland, Österrike, Storbritannien och Irland.
+
+Länken sätter inga cookies på weekslot.com. Om du följer länken gäller Starlinks egna villkor och integritetspolicy. Om en ny privatkund i Norge beställer via värvningslänken kan både kunden och vi få 470 kr i kontanter eller abonnemangskredit hos Starlink. Villkor gäller.
 
 ## Samtycke och hur du återkallar det
 
@@ -51,7 +59,7 @@ Icke-nödvändiga cookies, inklusive annonscookies, sätts inte förrän du har 
 
 Du kan när som helst återkalla samtycket eller ändra dina val, utan att det påverkar lagligheten av behandlingen innan återkallelsen. Använd länken **Samtyckesinställningar** längst ned på sidan (och här: [Samtyckesinställningar](#samtyckeinnstillinger)). Då öppnas samtyckesvalet på nytt.
 
-Om du avvisar visar vi inga annonser. De fasta annonsplatserna lämnas tomma så att layouten inte hoppar.
+Om du avvisar visar vi inga annonser från Google. De fasta annonsplatserna lämnas tomma så att layouten inte hoppar.
 
 ## Rättslig grund
 

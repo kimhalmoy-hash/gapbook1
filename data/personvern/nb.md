@@ -39,11 +39,19 @@ Det skilles mellom:
 - **Ikke-personlige annonser**, som ikke bygger en profil av deg for å tilpasse innholdet.
 - **Personlige (tilpassede) annonser**, som kan bruke opplysninger om aktivitet på denne og andre nettsteder for å vise mer relevante annonser.
 
-Også ikke-personlige annonser kan bruke informasjonskapsler, for eksempel til å begrense visninger og til aggregert rapportering. Uten samtykke til lagring på utstyret ditt viser vi ikke annonser.
+Også ikke-personlige annonser kan bruke informasjonskapsler, for eksempel til å begrense visninger og til aggregert rapportering. Uten samtykke til lagring på utstyret ditt viser vi ikke annonser fra Google.
 
 Hvilke informasjonskapsler som settes, hvorfor, og hvor lenge de varer, vises i samtykkevalget og i [Googles oversikt over informasjonskapsler](https://policies.google.com/technologies/cookies) og [Googles personvernregler](https://policies.google.com/privacy). Se også [hvordan Google bruker opplysninger fra nettsteder og apper som bruker tjenestene deres](https://policies.google.com/technologies/partner-sites).
 
 Vi bruker ikke et eget analyseverktøy som Google Analytics på WeekSlot.
+
+Annonser fra Google vises bare i faste annonseplasser på siden. Vi bruker ikke automatiske annonser (Auto Ads). Før du har tatt et valg, og hvis du avslår, er lagring og bruk til annonser slått av (Google Consent Mode v2), og annonseplassene står tomme.
+
+### Vervelenke til Starlink
+
+På norskspråklige sider viser vi en tekstboks merket «Annonse · vervelenke» med en lenke til Starlink. Dette er en vervelenke, ikke en annonse fra Google, og den vises uavhengig av samtykkevalget ditt. Boksen vises ikke på de svenske og engelske sidene (/sv/ og /en/) eller på landssidene for Sverige, Tyskland, Østerrike, Storbritannia og Irland.
+
+Lenken setter ikke informasjonskapsler på weekslot.com. Hvis du følger lenken, gjelder Starlinks egne vilkår og personvernregler. Bestiller du som ny privatkunde i Norge via vervelenken, kan både du og vi få 470 kr i kontanter eller abonnementskreditt hos Starlink. Vilkår gjelder.
 
 ## Samtykke og hvordan du trekker det tilbake
 
@@ -51,7 +59,7 @@ Ikke-nødvendige informasjonskapsler, inkludert annonseinformasjonskapsler, sett
 
 Du kan når som helst trekke samtykket tilbake eller endre valgene dine, uten at det påvirker lovligheten av behandlingen før tilbaketrekkingen. Bruk lenken **Samtykkeinnstillinger** i bunnen av siden (og her: [Samtykkeinnstillinger](#samtykkeinnstillinger)). Da åpnes samtykkevalget på nytt.
 
-Hvis du avslår, viser vi ingen annonser. De faste annonsefeltene på siden blir stående tomme, slik at layouten ikke hopper.
+Hvis du avslår, viser vi ingen annonser fra Google. De faste annonsefeltene på siden blir stående tomme, slik at layouten ikke hopper.
 
 ## Behandlingsgrunnlag
 
